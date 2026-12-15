@@ -1,0 +1,206 @@
+/* ============================================================
+   ALCALSPARK · Accueil "split screen" : ONE BRAND. TWO UNIVERSES.
+   Deux grands panneaux (AI Studio | Games) et le logo au centre.
+   Bureau : le panneau survolé (ou focalisé au clavier) s'agrandit
+   légèrement, l'autre se réduit. Mobile : deux sections empilées.
+   CSS pur, aucune bibliothèque. Dépend de tokens, universe-*, base, components.
+   ============================================================ */
+
+.sp-main { padding-top: 0; }
+
+.sp {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--u-bg);
+}
+
+/* ---------- Panneau ---------- */
+.sp__panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--u-nav-h) + 2rem) var(--u-gutter) clamp(2rem, 1rem + 5vh, 5rem);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--u-text);
+  text-decoration: none;
+  transition: flex-grow var(--u-dur-split) var(--u-ease-out);
+}
+.sp__panel--ai    { justify-content: flex-start; padding-right: clamp(5rem, 8vw, 9rem); }
+.sp__panel--games { justify-content: flex-end; text-align: right; padding-left: clamp(5rem, 8vw, 9rem); }
+
+.sp__body { position: relative; z-index: 1; max-width: 28rem; }
+.sp__panel .u-eyebrow { margin-bottom: var(--u-sp-3); }
+
+.sp__title {
+  display: block;
+  margin: 0 0 var(--u-sp-4);
+  font-family: var(--u-font-display);
+  font-weight: 300;
+  font-size: clamp(2.75rem, 1.5rem + 4.4vw, 6rem);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.sp__panel--games .sp__title { font-style: italic; }
+
+.sp__desc {
+  display: block;
+  margin: 0 0 var(--u-sp-5);
+  font-size: var(--u-fs-lg);
+  color: var(--u-muted);
+}
+.sp__cta { pointer-events: none; }   /* le lien, c'est tout le panneau */
+.sp__cta::after { content: "→"; transition: transform var(--u-dur-2) var(--u-ease); }
+.sp__panel:hover .sp__cta::after,
+.sp__panel:focus-visible .sp__cta::after { transform: translateX(.3em); }
+
+/* Le focus clavier entoure tout le panneau */
+.sp__panel:focus-visible { outline: 2px solid var(--u-focus); outline-offset: -4px; border-radius: 0; }
+
+/* ---------- Fonds (CSS pur) ---------- */
+.sp__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scale(1);
+  transition: transform calc(var(--u-dur-split) * 1.4) var(--u-ease-out), opacity var(--u-dur-3) var(--u-ease);
+}
+.sp__panel:hover .sp__bg,
+.sp__panel:focus-visible .sp__bg { transform: scale(1.05); }
+
+/* AI Studio : noir et bleu nuit, halo de vert forêt, trame fine, touche d'or */
+.sp__panel--ai .sp__bg {
+  background:
+    radial-gradient(46rem 32rem at 18% 88%, var(--u-glow), transparent 64%),
+    radial-gradient(30rem 22rem at 92% 6%, var(--u-glow-2), transparent 62%),
+    linear-gradient(165deg, var(--u-surface-2) 0%, var(--u-surface) 38%, var(--u-bg) 100%);
+}
+.sp__panel--ai .sp__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--u-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--u-line) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  opacity: .55;
+  -webkit-mask-image: radial-gradient(ellipse at 20% 85%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 20% 85%, #000 0%, transparent 70%);
+}
+
+/* Games : noir et anthracite, halo violet, lueur bleue, traînée de lumière, vignette */
+.sp__panel--games .sp__bg {
+  background:
+    radial-gradient(44rem 34rem at 84% 90%, var(--u-glow), transparent 62%),
+    radial-gradient(36rem 26rem at 8% 10%, var(--u-glow-2), transparent 60%),
+    linear-gradient(200deg, var(--u-night) 0%, var(--u-surface) 42%, var(--u-bg) 100%);
+}
+.sp__panel--games .sp__bg::before {
+  content: "";
+  position: absolute;
+  inset: -30% -40%;
+  background: linear-gradient(112deg, transparent 44%, rgba(169, 139, 255, .16) 50%, transparent 56%);
+}
+.sp__panel--games .sp__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 0, .55) 100%);
+}
+
+/* ---------- Logo central ---------- */
+.sp__brand {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: var(--u-sp-3);
+  padding: var(--u-sp-6) var(--u-sp-7);
+  text-align: center;
+  pointer-events: none;
+}
+.sp__brand::before {
+  content: "";
+  position: absolute;
+  inset: -18% -30%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(7, 8, 11, .78), transparent);
+}
+.sp__logo { width: clamp(6rem, 4rem + 5vw, 9.5rem); height: auto; }
+.sp__wordmark {
+  margin: 0;
+  font-family: var(--u-font-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1;
+}
+.sp__wordmark em { font-style: italic; font-weight: 300; }
+.sp__tagline {
+  margin: 0;
+  font-family: var(--u-font-ui);
+  font-size: var(--u-fs-xs);
+  font-weight: 600;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--u-muted);
+}
+
+/* ---------- Bureau : le panneau actif s'agrandit légèrement ---------- */
+@media (hover: hover) and (min-width: 56.01rem) {
+  .sp:has(.sp__panel:hover) .sp__panel:not(:hover),
+  .sp:has(.sp__panel:focus-visible) .sp__panel:not(:focus-visible) { flex-grow: .82; }
+  .sp__panel:hover,
+  .sp__panel:focus-visible { flex-grow: 1.22; }
+}
+/* Clavier sur tout écran large : même comportement via le focus */
+@media (min-width: 56.01rem) {
+  .sp:has(.sp__panel:focus-visible) .sp__panel:not(:focus-visible) { flex-grow: .82; }
+  .sp__panel:focus-visible { flex-grow: 1.22; }
+}
+
+/* ---------- Mobile : deux grandes sections verticales ---------- */
+@media (max-width: 56rem) {
+  .sp { flex-direction: column; min-height: 0; }
+  .sp__brand {
+    position: static;
+    transform: none;
+    order: -1;
+    padding: calc(var(--u-nav-h) + 1.75rem) var(--u-gutter) 1.5rem;
+    background: var(--u-bg);
+  }
+  .sp__brand::before { content: none; }
+  .sp__panel,
+  .sp__panel--ai,
+  .sp__panel--games {
+    flex: 0 0 auto;
+    min-height: min(26rem, 62svh);
+    justify-content: flex-start;
+    text-align: left;
+    padding: 2.5rem var(--u-gutter);
+  }
+  .sp__title { font-size: clamp(2.6rem, 2rem + 6vw, 4rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp__bg, .sp__panel { transition: none; }
+  .sp__panel:hover .sp__bg, .sp__panel:focus-visible .sp__bg { transform: none; }
+}
+
+/* ---------- Pages d'attente AI Studio / Games (avant les phases 5 et 6) ---------- */
+.ph {
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding: calc(var(--u-nav-h) + 3rem) var(--u-gutter) 5rem;
+}
+.ph__inner { width: 100%; max-width: 44rem; margin-inline: auto; }
+.ph h1 { font-size: var(--u-fs-h1); }
+.ph .u-cluster { margin-top: var(--u-sp-5); }

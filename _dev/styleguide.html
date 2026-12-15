@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Guide de style, fondations de la refonte</title>
-<!-- Page de travail : exclue du build (build.sh) donc jamais publiée.
-     Univers affiché : ?u=ai | ?u=games | ?u=brand -->
+<title>Guide de style ALCALSPARK</title>
+<!-- Page de travail : exclue du build (build.sh), donc jamais publiée sur le site.
+     Générée par un script : les valeurs de couleur sont celles de css/universe-*.css. -->
 <link rel="stylesheet" href="/css/tokens.css" />
 <link rel="stylesheet" href="/css/universe-ai.css" />
 <link rel="stylesheet" href="/css/universe-games.css" />
@@ -14,100 +14,289 @@
 <link rel="stylesheet" href="/css/components.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,400&family=Syne:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" />
-<link rel="alternate" hreflang="en" href="https://alcalspark.com/en/" />
-<script>
-  (function () {
-    var u = new URLSearchParams(location.search).get('u');
-    document.addEventListener('DOMContentLoaded', function () {
-      document.body.setAttribute('data-universe', ['ai', 'games', 'brand'].indexOf(u) > -1 ? u : 'brand');
-    });
-  })();
-</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Syne:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" />
+<style>
+  /* Mise en page propre à cette page de travail (le reste vient de css/*.css) */
+  .sg-intro { padding-block: clamp(2.5rem, 2rem + 4vw, 5rem) var(--u-sp-6); }
+  .sg-intro h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 4rem); }
+  .sg-checks { margin: var(--u-sp-5) 0 0; padding-left: 1.25rem; color: var(--u-muted); display: grid; gap: .4rem; max-width: 46rem; }
+  .sg-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--u-sp-5); padding-bottom: var(--u-sp-8); }
+  @media (max-width: 62rem) { .sg-compare { grid-template-columns: minmax(0, 1fr); } }
+  .sg-panel { background-color: var(--u-bg); color: var(--u-text); border: 1px solid var(--u-line); border-radius: var(--u-radius-lg); padding: clamp(1.25rem, .6rem + 2vw, 2.5rem); min-width: 0; }
+  .sg-panel__head h2 { font-size: var(--u-fs-h1); margin-bottom: var(--u-sp-5); }
+  .sg-h { margin: var(--u-sp-7) 0 var(--u-sp-4); padding-top: var(--u-sp-4); border-top: 1px solid var(--u-line); font-family: var(--u-font-ui); font-size: var(--u-fs-xs); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--u-muted); }
+  .sg-swatches { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: var(--u-sp-3); }
+  .sg-sw { display: grid; gap: .15rem; align-content: start; padding: .6rem; background: var(--u-surface); border: 1px solid var(--u-line); border-radius: var(--u-radius-sm); min-width: 0; }
+  .sg-sw__chip { height: 3.6rem; border-radius: .3rem; border: 1px solid rgba(255,255,255,.14); margin-bottom: .4rem; }
+  .sg-sw__name { font-family: var(--u-font-ui); font-size: var(--u-fs-sm); font-weight: 600; }
+  .sg-sw__hex { font-size: var(--u-fs-sm); color: var(--u-accent-text); }
+  .sg-sw__role, .sg-sw__note { font-size: var(--u-fs-xs); color: var(--u-muted); line-height: 1.4; }
+  .sg-type__h1 { font-family: var(--u-font-display); font-weight: 300; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem); line-height: 1.08; margin: 0 0 var(--u-sp-5); text-wrap: balance; }
+  .sg-type__h1 em { font-style: italic; color: var(--u-accent-text); }
+  .sg-type__meta { margin: var(--u-sp-4) 0 var(--u-sp-2); font-family: var(--u-font-ui); font-size: var(--u-fs-xs); letter-spacing: .08em; color: var(--u-muted); }
+  .sg-type__ui { margin: 0; }
+  .sg-a { color: var(--u-accent-text); }
+  .sg-scale { width: 100%; margin-top: var(--u-sp-4); border-collapse: collapse; font-size: var(--u-fs-sm); }
+  .sg-scale td { padding: .45rem 0; border-top: 1px solid var(--u-line); }
+  .sg-scale td:last-child { text-align: right; color: var(--u-muted); }
+  .sg-navframe { position: relative; height: var(--u-nav-h); transform: translateZ(0); border: 1px solid var(--u-line); border-radius: var(--u-radius-sm); overflow: hidden; }
+  .sg-navframe .u-nav { position: absolute; }
+  .sg-navframe .u-nav__menu { gap: .9rem; }
+  @media (max-width: 40rem) { .sg-navframe .u-nav__menu { display: none; } }
+  .sg-note { margin: var(--u-sp-3) 0 0; font-size: var(--u-fs-sm); color: var(--u-muted); }
+  .sg-grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .sg-rows { margin-top: var(--u-sp-5); }
+  .sg-gap { margin-top: var(--u-sp-5); }
+  .sg-fx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--u-sp-3); }
+  .sg-fx__tile { margin: 0; height: 8rem; display: flex; align-items: flex-end; padding: .75rem; border: 1px solid var(--u-line); border-radius: var(--u-radius-sm); }
+  .sg-fx__tile figcaption { font-family: var(--u-font-ui); font-size: var(--u-fs-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; position: relative; }
+  .sg-fx__glass { background-image: linear-gradient(120deg, var(--u-glow), var(--u-glow-2)); }
+  .sg-trans { display: grid; gap: .5rem; }
+  .sg-bar { position: relative; display: flex; align-items: center; height: 2.5rem; padding: 0 .9rem; border: 1px solid var(--u-line); border-radius: var(--u-radius-pill); overflow: hidden; font-family: var(--u-font-ui); font-size: var(--u-fs-xs); font-weight: 600; letter-spacing: .06em; }
+  .sg-bar span { position: relative; z-index: 1; }
+  .sg-bar i { position: absolute; inset: 0; width: 0; background: var(--u-accent); opacity: .35; transition: width var(--d) var(--u-ease); }
+  .sg-bar:hover i, .sg-bar:focus-within i { width: 100%; }
+  .sg-split { display: flex; gap: .5rem; height: 7rem; margin-top: var(--u-sp-5); }
+  .sg-split > div { flex: 1 1 0; display: grid; place-items: center; border: 1px solid var(--u-line); border-radius: var(--u-radius-sm); font-family: var(--u-font-ui); font-size: var(--u-fs-sm); font-weight: 600; transition: flex-grow var(--u-dur-split) var(--u-ease-out); }
+  .sg-split__a { background: color-mix(in srgb, var(--u-accent) 22%, var(--u-surface)); }
+  .sg-split__b { background: color-mix(in srgb, var(--u-accent-2) 20%, var(--u-surface)); }
+  .sg-split > div:hover { flex-grow: 1.7; }
+  .sg-split:has(> div:hover) > div:not(:hover) { flex-grow: .6; }
+  .sg-split:focus-within:not(:has(> div:hover)) .sg-split__a, .sg-split:focus:not(:has(> div:hover)) .sg-split__a { flex-grow: 1.7; }
+  .sg-split:focus:not(:has(> div:hover)) .sg-split__b { flex-grow: .6; }
+  .sg-thread { display: flex; align-items: center; gap: var(--u-sp-4); padding: var(--u-sp-5) 0; color: var(--u-muted); font-size: var(--u-fs-sm); }
+  .sg-thread i { flex: 0 0 4rem; height: 2px; background: var(--u-brand-green); }
+</style>
 </head>
 <body data-universe="brand">
-<a class="u-skip" href="#contenu">Aller au contenu</a>
-<!--@nav-->
-
-<main class="u-main" id="contenu">
-
-  <section class="u-section">
+<main id="contenu">
+  <section class="sg-intro">
     <div class="u-container">
-      <span class="u-eyebrow">Fondations · phase 3</span>
-      <h1>Un seul langage, <em>deux univers</em></h1>
-      <p class="u-lead">Cette page de travail montre les composants communs. Les couleurs changent uniquement avec l'attribut <code>data-universe</code> posé sur la page.</p>
-      <div class="u-cluster">
-        <a class="u-btn u-btn--primary" href="?u=ai">Univers AI Studio</a>
-        <a class="u-btn u-btn--primary" href="?u=games">Univers Games</a>
-        <a class="u-btn u-btn--ghost" href="?u=brand">Marque neutre</a>
-      </div>
+      <span class="u-eyebrow">ONE BRAND. TWO UNIVERSES.</span>
+      <h1>Guide de style <em>ALCALSPARK</em></h1>
+      <p class="u-lead">Les deux univers côte à côte : couleurs avec leurs valeurs HEX, typographies, boutons, composants, fonds, effets et transitions. Tout est cliquable ou survolable.</p>
+      <ol class="sg-checks">
+        <li>Les couleurs : AI Studio en vert lumineux et or discret, Games en violet électrique et bleu lumineux.</li>
+        <li>Le fil conducteur : le vert historique #385144, présent seulement en filet (pied de page), sans uniformiser les univers.</li>
+        <li>Les composants et effets : cartes, verre, grain, halos, traînée de lumière.</li>
+        <li>Les transitions : durées et démonstration d'un panneau qui s'agrandit.</li>
+      </ol>
+      <div class="sg-thread"><i></i><span>Fil conducteur : vert historique #385144</span></div>
     </div>
   </section>
+  <div class="u-container">
+    <div class="sg-compare">
 
-  <section class="u-section u-section--alt u-section--line">
-    <div class="u-container">
-      <span class="u-eyebrow">Boutons et liens</span>
-      <h2>Actions</h2>
-      <div class="u-cluster">
-        <a class="u-btn u-btn--primary" href="#">Action principale</a>
-        <a class="u-btn u-btn--ghost" href="#">Action secondaire</a>
-        <a class="u-btn u-btn--primary" href="#" aria-disabled="true">Désactivé</a>
-        <a class="u-link" href="#">Lien fléché</a>
-      </div>
-      <p class="u-prose" style="margin-top:1.5rem">Un paragraphe avec <a href="#">un lien dans le texte</a> et du texte atténué : <span class="u-muted">ce gris reste lisible (contraste supérieur à 6:1).</span></p>
+<article class="sg-panel u-aurora u-grain" data-universe="ai" aria-labelledby="sg-ai-t">
+  <header class="sg-panel__head">
+    <span class="u-eyebrow">Univers 1</span>
+    <h2 id="sg-ai-t">AI Studio</h2>
+  </header>
+
+  <h3 class="sg-h">Couleurs</h3>
+  <ul class="sg-swatches">
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#070B10"></span><span class="sg-sw__name">Fond noir profond</span><code class="sg-sw__hex">#070B10</code><span class="sg-sw__role">Fond de page</span><span class="sg-sw__note">aplat</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#0C1522"></span><span class="sg-sw__name">Bleu nuit</span><code class="sg-sw__hex">#0C1522</code><span class="sg-sw__role">Sections alternées, cartes</span><span class="sg-sw__note">aplat</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#12203A"></span><span class="sg-sw__name">Bleu nuit relevé</span><code class="sg-sw__hex">#12203A</code><span class="sg-sw__role">Survol, panneaux</span><span class="sg-sw__note">aplat</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#E9EEE9"></span><span class="sg-sw__name">Texte</span><code class="sg-sw__hex">#E9EEE9</code><span class="sg-sw__role">Titres et paragraphes</span><span class="sg-sw__note">16.8:1 sur fond</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#9FAAB5"></span><span class="sg-sw__name">Texte atténué</span><code class="sg-sw__hex">#9FAAB5</code><span class="sg-sw__role">Descriptions, légendes</span><span class="sg-sw__note">8.4:1 sur fond</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#4FCB9B"></span><span class="sg-sw__name">Vert lumineux</span><code class="sg-sw__hex">#4FCB9B</code><span class="sg-sw__role">Accent principal : boutons, filets</span><span class="sg-sw__note">9.7:1 sur fond</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#6FE0B2"></span><span class="sg-sw__name">Vert texte</span><code class="sg-sw__hex">#6FE0B2</code><span class="sg-sw__role">Liens, étiquettes</span><span class="sg-sw__note">11.3:1 sur bleu nuit</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#04120C"></span><span class="sg-sw__name">Encre sur vert</span><code class="sg-sw__hex">#04120C</code><span class="sg-sw__role">Texte des boutons verts</span><span class="sg-sw__note">9.4:1 sur vert</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#C9A45C"></span><span class="sg-sw__name">Or / ambre</span><code class="sg-sw__hex">#C9A45C</code><span class="sg-sw__role">Accent secondaire, discret</span><span class="sg-sw__note">8.4:1 sur fond</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#D9B877"></span><span class="sg-sw__name">Or texte</span><code class="sg-sw__hex">#D9B877</code><span class="sg-sw__role">Détails, repères</span><span class="sg-sw__note">9.7:1 sur bleu nuit</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#385144"></span><span class="sg-sw__name">Vert historique</span><code class="sg-sw__hex">#385144</code><span class="sg-sw__role">Fil conducteur : filet de pied de page</span><span class="sg-sw__note">décoratif</span></li>
+  </ul>
+
+  <h3 class="sg-h">Typographies</h3>
+  <div class="sg-type">
+    <p class="sg-type__meta">Titres : Cormorant Garamond, 300, italique pour l'accent</p>
+    <p class="sg-type__h1 u-glow-text">Des solutions IA, <em>pensées pour durer</em></p>
+    <p class="sg-type__meta">Interface : Syne 500 à 700 (menus, boutons, étiquettes)</p>
+    <p class="sg-type__ui"><span class="u-eyebrow">Étiquette de section</span></p>
+    <p class="sg-type__meta">Texte : DM Sans 400</p>
+    <p class="u-lead">Conseil, intégration et développement d'IA pour les entreprises.</p>
+    <p>Texte courant, 16 à 17 px. Lisible, aéré, 65 caractères par ligne au maximum. Un <a class="sg-a" href="#">lien dans le texte</a> prend la couleur d'accent.</p>
+    <table class="sg-scale">
+      <tr><td>Titre 1</td><td>40 à 80 px</td></tr>
+      <tr><td>Titre 2</td><td>30 à 48 px</td></tr>
+      <tr><td>Titre 3</td><td>22 à 28 px</td></tr>
+      <tr><td>Texte d'introduction</td><td>18 à 21 px</td></tr>
+      <tr><td>Texte</td><td>16 à 17 px</td></tr>
+      <tr><td>Légende, étiquette</td><td>12 à 15 px</td></tr>
+    </table>
+  </div>
+
+  <h3 class="sg-h">Boutons et liens</h3>
+  <div class="u-cluster">
+    <a class="u-btn u-btn--primary" href="#">Parler de mon projet</a>
+    <a class="u-btn u-btn--secondary" href="#">Voir la méthode</a>
+    <a class="u-btn u-btn--ghost" href="#">Action discrète</a>
+    <a class="u-btn u-btn--primary" href="#" aria-disabled="true">Désactivé</a>
+    <a class="u-link" href="#">Lien fléché</a>
+  </div>
+
+  <h3 class="sg-h">Navigation</h3>
+  <div class="sg-navframe">
+    <header class="u-nav">
+      <a class="u-nav__brand" href="#" aria-label="AlcalSpark"><span class="u-nav__logo">Alcal<em>Spark</em></span><span class="u-nav__universe" data-for="ai">AI Studio</span></a>
+      <nav class="u-nav__nav" aria-label="Exemple"><ul class="u-nav__menu">
+        <li><a class="u-nav__link" href="#">Accueil</a></li>
+        <li><a class="u-nav__link" data-u="ai" href="#" aria-current="page">AI Studio</a></li>
+        <li><a class="u-nav__link" data-u="games" href="#">Games</a></li>
+      </ul></nav>
+    </header>
+  </div>
+  <p class="sg-note">Chaque onglet garde la couleur de son univers, le lien courant est souligné, et l'univers affiché est rappelé à côté du logo. Sur le vrai site, « À propos » et « Contact » complètent le menu.</p>
+
+  <h3 class="sg-h">Composants</h3>
+  <div class="u-grid sg-grid-2">
+    <a class="u-card u-streak" href="#"><span class="u-badge u-badge--accent">Statut</span> <span class="u-badge u-badge--alt">Exemple</span><h3>Carte cliquable</h3><p>Texte d'exemple sans contenu réel : il montre l'espacement et le survol.</p></a>
+    <div class="u-card u-glass"><span class="u-badge">Verre dépoli</span><h3>Panneau en verre</h3><p>Texte d'exemple, sans contenu réel.</p></div>
+  </div>
+  <div class="u-rows sg-rows">
+    <div class="u-row"><h3 class="u-row__title">Ligne de liste</h3><p class="u-row__text">Description d'exemple de la ligne.</p><a class="u-link" href="#">Voir</a></div>
+    <div class="u-row"><h3 class="u-row__title">Seconde ligne</h3><p class="u-row__text">Autre description d'exemple.</p><a class="u-link" href="#">Voir</a></div>
+  </div>
+  <div class="u-empty sg-gap"><strong>Aucun contenu pour le moment</strong>Cet état s'affiche tant qu'aucune donnée réelle n'existe. Jamais de faux contenu.</div>
+  <div class="u-faq sg-gap">
+    <details><summary>Question d'exemple</summary><div><p>Réponse d'exemple.</p></div></details>
+    <details><summary>Seconde question</summary><div><p>Autre réponse d'exemple.</p></div></details>
+  </div>
+  <form class="sg-gap" onsubmit="return false">
+    <div class="u-field"><label for="f-ai">Champ de formulaire</label><input id="f-ai" type="text" placeholder="Votre nom" /></div>
+  </form>
+
+  <h3 class="sg-h">Fonds et effets</h3>
+  <div class="sg-fx">
+    <figure class="sg-fx__tile u-aurora"><figcaption>Halos de lumière</figcaption></figure>
+    <figure class="sg-fx__tile u-grain" style="background:var(--u-surface)"><figcaption>Grain de pellicule</figcaption></figure>
+    <figure class="sg-fx__tile u-glass sg-fx__glass"><figcaption>Verre dépoli</figcaption></figure>
+    <figure class="sg-fx__tile u-streak" style="background:var(--u-surface)"><figcaption>Traînée (survolez)</figcaption></figure>
+  </div>
+  <hr class="u-rule sg-gap" />
+
+  <h3 class="sg-h">Transitions</h3>
+  <div class="sg-trans">
+    <div class="sg-bar" style="--d:var(--u-dur-1)"><span>160 ms</span><i></i></div>
+    <div class="sg-bar" style="--d:var(--u-dur-2)"><span>320 ms</span><i></i></div>
+    <div class="sg-bar" style="--d:var(--u-dur-3)"><span>600 ms</span><i></i></div>
+    <div class="sg-bar" style="--d:var(--u-dur-split)"><span>700 ms</span><i></i></div>
+  </div>
+  <p class="sg-note">Survolez ou touchez une ligne : 160 ms pour le focus, 320 ms pour les survols, 600 ms pour les traînées, 700 ms pour les grands panneaux. Courbe douce, sans rebond. Avec « réduire les animations » activé, tout devient instantané.</p>
+  <div class="sg-split" tabindex="0" aria-label="Démonstration de panneaux qui s'agrandissent">
+    <div class="sg-split__a"><span>Panneau A</span></div>
+    <div class="sg-split__b"><span>Panneau B</span></div>
+  </div>
+  <p class="sg-note">Démonstration de la transition envisagée pour l'accueil (phase 4, non commencée). Ce n'est pas la page d'accueil.</p>
+</article>
+
+<article class="sg-panel u-aurora u-grain" data-universe="games" aria-labelledby="sg-games-t">
+  <header class="sg-panel__head">
+    <span class="u-eyebrow">Univers 2</span>
+    <h2 id="sg-games-t">Games</h2>
+  </header>
+
+  <h3 class="sg-h">Couleurs</h3>
+  <ul class="sg-swatches">
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#07070B"></span><span class="sg-sw__name">Fond noir</span><code class="sg-sw__hex">#07070B</code><span class="sg-sw__role">Fond de page</span><span class="sg-sw__note">aplat</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#14141B"></span><span class="sg-sw__name">Anthracite</span><code class="sg-sw__hex">#14141B</code><span class="sg-sw__role">Sections alternées, cartes</span><span class="sg-sw__note">aplat</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#1D1D27"></span><span class="sg-sw__name">Anthracite relevé</span><code class="sg-sw__hex">#1D1D27</code><span class="sg-sw__role">Survol, panneaux</span><span class="sg-sw__note">aplat</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#0C1024"></span><span class="sg-sw__name">Bleu nuit</span><code class="sg-sw__hex">#0C1024</code><span class="sg-sw__role">Fonds cinématiques, dégradés</span><span class="sg-sw__note">aplat</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#ECE8E1"></span><span class="sg-sw__name">Blanc cassé</span><code class="sg-sw__hex">#ECE8E1</code><span class="sg-sw__role">Titres et paragraphes</span><span class="sg-sw__note">16.5:1 sur fond</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#A5A3AF"></span><span class="sg-sw__name">Texte atténué</span><code class="sg-sw__hex">#A5A3AF</code><span class="sg-sw__role">Descriptions, légendes</span><span class="sg-sw__note">8.1:1 sur fond</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#7C4DFF"></span><span class="sg-sw__name">Violet électrique</span><code class="sg-sw__hex">#7C4DFF</code><span class="sg-sw__role">Accent principal : boutons, filets</span><span class="sg-sw__note">4.2:1 sur fond (graphisme, boutons)</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#A98BFF"></span><span class="sg-sw__name">Violet texte</span><code class="sg-sw__hex">#A98BFF</code><span class="sg-sw__role">Liens, étiquettes</span><span class="sg-sw__note">6.8:1 sur anthracite</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#FFFFFF"></span><span class="sg-sw__name">Blanc sur violet</span><code class="sg-sw__hex">#FFFFFF</code><span class="sg-sw__role">Texte des boutons violets</span><span class="sg-sw__note">4.8:1 sur violet</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#3FA7FF"></span><span class="sg-sw__name">Bleu lumineux</span><code class="sg-sw__hex">#3FA7FF</code><span class="sg-sw__role">Accent secondaire</span><span class="sg-sw__note">7.8:1 sur fond</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#7CC2FF"></span><span class="sg-sw__name">Bleu texte</span><code class="sg-sw__hex">#7CC2FF</code><span class="sg-sw__role">Liens secondaires</span><span class="sg-sw__note">9.6:1 sur anthracite</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#385144"></span><span class="sg-sw__name">Vert historique</span><code class="sg-sw__hex">#385144</code><span class="sg-sw__role">Fil conducteur : filet de pied de page</span><span class="sg-sw__note">décoratif</span></li>
+  </ul>
+
+  <h3 class="sg-h">Typographies</h3>
+  <div class="sg-type">
+    <p class="sg-type__meta">Titres : Cormorant Garamond, 300, italique pour l'accent</p>
+    <p class="sg-type__h1 u-glow-text">Des mondes à <em>explorer</em></p>
+    <p class="sg-type__meta">Interface : Syne 500 à 700 (menus, boutons, étiquettes)</p>
+    <p class="sg-type__ui"><span class="u-eyebrow">Étiquette de section</span></p>
+    <p class="sg-type__meta">Texte : DM Sans 400</p>
+    <p class="u-lead">Un studio de jeux indépendant : exemple de texte d'introduction.</p>
+    <p>Texte courant, 16 à 17 px. Lisible, aéré, 65 caractères par ligne au maximum. Un <a class="sg-a" href="#">lien dans le texte</a> prend la couleur d'accent.</p>
+    <table class="sg-scale">
+      <tr><td>Titre 1</td><td>40 à 80 px</td></tr>
+      <tr><td>Titre 2</td><td>30 à 48 px</td></tr>
+      <tr><td>Titre 3</td><td>22 à 28 px</td></tr>
+      <tr><td>Texte d'introduction</td><td>18 à 21 px</td></tr>
+      <tr><td>Texte</td><td>16 à 17 px</td></tr>
+      <tr><td>Légende, étiquette</td><td>12 à 15 px</td></tr>
+    </table>
+  </div>
+
+  <h3 class="sg-h">Boutons et liens</h3>
+  <div class="u-cluster">
+    <a class="u-btn u-btn--primary" href="#">Découvrir le studio</a>
+    <a class="u-btn u-btn--secondary" href="#">Nous contacter</a>
+    <a class="u-btn u-btn--ghost" href="#">Action discrète</a>
+    <a class="u-btn u-btn--primary" href="#" aria-disabled="true">Désactivé</a>
+    <a class="u-link" href="#">Lien fléché</a>
+  </div>
+
+  <h3 class="sg-h">Navigation</h3>
+  <div class="sg-navframe">
+    <header class="u-nav">
+      <a class="u-nav__brand" href="#" aria-label="AlcalSpark"><span class="u-nav__logo">Alcal<em>Spark</em></span><span class="u-nav__universe" data-for="games">Games</span></a>
+      <nav class="u-nav__nav" aria-label="Exemple"><ul class="u-nav__menu">
+        <li><a class="u-nav__link" href="#">Accueil</a></li>
+        <li><a class="u-nav__link" data-u="ai" href="#">AI Studio</a></li>
+        <li><a class="u-nav__link" data-u="games" href="#" aria-current="page">Games</a></li>
+      </ul></nav>
+    </header>
+  </div>
+  <p class="sg-note">Chaque onglet garde la couleur de son univers, le lien courant est souligné, et l'univers affiché est rappelé à côté du logo. Sur le vrai site, « À propos » et « Contact » complètent le menu.</p>
+
+  <h3 class="sg-h">Composants</h3>
+  <div class="u-grid sg-grid-2">
+    <a class="u-card u-streak" href="#"><span class="u-badge u-badge--accent">Statut</span> <span class="u-badge u-badge--alt">Exemple</span><h3>Carte cliquable</h3><p>Texte d'exemple sans contenu réel : il montre l'espacement et le survol.</p></a>
+    <div class="u-card u-glass"><span class="u-badge">Verre dépoli</span><h3>Panneau en verre</h3><p>Texte d'exemple, sans contenu réel.</p></div>
+  </div>
+  <div class="u-rows sg-rows">
+    <div class="u-row"><h3 class="u-row__title">Ligne de liste</h3><p class="u-row__text">Description d'exemple de la ligne.</p><a class="u-link" href="#">Voir</a></div>
+    <div class="u-row"><h3 class="u-row__title">Seconde ligne</h3><p class="u-row__text">Autre description d'exemple.</p><a class="u-link" href="#">Voir</a></div>
+  </div>
+  <div class="u-empty sg-gap"><strong>Aucun contenu pour le moment</strong>Cet état s'affiche tant qu'aucune donnée réelle n'existe. Jamais de faux contenu.</div>
+  <div class="u-faq sg-gap">
+    <details><summary>Question d'exemple</summary><div><p>Réponse d'exemple.</p></div></details>
+    <details><summary>Seconde question</summary><div><p>Autre réponse d'exemple.</p></div></details>
+  </div>
+  <form class="sg-gap" onsubmit="return false">
+    <div class="u-field"><label for="f-games">Champ de formulaire</label><input id="f-games" type="text" placeholder="Votre nom" /></div>
+  </form>
+
+  <h3 class="sg-h">Fonds et effets</h3>
+  <div class="sg-fx">
+    <figure class="sg-fx__tile u-aurora"><figcaption>Halos de lumière</figcaption></figure>
+    <figure class="sg-fx__tile u-grain" style="background:var(--u-surface)"><figcaption>Grain de pellicule</figcaption></figure>
+    <figure class="sg-fx__tile u-glass sg-fx__glass"><figcaption>Verre dépoli</figcaption></figure>
+    <figure class="sg-fx__tile u-streak" style="background:var(--u-surface)"><figcaption>Traînée (survolez)</figcaption></figure>
+  </div>
+  <hr class="u-rule sg-gap" />
+
+  <h3 class="sg-h">Transitions</h3>
+  <div class="sg-trans">
+    <div class="sg-bar" style="--d:var(--u-dur-1)"><span>160 ms</span><i></i></div>
+    <div class="sg-bar" style="--d:var(--u-dur-2)"><span>320 ms</span><i></i></div>
+    <div class="sg-bar" style="--d:var(--u-dur-3)"><span>600 ms</span><i></i></div>
+    <div class="sg-bar" style="--d:var(--u-dur-split)"><span>700 ms</span><i></i></div>
+  </div>
+  <p class="sg-note">Survolez ou touchez une ligne : 160 ms pour le focus, 320 ms pour les survols, 600 ms pour les traînées, 700 ms pour les grands panneaux. Courbe douce, sans rebond. Avec « réduire les animations » activé, tout devient instantané.</p>
+  <div class="sg-split" tabindex="0" aria-label="Démonstration de panneaux qui s'agrandissent">
+    <div class="sg-split__a"><span>Panneau A</span></div>
+    <div class="sg-split__b"><span>Panneau B</span></div>
+  </div>
+  <p class="sg-note">Démonstration de la transition envisagée pour l'accueil (phase 4, non commencée). Ce n'est pas la page d'accueil.</p>
+</article>
     </div>
-  </section>
-
-  <section class="u-section u-section--line">
-    <div class="u-container">
-      <span class="u-eyebrow">Cartes et lignes</span>
-      <h2>Contenus</h2>
-      <div class="u-grid">
-        <a class="u-card" href="#">
-          <span class="u-badge u-badge--accent">Statut</span>
-          <h3>Carte cliquable</h3>
-          <p>Texte d'exemple sans contenu réel : il montre l'espacement et le survol.</p>
-        </a>
-        <div class="u-card">
-          <span class="u-badge">Neutre</span>
-          <h3>Carte simple</h3>
-          <p>Texte d'exemple.</p>
-        </div>
-      </div>
-      <div class="u-rows" style="margin-top:2rem">
-        <div class="u-row"><h3 class="u-row__title">Ligne de liste</h3><p class="u-row__text">Description d'exemple de la ligne.</p><a class="u-link" href="#">Voir</a></div>
-        <div class="u-row"><h3 class="u-row__title">Seconde ligne</h3><p class="u-row__text">Autre description d'exemple.</p><a class="u-link" href="#">Voir</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="u-section u-section--alt u-section--line">
-    <div class="u-container u-container--narrow">
-      <span class="u-eyebrow">État vide et FAQ</span>
-      <h2>Honnêteté du contenu</h2>
-      <div class="u-empty"><strong>Aucun jeu annoncé pour le moment</strong>Cet état s'affiche tant qu'aucune donnée réelle n'existe : jamais de faux contenu.</div>
-      <div class="u-faq" style="margin-top:2rem">
-        <details><summary>Question d'exemple</summary><div><p>Réponse d'exemple.</p></div></details>
-        <details><summary>Seconde question</summary><div><p>Autre réponse d'exemple.</p></div></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="u-section u-section--line">
-    <div class="u-container u-container--narrow">
-      <span class="u-eyebrow">Formulaire</span>
-      <h2>Champs</h2>
-      <form onsubmit="return false">
-        <div class="u-field"><label for="sg-nom">Nom</label><input id="sg-nom" type="text" autocomplete="name" /></div>
-        <div class="u-field"><label for="sg-msg">Message</label><textarea id="sg-msg"></textarea></div>
-        <button class="u-btn u-btn--primary" type="submit">Envoyer</button>
-      </form>
-    </div>
-  </section>
-
+  </div>
 </main>
-
-<!--@footer-->
-<script src="/js/universe-nav.js"></script>
 </body>
 </html>

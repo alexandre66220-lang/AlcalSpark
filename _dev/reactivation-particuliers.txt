@@ -1,0 +1,34 @@
+REACTIVATION DU PARCOURS PARTICULIERS
+=====================================
+
+Etat actuel (phase temporaire) : l'offre AI Studio est reservee aux professionnels et aux entreprises.
+Rien n'est supprime : tout le travail destine aux particuliers reste dans le depot.
+
+Interrupteurs (site.config.json)
+--------------------------------
+  "ENABLE_INDIVIDUAL_OFFERS": false   -> parcours Particuliers masque
+  "PUBLISH_CGV": false                -> CGV non publiques (brouillon)
+
+Ce qui est masque quand ENABLE_INDIVIDUAL_OFFERS = false (au build, via scripts/apply-config.mjs
+et scripts/apply-offers-flag.mjs ; blocs <!--IF:ENABLE_INDIVIDUAL_OFFERS--> ... <!--ELSE:...--> ... <!--ENDIF:...-->)
+  - pages ai/particuliers.html et en/ai/particuliers.html : non publiees, retirees du sitemap,
+    redirection TEMPORAIRE (302) vers /ai et /en/ai (fichier out/_redirects genere au build)
+  - ai.html / en/ai.html : boutons et carte "Particuliers", question FAQ "Particulier ou professionnel", titre et accroche adaptes
+  - ai/professionnels.html / en : barre de choix de parcours, liens vers Particuliers
+  - contact.html : choix "Particulier" du formulaire (le profil reste fixe sur "Professionnel ou entreprise"),
+    mention "offre reservee aux professionnels"
+  - guides ressources : CTA vers le parcours Particuliers remplaces par le parcours Professionnels
+  - about, portfolio, ressources, mentions legales, descriptions JSON-LD : "particuliers" retire
+  - blog Next.js : lien Particuliers (variable NEXT_PUBLIC_ENABLE_INDIVIDUAL_OFFERS, a mettre a true dans Netlify)
+  - prompt SPARK (desactive sur le site) : blocs Particuliers conditionnels aussi
+  - le build ECHOUE s'il reste un lien ou le mot "particulier" dans une page publiee (offers-flag)
+
+Pour reactiver (quand le mediateur est choisi et les conditions adaptees)
+-----------------------------------------------------------------------
+  1. Choisir un mediateur de la consommation et renseigner l'article 12 de cgv.html
+     (remplacer le champ <span class="cgv-field">), retirer le bandeau "A COMPLETER ET FAIRE VALIDER"
+     et la balise noindex, faire relire les CGV, puis ajouter /cgv au sitemap.xml.
+  2. Dans site.config.json : "ENABLE_INDIVIDUAL_OFFERS": true et "PUBLISH_CGV": true.
+  3. Netlify : variable NEXT_PUBLIC_ENABLE_INDIVIDUAL_OFFERS=true (blog).
+  4. Verifier : npm run lint, build, previsualisation, puis publication sur autorisation explicite.
+  Le build en mode true a ete teste : pages Particuliers publiees, sitemap, SEO, redirections OK.

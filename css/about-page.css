@@ -1,0 +1,162 @@
+/* Page À propos : studio indépendant, deux univers (AI Studio en vert, Games en violet et bleu).
+   Uniquement à partir des variables --u-* (tokens.css, universe-ai.css, universe-games.css).
+   Chaque carte d'univers pose son propre data-universe : les couleurs suiventent toutes seules. */
+
+/* ---- Hero : deux halos qui se répondent (vert à gauche, violet et bleu à droite) ---- */
+.ab-hero {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--u-nav-h) + clamp(3rem, 8vw, 6rem)) 0 clamp(3.5rem, 9vw, 7rem);
+  border-bottom: 1px solid var(--u-line);
+  background: #07090D;
+}
+.ab-hero::before,
+.ab-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 46rem;
+  height: 34rem;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  opacity: .9;
+}
+.ab-hero::before {
+  left: -14rem; top: -10rem;
+  background: radial-gradient(closest-side, rgba(74, 107, 90, .5), transparent 70%);
+  animation: ab-drift-a 16s ease-in-out infinite alternate;
+}
+.ab-hero::after {
+  right: -14rem; top: -6rem;
+  background:
+    radial-gradient(closest-side, rgba(124, 77, 255, .4), transparent 65%),
+    radial-gradient(closest-side at 70% 70%, rgba(63, 167, 255, .25), transparent 70%);
+  animation: ab-drift-b 18s ease-in-out infinite alternate;
+}
+.ab-hero__inner { position: relative; z-index: 1; }
+.ab-hero h1 {
+  max-width: 24ch;
+  text-wrap: balance;
+  font-size: clamp(2.3rem, 1.4rem + 4.2vw, 4.6rem);
+  line-height: 1.04;
+  margin-bottom: var(--u-sp-5);
+}
+.ab-hero .u-lead { max-width: 44rem; margin-bottom: var(--u-sp-6); }
+.ab-hero .u-cluster { gap: var(--u-sp-4); }
+.ab-hero__where { margin: var(--u-sp-6) 0 0; color: var(--u-muted); font-size: var(--u-fs-sm); }
+
+@keyframes ab-drift-a { to { transform: translate3d(3rem, 2rem, 0) scale(1.08); } }
+@keyframes ab-drift-b { to { transform: translate3d(-3rem, 1.5rem, 0) scale(1.06); } }
+
+/* ---- Histoire ---- */
+.ab-story { display: grid; gap: var(--u-sp-7); grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+@media (max-width: 56rem) { .ab-story { grid-template-columns: 1fr; gap: var(--u-sp-6); } }
+.ab-story p { max-width: 40rem; }
+.ab-path { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--u-sp-4); position: relative; }
+.ab-path::before {
+  content: "";
+  position: absolute;
+  left: .9rem; top: .6rem; bottom: .6rem;
+  width: 2px;
+  background: linear-gradient(to bottom, #5A8A6E, #7C4DFF 60%, #3FA7FF);
+  opacity: .7;
+}
+.ab-path li { position: relative; padding-left: 3rem; }
+.ab-path li::before {
+  content: "";
+  position: absolute;
+  left: .3rem; top: .35rem;
+  width: 1.2rem; height: 1.2rem;
+  border-radius: 50%;
+  background: var(--u-bg);
+  border: 2px solid var(--ab-dot, #5A8A6E);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ab-dot, #5A8A6E) 20%, transparent);
+}
+.ab-path h3 { font-size: var(--u-fs-h3); margin: 0 0 var(--u-sp-1); }
+.ab-path p { margin: 0; color: var(--u-muted); }
+
+/* ---- Les deux univers ---- */
+.ab-universes { display: grid; gap: var(--u-sp-6); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--u-sp-6); position: relative; }
+@media (max-width: 56rem) { .ab-universes { grid-template-columns: 1fr; } }
+.ab-universe {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--u-sp-4);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-lg);
+  color: var(--u-text);
+  background:
+    radial-gradient(34rem 18rem at 0% 0%, var(--u-glow), transparent 65%),
+    var(--u-surface);
+  overflow: hidden;
+  transition: border-color var(--u-dur-2) ease, transform var(--u-dur-2) ease;
+}
+.ab-universe:hover { border-color: var(--u-accent-text); transform: translateY(-3px); }
+.ab-universe h3 { font-size: var(--u-fs-h2); line-height: 1.1; margin: 0; }
+.ab-universe h4 {
+  margin: var(--u-sp-3) 0 var(--u-sp-2);
+  font-family: var(--u-font-ui);
+  font-size: var(--u-fs-xs);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--u-accent-text);
+}
+.ab-universe p { margin: 0; color: var(--u-muted); }
+.ab-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--u-sp-2); }
+.ab-list li { position: relative; padding-left: 1.4rem; }
+.ab-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .62em;
+  width: .5rem; height: .5rem;
+  border-radius: 50%;
+  background: var(--u-accent-text);
+}
+.ab-universe__cta { margin-top: auto; padding-top: var(--u-sp-4); }
+.ab-note { font-size: var(--u-fs-sm); border-left: 2px solid var(--u-accent-2-text); padding-left: var(--u-sp-3); }
+
+/* Transition entre les deux univers : filet dégradé vert vers violet et bleu */
+.ab-bridge {
+  height: 2px;
+  margin: var(--u-sp-7) 0 0;
+  border: 0;
+  background: linear-gradient(90deg, #5A8A6E, #7C4DFF 55%, #3FA7FF);
+  background-size: 200% 100%;
+  opacity: .8;
+  animation: ab-slide 9s linear infinite alternate;
+}
+@keyframes ab-slide { to { background-position: 100% 0; } }
+
+/* ---- Valeurs ---- */
+.ab-values { margin: var(--u-sp-6) 0 0; padding: 0; list-style: none; display: grid; gap: var(--u-sp-5); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 70rem) { .ab-values { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .ab-values { grid-template-columns: 1fr; } }
+.ab-value {
+  position: relative;
+  padding: var(--u-sp-5);
+  border: 1px solid var(--u-line);
+  border-top: 3px solid var(--ab-c, var(--u-accent-text));
+  border-radius: var(--u-radius);
+  background: var(--u-surface);
+}
+.ab-value h3 { margin: 0 0 var(--u-sp-2); font-size: var(--u-fs-h3); color: var(--ab-c, var(--u-text)); }
+.ab-value p { margin: 0; color: var(--u-muted); }
+
+/* ---- Appel à l'action final ---- */
+.ab-cta { text-align: center; border-top: 1px solid var(--u-line); }
+.ab-cta__inner { display: grid; justify-items: center; gap: var(--u-sp-4); }
+.ab-cta .u-lead { margin-inline: auto; }
+.ab-cta .u-cluster { justify-content: center; gap: var(--u-sp-4); }
+
+/* ---- Apparition douce au défilement (si JavaScript actif) ---- */
+.ab-js .ab-reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--u-dur-3) ease, transform var(--u-dur-3) ease; }
+.ab-js .ab-reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-hero::before, .ab-hero::after, .ab-bridge { animation: none; }
+  .ab-js .ab-reveal { opacity: 1; transform: none; transition: none; }
+  .ab-universe { transition: none; }
+}

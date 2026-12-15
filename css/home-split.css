@@ -154,20 +154,21 @@
 }
 
 /* ---------- Bureau : le panneau actif s'agrandit légèrement ---------- */
-@media (hover: hover) and (min-width: 56.01rem) {
+@media (hover: hover) and (min-width: 56.01rem) and (min-height: 34.01rem) {
   .sp:has(.sp__panel:hover) .sp__panel:not(:hover),
   .sp:has(.sp__panel:focus-visible) .sp__panel:not(:focus-visible) { flex-grow: .82; }
   .sp__panel:hover,
   .sp__panel:focus-visible { flex-grow: 1.22; }
 }
 /* Clavier sur tout écran large : même comportement via le focus */
-@media (min-width: 56.01rem) {
+@media (min-width: 56.01rem) and (min-height: 34.01rem) {
   .sp:has(.sp__panel:focus-visible) .sp__panel:not(:focus-visible) { flex-grow: .82; }
   .sp__panel:focus-visible { flex-grow: 1.22; }
 }
 
 /* ---------- Mobile : deux grandes sections verticales ---------- */
-@media (max-width: 56rem) {
+/* Écran large mais très bas (paysage téléphone) : même empilement que le mobile */
+@media (max-width: 56rem), (max-height: 34rem) {
   .sp { flex-direction: column; min-height: 0; }
   .sp__brand {
     position: static;
@@ -191,6 +192,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sp__bg, .sp__panel { transition: none; }
+  /* Pas d'agrandissement/rétrécissement : l'écran reste figé en deux moitiés égales. */
+  .sp .sp__panel, .sp .sp__panel:hover, .sp .sp__panel:focus-visible,
+  .sp:has(.sp__panel:hover) .sp__panel:not(:hover),
+  .sp:has(.sp__panel:focus-visible) .sp__panel:not(:focus-visible) { flex-grow: 1; }
   .sp__panel:hover .sp__bg, .sp__panel:focus-visible .sp__bg { transform: none; }
 }
 

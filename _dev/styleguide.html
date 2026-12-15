@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Guide de style, fondations de la refonte</title>
+<!-- Page de travail : exclue du build (build.sh) donc jamais publiée.
+     Univers affiché : ?u=ai | ?u=games | ?u=brand -->
+<link rel="stylesheet" href="/css/tokens.css" />
+<link rel="stylesheet" href="/css/universe-ai.css" />
+<link rel="stylesheet" href="/css/universe-games.css" />
+<link rel="stylesheet" href="/css/base.css" />
+<link rel="stylesheet" href="/css/components.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,400&family=Syne:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" />
+<link rel="alternate" hreflang="en" href="https://alcalspark.com/en/" />
+<script>
+  (function () {
+    var u = new URLSearchParams(location.search).get('u');
+    document.addEventListener('DOMContentLoaded', function () {
+      document.body.setAttribute('data-universe', ['ai', 'games', 'brand'].indexOf(u) > -1 ? u : 'brand');
+    });
+  })();
+</script>
+</head>
+<body data-universe="brand">
+<a class="u-skip" href="#contenu">Aller au contenu</a>
+<!--@nav-->
+
+<main class="u-main" id="contenu">
+
+  <section class="u-section">
+    <div class="u-container">
+      <span class="u-eyebrow">Fondations · phase 3</span>
+      <h1>Un seul langage, <em>deux univers</em></h1>
+      <p class="u-lead">Cette page de travail montre les composants communs. Les couleurs changent uniquement avec l'attribut <code>data-universe</code> posé sur la page.</p>
+      <div class="u-cluster">
+        <a class="u-btn u-btn--primary" href="?u=ai">Univers AI Studio</a>
+        <a class="u-btn u-btn--primary" href="?u=games">Univers Games</a>
+        <a class="u-btn u-btn--ghost" href="?u=brand">Marque neutre</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="u-section u-section--alt u-section--line">
+    <div class="u-container">
+      <span class="u-eyebrow">Boutons et liens</span>
+      <h2>Actions</h2>
+      <div class="u-cluster">
+        <a class="u-btn u-btn--primary" href="#">Action principale</a>
+        <a class="u-btn u-btn--ghost" href="#">Action secondaire</a>
+        <a class="u-btn u-btn--primary" href="#" aria-disabled="true">Désactivé</a>
+        <a class="u-link" href="#">Lien fléché</a>
+      </div>
+      <p class="u-prose" style="margin-top:1.5rem">Un paragraphe avec <a href="#">un lien dans le texte</a> et du texte atténué : <span class="u-muted">ce gris reste lisible (contraste supérieur à 6:1).</span></p>
+    </div>
+  </section>
+
+  <section class="u-section u-section--line">
+    <div class="u-container">
+      <span class="u-eyebrow">Cartes et lignes</span>
+      <h2>Contenus</h2>
+      <div class="u-grid">
+        <a class="u-card" href="#">
+          <span class="u-badge u-badge--accent">Statut</span>
+          <h3>Carte cliquable</h3>
+          <p>Texte d'exemple sans contenu réel : il montre l'espacement et le survol.</p>
+        </a>
+        <div class="u-card">
+          <span class="u-badge">Neutre</span>
+          <h3>Carte simple</h3>
+          <p>Texte d'exemple.</p>
+        </div>
+      </div>
+      <div class="u-rows" style="margin-top:2rem">
+        <div class="u-row"><h3 class="u-row__title">Ligne de liste</h3><p class="u-row__text">Description d'exemple de la ligne.</p><a class="u-link" href="#">Voir</a></div>
+        <div class="u-row"><h3 class="u-row__title">Seconde ligne</h3><p class="u-row__text">Autre description d'exemple.</p><a class="u-link" href="#">Voir</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="u-section u-section--alt u-section--line">
+    <div class="u-container u-container--narrow">
+      <span class="u-eyebrow">État vide et FAQ</span>
+      <h2>Honnêteté du contenu</h2>
+      <div class="u-empty"><strong>Aucun jeu annoncé pour le moment</strong>Cet état s'affiche tant qu'aucune donnée réelle n'existe : jamais de faux contenu.</div>
+      <div class="u-faq" style="margin-top:2rem">
+        <details><summary>Question d'exemple</summary><div><p>Réponse d'exemple.</p></div></details>
+        <details><summary>Seconde question</summary><div><p>Autre réponse d'exemple.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="u-section u-section--line">
+    <div class="u-container u-container--narrow">
+      <span class="u-eyebrow">Formulaire</span>
+      <h2>Champs</h2>
+      <form onsubmit="return false">
+        <div class="u-field"><label for="sg-nom">Nom</label><input id="sg-nom" type="text" autocomplete="name" /></div>
+        <div class="u-field"><label for="sg-msg">Message</label><textarea id="sg-msg"></textarea></div>
+        <button class="u-btn u-btn--primary" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!--@footer-->
+<script src="/js/universe-nav.js"></script>
+</body>
+</html>

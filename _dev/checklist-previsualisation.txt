@@ -1,0 +1,64 @@
+ALCALSPARK - CHECKLIST DE PREVISUALISATION
+Branche : refonte-two-universes (dernier commit poussé : voir "git log")
+Rien n'est déployé en production. Aucune fusion dans la branche principale.
+
+1. OBTENIR LA PREVISUALISATION (à faire par vous)
+   - Netlify > projet "alcalspark" > Site configuration > Build & deploy > Branches and deploy contexts.
+   - Vérifier que "Branch deploys" est sur "All" ou que la branche "refonte-two-universes" est ajoutée.
+     (Dans ce cas Netlify construit la branche à chaque push, sans toucher à alcalspark.com.)
+   - URL attendue de la prévisualisation :
+       https://refonte-two-universes--alcalspark.netlify.app
+   - Si Netlify ne construit pas la branche : l'ouvrir dans l'onglet Deploys > "Deploy a branch"
+     ne modifie pas la production non plus, mais ne le faites que si vous êtes sûr de choisir
+     cette branche et PAS la production.
+   - Je n'ai pas pu contacter cette URL depuis ma session (réseau restreint) : je n'ai donc
+     pas pu vérifier que le build de la branche est passé. Regardez le statut du build dans
+     l'onglet Deploys.
+
+2. A VERIFIER SUR LA PREVISUALISATION (remplacez BASE par l'URL ci-dessus)
+   Pages (doivent répondre 200) :
+     BASE/            BASE/en/
+     BASE/ai          BASE/en/ai
+     BASE/games       BASE/en/games
+     BASE/about       BASE/contact
+     BASE/portfolio   BASE/ressources     BASE/blog/
+   Redirections (doivent répondre 301 puis arriver sur la cible) :
+     BASE/services                      -> /ai
+     BASE/services/creation-web         -> /ai
+     BASE/tarifs                        -> /ai
+     BASE/agences                       -> /ai
+     BASE/offre-site-artisan-btp        -> /ai
+     BASE/portfolio/hero-3d-assistant-ia -> /portfolio
+     BASE/en/services                   -> /en/ai
+     BASE/en/tarifs                     -> /en/ai
+     BASE/en/about                      -> /en/
+     BASE/en/contact                    -> /en/
+   Fichiers internes (doivent répondre 404) :
+     BASE/_archive/legacy-pages/tarifs.html
+     BASE/_dev/styleguide.html
+     BASE/scripts/lint.mjs
+     BASE/data/games.json   (voir remarque ci-dessous)
+     BASE/site.config.json
+     BASE/netlify/system-prompt.md
+   Remarque : data/games.json est copié dans le dossier publié (out/data) pour l'instant.
+   Il ne contient que {"projects": []}. Dites-moi si vous préférez l'exclure du dossier publié.
+
+3. A REGARDER A L'OEIL
+   - Accueil : deux panneaux AI Studio / Games, survol sur ordinateur, empilés sur mobile.
+   - /ai : cartes, tarifs (automatisation), FAQ, bouton "Écrire à ALCALSPARK".
+   - /games : page d'attente, aucun jeu, aucune date, aucune plateforme.
+   - /contact : un seul formulaire, liste de sujets mise à jour, plus de packs ni de BTP.
+   - /about : section "Un studio, deux univers".
+   - Menu mobile (bouton burger), sélecteur de langue (FR/EN seulement quand une version existe).
+   - SPARK : le bouton flottant ne doit apparaître nulle part (désactivé volontairement).
+   - Pages anciennes (portfolio, ressources, produits, CGV) : nouvelle navigation et nouveau pied de page.
+
+4. ATTENTION AUX FORMULAIRES
+   - Le formulaire de contact envoie un vrai e-mail (Web3Forms) même depuis la prévisualisation.
+     Si vous testez, écrivez "TEST" dans le message.
+   - Le formulaire brief artisan BTP (/brief-site-artisan-btp) reste en ligne, non indexé.
+
+5. APRES VALIDATION (uniquement sur votre demande explicite)
+   - Fusion dans la branche principale et déploiement : je ne les fais pas sans votre accord.
+   - Réactiver SPARK plus tard : passer SPARK_ENABLED à true dans js/main.js (et remettre les
+     balises du widget dans ai.html / en/ai.html si vous voulez qu'il y soit aussi).

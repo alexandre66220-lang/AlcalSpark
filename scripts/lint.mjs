@@ -226,6 +226,7 @@ for (const p of ["brief-site-artisan-btp.html", "en/brief-site-artisan-btp.html"
 // Lien CGV dans le pied de page de chaque page.
 for (const f of htmlFiles) {
   const html = readFileSync(f, "utf-8");
+  if (html.includes("<!--@footer-->")) continue; // pied de page assemble depuis partials/ (verifie plus bas)
   if (!/<li><a href="\/cgv">/.test(html)) fail("cgv", `${rel(f)}: lien CGV absent du pied de page`);
 }
 
@@ -282,6 +283,7 @@ for (const f of publicHtml) {
 for (const f of publicHtml) {
   const html = readFileSync(f, "utf-8");
   const r = rel(f).replace(/\\/g, "/");
+  if (html.includes("<!--@nav-->")) continue; // nouveau menu assemble depuis partials/ (verifie plus bas)
   if (!/automatisation-ia"[^>]*class="nav-link[^"]*">(?:Automatisation IA|AI Automation|AI automation)</.test(html)) fail("refonte", `${r}: lien 'Automatisation IA' absent du menu`);
   const navHtml = (html.match(/<nav id="navbar"[\s\S]*?<\/nav>/) || [""])[0] + (html.match(/<div class="nav-mobile"[\s\S]*?<\/div>/) || [""])[0];
   if (!/offre-site-artisan-btp/.test(r) && /offre-site-artisan-btp/.test(navHtml)) fail("refonte", `${r}: l'offre BTP ne doit pas figurer dans le menu`);
@@ -347,17 +349,15 @@ for (const [file, needle] of [
   if (!readFileSync(join(ROOT, file), "utf-8").includes(needle)) fail("refonte", `${file}: ligne de sous-traitance absente`);
 }
 
-// Accueil et tarifs : sections et textes cles.
+// Accueil "une marque, deux univers" : structure attendue, aucun prix ni delai en dur.
 for (const [file, needles] of [
-  ["index.html", ['id="offres"', 'href="/services/automatisation-ia"', 'href="/tarifs"', "Pour les entreprises", "/agences"]],
-  ["en/index.html", ['id="offres"', 'href="/en/services/automatisation-ia"', 'href="/en/tarifs"', "For businesses", "/en/agencies"]],
+  ["index.html", ['href="/ai"', 'href="/games"', "ONE BRAND. TWO UNIVERSES.", 'data-universe="ai"', 'data-universe="games"', "<!--@nav-->", "<!--@footer-->"]],
+  ["en/index.html", ['href="/en/ai"', 'href="/en/games"', "ONE BRAND. TWO UNIVERSES.", 'data-universe="ai"', 'data-universe="games"', "<!--@nav-->", "<!--@footer-->"]],
 ]) {
   const html = readFileSync(join(ROOT, file), "utf-8");
   for (const n of needles) if (!html.includes(n)) fail("refonte", `${file}: element attendu absent (${n})`);
-  if (/offre-site-artisan-btp|Artisan du BTP|Construction trades/.test(html.replace(/<!--[\s\S]*?-->/g, ""))) fail("refonte", `${file}: l'offre BTP ne doit plus apparaitre sur l'accueil`);
-  const hero = (html.match(/<h1 class="hero-title"[\s\S]*?<div class="hero-actions">/) || [""])[0];
-  if (!/\{\{DELAI_PLAGE(?:_EN)?\}\}/.test(hero) || !hero.includes("{{PRIX_ESSENTIEL}}") || /2 à 3|2 to 3|5 jours|5 days/.test(hero)) fail("refonte", `${file}: le hero doit annoncer le prix Essentiel et la fourchette {{DELAI_PLAGE}} via la config`);
-  if (/<h2[^>]*>[^<]*(?:Pourquoi AlcalSpark existe|Why AlcalSpark exists)/i.test(html)) fail("refonte", `${file}: bloc 'Pourquoi AlcalSpark existe' a retirer`);
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) fail("refonte", `${file}: la page doit avoir exactement un h1`);
+  if (/\{\{(?:PRIX|DELAI|CAPACITE)_/.test(html) || /"@type": "Offer"/.test(html)) fail("refonte", `${file}: l'accueil ne doit annoncer ni prix ni delai ni Offer (SPARK/AI Studio uniquement)`);
 }
 // PageSpeed : uniquement des valeurs reelles de la config, jamais en dur.
 for (const f of publicHtml) {
@@ -366,11 +366,20 @@ for (const f of publicHtml) {
     fail("refonte", `${rel(f)}: score PageSpeed ecrit en dur (utiliser PAGESPEED_MOBILE / PAGESPEED_DESKTOP de site.config.json)`);
   }
 }
-// Offres JSON-LD : la page d'accueil et /tarifs declarent leurs Offers.
-for (const f of ["index.html", "en/index.html", "tarifs.html", "en/tarifs.html"]) {
+// Offres JSON-LD : /tarifs declare ses Offers.
+for (const f of ["tarifs.html", "en/tarifs.html"]) {
   const html = readFileSync(join(ROOT, f), "utf-8");
   if (!/"@type": "Offer"/.test(html) || !html.includes('"price": "{{PRIX_ESSENTIEL}}"')) fail("refonte", `${f}: makesOffer sans les Offers de la grille`);
   if (/"priceRange": "€€€"/.test(html)) fail("refonte", `${f}: priceRange generique a remplacer`);
+}
+
+// Partiels du nouveau menu et du nouveau pied de page.
+for (const lang of ["fr", "en"]) {
+  const pre = lang === "en" ? "/en" : "";
+  const nav = readFileSync(join(ROOT, "partials", `nav.${lang}.html`), "utf-8");
+  const foot = readFileSync(join(ROOT, "partials", `footer.${lang}.html`), "utf-8");
+  for (const h of [`${pre}/ai`, `${pre}/games`]) if (!nav.includes(`href="${h}"`)) fail("refonte", `partials/nav.${lang}.html: lien ${h} absent`);
+  if (!/href="\/cgv"/.test(foot)) fail("cgv", `partials/footer.${lang}.html: lien CGV absent`);
 }
 
 /* 10. Articles de blog statiques (blog-static/<slug>/index.html) ------- */

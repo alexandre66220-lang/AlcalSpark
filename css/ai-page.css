@@ -1,35 +1,89 @@
-/* Page AI Studio (/ai) : mise en page spécifique, uniquement à partir des variables --u-* */
+/* Pages AI Studio (/ai, /ai/particuliers, /ai/professionnels) : mise en page spécifique,
+   uniquement à partir des variables --u-* (tokens.css, universe-ai.css). */
 .ai-hero {
   position: relative;
-  padding: calc(var(--u-nav-h) + clamp(3rem, 8vw, 6rem)) 0 clamp(3rem, 8vw, 6rem);
+  padding: calc(var(--u-nav-h) + clamp(2.5rem, 7vw, 5rem)) 0 clamp(3rem, 8vw, 6rem);
   border-bottom: 1px solid var(--u-line);
 }
 .ai-hero__inner { position: relative; }
 .ai-hero h1 {
   font-size: clamp(2.2rem, 1.5rem + 3.4vw, 4rem);
-  max-width: 20ch;
+  max-width: 22ch;
   margin-bottom: var(--u-sp-5);
 }
-.ai-hero .u-lead { margin-bottom: var(--u-sp-6); }
-.ai-cards { margin-top: var(--u-sp-6); }
-.ai-cards .u-card { display: flex; flex-direction: column; gap: var(--u-sp-3); }
-.ai-cards .u-card .u-link { margin-top: auto; }
-.ai-rows { margin-top: var(--u-sp-6); }
-.ai-rows .u-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 11rem; }
-.ai-rows .u-row > :last-child { justify-self: end; text-align: right; }
-@media (max-width: 720px) {
-  .ai-rows .u-row { grid-template-columns: 1fr; }
-  .ai-rows .u-row > :last-child { justify-self: start; text-align: left; }
+.ai-hero .u-lead { margin-bottom: var(--u-sp-5); }
+.ai-hero__sub { margin: var(--u-sp-5) 0 0; }
+.ai-hero__note { color: var(--u-muted); font-size: var(--u-fs-sm); max-width: 40rem; }
+.ai-bigbtn { padding-inline: var(--u-sp-6); }
+
+/* Pastille rassurante : "Aucune connaissance préalable n'est nécessaire" */
+.ai-reassure {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-sp-3);
+  margin: 0 0 var(--u-sp-6);
+  padding: .55rem 1rem;
+  border: 1px solid var(--u-accent-text);
+  border-radius: 1.5rem;
+  color: var(--u-text);
+  font-size: var(--u-fs-sm);
 }
-.ai-price {
-  margin: 0;
-  font-family: var(--u-font-display);
-  font-size: var(--u-fs-h3);
-  color: var(--u-accent-text);
-  white-space: nowrap;
+.ai-reassure__dot {
+  flex: none;
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: var(--u-accent-text);
 }
-.ai-note { margin-top: var(--u-sp-5); color: var(--u-muted); font-size: var(--u-fs-sm); }
-.ai-steps { margin: var(--u-sp-6) 0 0; padding: 0; list-style: none; }
+
+/* Barre de choix du parcours (sous-pages) */
+.ai-switch {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: var(--u-sp-1);
+  margin-bottom: var(--u-sp-5);
+  padding: var(--u-sp-1);
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-pill);
+}
+.ai-switch a {
+  padding: .45rem 1rem;
+  border-radius: var(--u-radius-pill);
+  color: var(--u-muted);
+  font-family: var(--u-font-ui);
+  font-size: var(--u-fs-sm);
+  text-decoration: none;
+}
+.ai-switch a:hover { color: var(--u-text); }
+.ai-switch a[aria-current="page"] { background: var(--u-accent); color: var(--u-text); }
+
+/* Deux grandes cartes de parcours */
+.ai-paths { margin-top: var(--u-sp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.ai-path { display: flex; flex-direction: column; gap: var(--u-sp-3); padding: var(--u-sp-7) var(--u-sp-6); }
+.ai-path h3 { font-size: var(--u-fs-h3); }
+.ai-path .u-link { margin-top: auto; padding-top: var(--u-sp-3); }
+
+/* Listes */
+.ai-check, .ai-list { margin: 0; padding: 0; list-style: none; }
+.ai-check { margin-top: var(--u-sp-5); display: grid; gap: var(--u-sp-3); }
+.ai-check li, .ai-list li { position: relative; padding-left: 1.6rem; }
+.ai-check li::before, .ai-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: .7rem;
+  height: 1px;
+  background: var(--u-accent-text);
+}
+.ai-list { margin-top: var(--u-sp-4); display: grid; gap: var(--u-sp-2); color: var(--u-muted); font-size: var(--u-fs-sm); }
+
+/* Quatre piliers */
+.ai-pillars, .ai-steps, .ai-calm, .ai-princ { margin: var(--u-sp-6) 0 0; padding: 0; list-style: none; }
+.ai-pillars { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.ai-pillar { display: flex; flex-direction: column; }
 .ai-step__n {
   display: block;
   margin-bottom: var(--u-sp-3);
@@ -38,9 +92,41 @@
   letter-spacing: .2em;
   color: var(--u-accent-2-text);
 }
+.ai-steps, .ai-princ { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); }
+.ai-calm .u-card { font-size: var(--u-fs-base); }
+
+/* Exemples de thématiques */
+.ai-themes {
+  margin: var(--u-sp-6) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--u-sp-3) var(--u-sp-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+.ai-themes li {
+  padding: var(--u-sp-4) 0;
+  border-top: 1px solid var(--u-line);
+}
+.ai-note { margin-top: var(--u-sp-5); color: var(--u-muted); font-size: var(--u-fs-sm); max-width: 44rem; }
+.ai-levels { margin-top: var(--u-sp-7); }
+.ai-levels h3 { margin-bottom: var(--u-sp-4); }
+.ai-levels .u-card h4 { margin-bottom: var(--u-sp-2); }
+
+/* Formats et tarif */
+.ai-formats { margin-top: var(--u-sp-6); }
+.ai-lede { margin-top: var(--u-sp-6); max-width: 46rem; color: var(--u-text); }
+.ai-tarif {
+  margin: var(--u-sp-5) 0 0;
+  padding: var(--u-sp-4) var(--u-sp-5);
+  max-width: 46rem;
+  border-left: 2px solid var(--u-accent-text);
+  color: var(--u-text);
+  font-family: var(--u-font-display);
+  font-size: var(--u-fs-lg);
+}
+
 .ai-cta { text-align: center; border-top: 1px solid var(--u-line); }
 .ai-cta__inner { display: grid; justify-items: center; gap: var(--u-sp-4); }
 .ai-cta .u-cluster { justify-content: center; }
 .ai-cta .u-lead { margin-inline: auto; }
-
-/* (widget SPARK désactivé : règle de polices retirée) */

@@ -134,7 +134,7 @@ for (const p of pages) {
       if (canon && last && last.item !== canon) bad(p, `BreadcrumbList : dernier element ${last.item} different du canonical`);
     }
   }
-  const hasFaqHtml = /class="(?:faq-item|hm-faq)/.test(html) || /<h2[^>]*>\s*(?:FAQ|Questions fr[ée]quentes|Frequently asked questions)\s*<\/h2>/i.test(html);
+  const hasFaqHtml = /class="(?:faq-item|hm-faq|u-faq)/.test(html) || /<h2[^>]*>\s*(?:FAQ|Questions fr[ée]quentes|Frequently asked questions)\s*<\/h2>/i.test(html);
   if (hasFaqHtml && !types.includes("FAQPage")) bad(p, "FAQ affichee sans JSON-LD FAQPage");
   if (!hasFaqHtml && types.includes("FAQPage")) bad(p, "JSON-LD FAQPage sans FAQ affichee");
   if (types.includes("LocalBusiness")) bad(p, "entite LocalBusiness : utiliser ProfessionalService");

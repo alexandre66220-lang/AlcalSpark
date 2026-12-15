@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="/css/universe-games.css?v=p4-1" />
 <link rel="stylesheet" href="/css/base.css?v=p4-1" />
 <link rel="stylesheet" href="/css/components.css?v=p4-1" />
+<link rel="stylesheet" href="/css/spark-widget.css?v=4" />
 <link rel="stylesheet" href="/css/ai-page.css?v=p4-1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -252,6 +253,67 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://alcalspark.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI Studio",
+          "item": "https://alcalspark.com/ai"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu'est-ce que n8n et à quoi ça sert concrètement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "n8n est un outil qui relie automatiquement vos logiciels et vos formulaires entre eux (site web, boîte mail, tableur, outils de devis ou de facturation). Concrètement, une demande reçue sur votre site peut envoyer un email de confirmation au prospect, vous notifier et s'enregistrer dans un tableur, sans aucune saisie manuelle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coûte une automatisation ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deux options, à prix fixe : la capture de leads à +{{PRIX_AUTOMATISATION_LEADS}} € (formulaire, email de confirmation, notification, tableur) et le workflow complet à +{{PRIX_AUTOMATISATION_COMPLET}} € (relances, devis, notifications). Elles s'ajoutent à un projet de site. {{PRIX_MENTION}}."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel est le délai de mise en place ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{DELAI_AUTOMATISATION}} pour chaque option d'automatisation, une fois le besoin cadré. Pour un assistant IA ou une application sur mesure, le délai est défini au devis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mes outils actuels sont-ils compatibles ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "n8n se connecte à un très grand nombre d'outils courants. Décrivez ceux que vous utilisez dans le formulaire de contact : vous recevez une réponse sous 24 h indiquant ce qui est faisable."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body data-universe="ai">
 <a class="u-skip" href="#contenu">Aller au contenu</a>
@@ -281,11 +343,10 @@
           <p>Demandes de devis à recopier, relances faites à la main, leads qui se perdent : je construis les workflows n8n qui s'en chargent, connectés à vos outils.</p>
           <span class="u-link">Voir l'automatisation</span>
         </a>
-        <a class="u-card" href="/portfolio/hero-3d-assistant-ia">
+        <div class="u-card">
           <h3>Assistant IA sur votre site</h3>
           <p>Un assistant conversationnel limité à votre activité, qui répond en continu aux questions de vos visiteurs et les oriente vers la prise de contact. SPARK, sur ce site, en est la démonstration.</p>
-          <span class="u-link">Voir la réalisation</span>
-        </a>
+        </div>
         <a class="u-card" href="/services/applications-saas">
           <h3>Applications et outils sur mesure</h3>
           <p>Tableau de bord, outil métier ou application web : de l'idée au produit fonctionnel, avec intégrations, authentification et mise en production.</p>
@@ -361,5 +422,7 @@
 
 <!--@footer-->
 <script src="/js/universe-nav.js?v=p5-1"></script>
+<script src="/js/spark-chat-core.js?v=4" defer></script>
+<script src="/js/spark-widget.js?v=4" defer></script>
 </body>
 </html>

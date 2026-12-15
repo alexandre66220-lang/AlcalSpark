@@ -24,6 +24,8 @@ rsync -a \
   --exclude=/scripts \
   --exclude=/articles \
   --exclude=/_archive \
+  --exclude=/_dev \
+  --exclude=/partials \
   --exclude="*.md" \
   . out/
 
@@ -32,6 +34,9 @@ node scripts/check-prompt.mjs
 
 echo "[build] Application de site.config.json (prix, horaires, liens)..."
 node scripts/apply-config.mjs out
+
+echo "[build] Assemblage de la navigation et du pied de page communs..."
+node scripts/build-nav.mjs out
 
 # Build Next.js blog uniquement si les variables Sanity sont disponibles
 if [ -n "${NEXT_PUBLIC_SANITY_PROJECT_ID:-}" ]; then

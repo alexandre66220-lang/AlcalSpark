@@ -1,0 +1,20 @@
+<!-- Navigation commune (FR). Assemblée au build par scripts/build-nav.mjs. -->
+<script>document.documentElement.classList.add('js');</script>
+<header class="u-nav" id="u-nav">
+  <a class="u-nav__brand" href="/" aria-label="AlcalSpark, Accueil">
+    <span class="u-nav__logo">Alcal<em>Spark</em></span>
+    <span class="u-nav__universe" data-for="ai">AI Studio</span>
+    <span class="u-nav__universe" data-for="games">Games</span>
+  </a>
+  <nav class="u-nav__nav" aria-label="Navigation principale">
+    <ul class="u-nav__menu" id="u-menu">
+      <li><a class="u-nav__link" data-nav="home" href="/">Accueil</a></li>
+      <li><a class="u-nav__link" data-nav="ai" data-u="ai" href="/ai">AI Studio</a></li>
+      <li><a class="u-nav__link" data-nav="games" data-u="games" href="/games">Games</a></li>
+      <li><a class="u-nav__link" data-nav="about" href="/about">À propos</a></li>
+      <li><a class="u-nav__link" data-nav="contact" href="/contact">Contact</a></li>
+      <!--@lang-->
+    </ul>
+  </nav>
+  <button class="u-nav__burger" type="button" aria-expanded="false" aria-controls="u-menu" aria-label="Ouvrir le menu"><span></span></button>
+</header>

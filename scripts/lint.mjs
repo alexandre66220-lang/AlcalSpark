@@ -28,7 +28,7 @@ import { spawnSync } from "child_process";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const config = JSON.parse(readFileSync(join(ROOT, "site.config.json"), "utf-8"));
-const SKIP = new Set(["node_modules", ".git", "out", "blog-app", "blog-static", "design_handoff_alcalspark_da", "netlify", ".claude", "captures-fix-visuel", "captures-hero"]);
+const SKIP = new Set(["_dev", "_archive", "partials", "node_modules", ".git", "out", "blog-app", "blog-static", "design_handoff_alcalspark_da", "netlify", ".claude", "captures-fix-visuel", "captures-hero"]);
 
 function walk(dir, ext, out = []) {
   for (const e of readdirSync(dir)) {

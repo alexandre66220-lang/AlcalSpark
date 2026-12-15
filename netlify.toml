@@ -257,6 +257,47 @@
   status = 301
 
 
+# Offre Site artisan BTP : retirée (AI Studio = conseil, formation, accompagnement)
+[[redirects]]
+  from = "/brief-site-artisan-btp"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/brief-site-artisan-btp.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/brief-site-artisan-btp-merci"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/brief-site-artisan-btp-merci.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/brief-site-artisan-btp"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/brief-site-artisan-btp.html"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/brief-site-artisan-btp-merci"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/brief-site-artisan-btp-merci.html"
+  to = "/en/ai"
+  status = 301
+
 # Applications et automatisation : plus proposées (AI Studio = conseil, formation, accompagnement)
 [[redirects]]
   from = "/services/applications-saas"

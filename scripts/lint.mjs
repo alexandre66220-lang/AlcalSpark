@@ -132,29 +132,9 @@ for (const f of htmlFiles) {
   }
 }
 
-/* 4. Pages de l'offre artisan --------------------------------------- */
-const OFFRE_PAGES = [
-  "brief-site-artisan-btp.html",
-  "brief-site-artisan-btp-merci.html",
-  "en/brief-site-artisan-btp.html",
-  "en/brief-site-artisan-btp-merci.html",
-  "js/testimonials.js",
-];
-for (const p of OFFRE_PAGES) {
-  const file = join(ROOT, p);
-  if (!existsSync(file)) {
-    fail("offre", `${p} est absent`);
-    continue;
-  }
-  const txt = readFileSync(file, "utf-8");
-  const visible = p.endsWith(".html")
-    ? txt.replace(/<script\b[\s\S]*?<\/script>/g, "").replace(/<style\b[\s\S]*?<\/style>/g, "")
-    : txt;
-  const dash = visible.match(/[—–]/);
-  if (dash) fail("offre", `${p}: tiret cadratin ou demi-cadratin interdit (${JSON.stringify(visible.slice(Math.max(0, dash.index - 30), dash.index + 30))})`);
-  if (/brief/.test(p) && p.endsWith(".html") && !/<meta name="robots" content="noindex/.test(txt)) {
-    fail("offre", `${p}: doit etre en noindex`);
-  }
+/* 4. Pages de l'offre artisan : retirees (archivees, redirigees en 301) ------- */
+for (const p of ["brief-site-artisan-btp.html", "brief-site-artisan-btp-merci.html", "en/brief-site-artisan-btp.html", "en/brief-site-artisan-btp-merci.html"]) {
+  if (existsSync(join(ROOT, p))) fail("offre", `${p} ne doit plus etre publie (offre BTP retiree, voir _archive/legacy-pages/)`);
 }
 
 /* 5. Syntaxe JS ------------------------------------------------------ */
@@ -166,7 +146,7 @@ for (const f of walk(join(ROOT, "js"), ".js")) {
 /* 6. Sitemap --------------------------------------------------------- */
 const sitemap = readFileSync(join(ROOT, "sitemap.xml"), "utf-8");
 for (const u of ["brief-site-artisan-btp", "brief-site-artisan-btp-merci"]) {
-  if (sitemap.includes(u)) fail("sitemap", `${u} ne doit pas etre dans le sitemap (noindex)`);
+  if (sitemap.includes(u)) fail("sitemap", `${u} ne doit pas etre dans le sitemap (page retiree)`);
 }
 
 // Toute page indexable (sans noindex) doit etre dans le sitemap ; toute page noindex en est exclue.
@@ -201,25 +181,11 @@ if (!existsSync(cgvFile)) {
     console.warn("[cgv] avertissement : plus aucun champ entre crochets, retirer le bandeau et le noindex, puis lancer npm run fix-sitemap.");
   }
   // Valeurs chiffrees : jamais en dur, toujours via les jetons de site.config.json.
-  const hard = [
-    [config.PRIX_FIXE, "{{PRIX_FIXE}}"],
-    [config.PRIX_MAINTENANCE, "{{PRIX_MAINTENANCE}}"],
-    [config.ACOMPTE_MONTANT, "{{ACOMPTE_MONTANT}}"],
-    [config.SOLDE_MONTANT, "{{SOLDE_MONTANT}}"],
-  ];
-  for (const [n, token] of hard) {
-    if (new RegExp(`(?<![0-9{])${n}\\s*€`).test(article)) fail("cgv", `montant ${n} € ecrit en dur dans cgv.html, utiliser ${token}`);
-  }
-  for (const t of ["PRIX_FIXE", "PRIX_MAINTENANCE", "ACOMPTE_MONTANT", "ACOMPTE_POURCENT", "SOLDE_MONTANT", "SOLDE_POURCENT", "PRIX_MENTION", "PAIEMENT_PACK_ACOMPTE_POURCENT", "PAIEMENT_SURMESURE_3_POURCENT"]) {
-    if (!cgv.includes(`{{${t}}}`)) fail("cgv", `cgv.html n'utilise pas le jeton {{${t}}}`);
-  }
-}
-for (const p of ["brief-site-artisan-btp.html", "en/brief-site-artisan-btp.html"]) {
-  const html = readFileSync(join(ROOT, p), "utf-8");
-  if (!/<input[^>]*name="cgv_acceptees"[^>]*\brequired\b/.test(html)) fail("cgv", `${p}: case CGV obligatoire absente`);
-  const link = html.match(/<a [^>]*href="\/cgv"[^>]*>/);
-  if (!link) fail("cgv", `${p}: lien vers cgv.html absent`);
-  else if (!/target="_blank"/.test(link[0]) || !/rel="[^"]*noopener/.test(link[0])) fail("cgv", `${p}: le lien CGV doit s'ouvrir dans un nouvel onglet (target="_blank" rel="noopener")`);
+  // Positionnement AI Studio : aucun prix dans les CGV (prix definis dans la proposition personnalisee),
+  // seule la mention fiscale vient de site.config.json.
+  if (/\d[\d\s.,]*\s?(?:€|euros?)\b/.test(article.replace(/40\s?€/g, ""))) fail("cgv", "cgv.html contient un montant en euros (les prix sont definis dans la proposition personnalisee)");
+  if (!cgv.includes("{{PRIX_MENTION}}")) fail("cgv", "cgv.html n'utilise pas le jeton {{PRIX_MENTION}}");
+  if (/artisan|BTP|bâtiment|Essentiel|Premium|Sur-mesure|maintenance|acompte de \d/i.test(article)) fail("cgv", "cgv.html mentionne encore l'ancienne offre (site artisan BTP, packs, maintenance)");
 }
 // Lien CGV dans le pied de page de chaque page.
 for (const f of htmlFiles) {

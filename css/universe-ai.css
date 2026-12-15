@@ -1,11 +1,13 @@
 /* ============================================================
    UNIVERS 1 · ALCALSPARK AI STUDIO
-   Fond noir profond et bleu nuit. Accent principal : vert lumineux et
-   raffiné (continuité avec le vert historique #385144). Accent secondaire :
-   or / ambre discret. Premium, minimaliste, technologique.
+   Fond noir profond et bleu nuit. Accent principal : le vert forêt déjà
+   présent sur le site (#385144, couleur de marque), avec ses teintes
+   existantes (#5A8A6E, #7E9A8D) pour le texte sur fond sombre. Accent
+   secondaire : or / ambre discret. Premium, minimaliste, technologique.
    Ne définit QUE des variables : tout le reste est partagé.
    Contrastes WCAG calculés : texte/fond 16,8:1, atténué/fond 8,4:1,
-   vert/fond 9,7:1, encre/vert (boutons) 9,4:1, or/fond 8,4:1.
+   crème sur vert forêt (boutons) 7,4:1, vert texte/bleu nuit 6,0:1,
+   vert clair/fond 5,0:1, or/fond 8,4:1.
    S'applique à body ou à n'importe quel conteneur.
    ============================================================ */
 
@@ -18,15 +20,16 @@
   --u-muted:     #9FAAB5;
   --u-line:      rgba(233, 238, 233, .12);
 
-  --u-accent:      #4FCB9B; /* vert lumineux : fond des boutons principaux */
-  --u-accent-ink:  #04120C; /* texte sur --u-accent */
-  --u-accent-text: #6FE0B2; /* vert éclairci pour le texte et les liens */
+  --u-accent:      #385144; /* vert forêt du site : fond des boutons principaux */
+  --u-accent-ink:  #E9EEE9; /* texte sur --u-accent */
+  --u-accent-edge: #5A8A6E; /* liseré des boutons verts (visibles sur fond noir) */
+  --u-accent-text: #7E9A8D; /* teinte claire du vert forêt pour le texte et les liens */
   --u-accent-2:      #C9A45C; /* or / ambre discret */
   --u-accent-2-ink:  #14100A;
   --u-accent-2-text: #D9B877;
 
-  --u-focus:     #6FE0B2;
-  --u-glow:      rgba(79, 203, 155, .22);
+  --u-focus:     #7E9A8D;
+  --u-glow:      rgba(74, 107, 90, .38);
   --u-glow-2:    rgba(201, 164, 92, .14);
-  --u-brand-green: #385144; /* vert historique : filet de continuité */
+  --u-brand-green: #385144; /* vert forêt : fil conducteur de la marque */
 }

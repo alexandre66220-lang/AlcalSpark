@@ -70,6 +70,7 @@
   --u-line:      rgba(230, 225, 216, .12);
   --u-accent:    #E6E1D8;   /* fond des boutons principaux */
   --u-accent-ink:#0A0D0B;   /* texte sur --u-accent */
+  --u-accent-edge: var(--u-accent); /* liseré des boutons principaux */
   --u-accent-text:#E6E1D8;  /* accent utilisé comme texte (liens, étiquettes) */
   --u-focus:     #E6E1D8;
   --u-glow:      rgba(56, 81, 68, .35);
@@ -81,7 +82,7 @@
 
   /* Couleur d'identité de chaque univers, disponible partout
      (onglets de la navigation, repères), quelle que soit la page. */
-  --u-ai-color:    #4FCB9B;
+  --u-ai-color:    #5A8A6E;
   --u-games-color: #7C4DFF;
 }
 

@@ -41,6 +41,7 @@
 .u-btn--primary {
   background: var(--u-accent);
   color: var(--u-accent-ink);
+  border-color: var(--u-accent-edge);
 }
 .u-btn--primary:hover { box-shadow: 0 0 2rem var(--u-glow); transform: translateY(-1px); }
 .u-btn--ghost {

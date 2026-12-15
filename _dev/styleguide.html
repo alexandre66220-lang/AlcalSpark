@@ -41,7 +41,10 @@
   .sg-scale td:last-child { text-align: right; color: var(--u-muted); }
   .sg-navframe { position: relative; height: var(--u-nav-h); transform: translateZ(0); border: 1px solid var(--u-line); border-radius: var(--u-radius-sm); overflow: hidden; }
   .sg-navframe .u-nav { position: absolute; }
-  .sg-navframe .u-nav__menu { gap: .9rem; }
+  .sg-navframe .u-nav { padding-inline: 1rem; gap: .75rem; }
+  .sg-navframe .u-nav__logo { font-size: 1.25rem; }
+  .sg-navframe .u-nav__brand { gap: .5rem; }
+  .sg-navframe .u-nav__menu { gap: .75rem; }
   @media (max-width: 40rem) { .sg-navframe .u-nav__menu { display: none; } }
   .sg-note { margin: var(--u-sp-3) 0 0; font-size: var(--u-fs-sm); color: var(--u-muted); }
   .sg-grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
@@ -76,12 +79,12 @@
       <h1>Guide de style <em>ALCALSPARK</em></h1>
       <p class="u-lead">Les deux univers côte à côte : couleurs avec leurs valeurs HEX, typographies, boutons, composants, fonds, effets et transitions. Tout est cliquable ou survolable.</p>
       <ol class="sg-checks">
-        <li>Les couleurs : AI Studio en vert lumineux et or discret, Games en violet électrique et bleu lumineux.</li>
-        <li>Le fil conducteur : le vert historique #385144, présent seulement en filet (pied de page), sans uniformiser les univers.</li>
+        <li>Les couleurs : AI Studio en vert forêt (celui du site) et or discret, Games en violet électrique et bleu lumineux.</li>
+        <li>Le fil conducteur : le vert forêt #385144 du site : accent principal d'AI Studio, simple filet en pied de page dans Games, sans uniformiser les univers.</li>
         <li>Les composants et effets : cartes, verre, grain, halos, traînée de lumière.</li>
         <li>Les transitions : durées et démonstration d'un panneau qui s'agrandit.</li>
       </ol>
-      <div class="sg-thread"><i></i><span>Fil conducteur : vert historique #385144</span></div>
+      <div class="sg-thread"><i></i><span>Fil conducteur : vert forêt #385144</span></div>
     </div>
   </section>
   <div class="u-container">
@@ -100,12 +103,11 @@
 <li class="sg-sw"><span class="sg-sw__chip" style="background:#12203A"></span><span class="sg-sw__name">Bleu nuit relevé</span><code class="sg-sw__hex">#12203A</code><span class="sg-sw__role">Survol, panneaux</span><span class="sg-sw__note">aplat</span></li>
 <li class="sg-sw"><span class="sg-sw__chip" style="background:#E9EEE9"></span><span class="sg-sw__name">Texte</span><code class="sg-sw__hex">#E9EEE9</code><span class="sg-sw__role">Titres et paragraphes</span><span class="sg-sw__note">16.8:1 sur fond</span></li>
 <li class="sg-sw"><span class="sg-sw__chip" style="background:#9FAAB5"></span><span class="sg-sw__name">Texte atténué</span><code class="sg-sw__hex">#9FAAB5</code><span class="sg-sw__role">Descriptions, légendes</span><span class="sg-sw__note">8.4:1 sur fond</span></li>
-<li class="sg-sw"><span class="sg-sw__chip" style="background:#4FCB9B"></span><span class="sg-sw__name">Vert lumineux</span><code class="sg-sw__hex">#4FCB9B</code><span class="sg-sw__role">Accent principal : boutons, filets</span><span class="sg-sw__note">9.7:1 sur fond</span></li>
-<li class="sg-sw"><span class="sg-sw__chip" style="background:#6FE0B2"></span><span class="sg-sw__name">Vert texte</span><code class="sg-sw__hex">#6FE0B2</code><span class="sg-sw__role">Liens, étiquettes</span><span class="sg-sw__note">11.3:1 sur bleu nuit</span></li>
-<li class="sg-sw"><span class="sg-sw__chip" style="background:#04120C"></span><span class="sg-sw__name">Encre sur vert</span><code class="sg-sw__hex">#04120C</code><span class="sg-sw__role">Texte des boutons verts</span><span class="sg-sw__note">9.4:1 sur vert</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#385144"></span><span class="sg-sw__name">Vert forêt du site</span><code class="sg-sw__hex">#385144</code><span class="sg-sw__role">Accent principal : boutons, aplats, filets</span><span class="sg-sw__note">7.4:1 avec texte crème</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#5A8A6E"></span><span class="sg-sw__name">Vert forêt clair</span><code class="sg-sw__hex">#5A8A6E</code><span class="sg-sw__role">Liseré des boutons, soulignements</span><span class="sg-sw__note">5.0:1 sur fond</span></li>
+<li class="sg-sw"><span class="sg-sw__chip" style="background:#7E9A8D"></span><span class="sg-sw__name">Vert texte</span><code class="sg-sw__hex">#7E9A8D</code><span class="sg-sw__role">Liens, étiquettes</span><span class="sg-sw__note">6.0:1 sur bleu nuit</span></li>
 <li class="sg-sw"><span class="sg-sw__chip" style="background:#C9A45C"></span><span class="sg-sw__name">Or / ambre</span><code class="sg-sw__hex">#C9A45C</code><span class="sg-sw__role">Accent secondaire, discret</span><span class="sg-sw__note">8.4:1 sur fond</span></li>
 <li class="sg-sw"><span class="sg-sw__chip" style="background:#D9B877"></span><span class="sg-sw__name">Or texte</span><code class="sg-sw__hex">#D9B877</code><span class="sg-sw__role">Détails, repères</span><span class="sg-sw__note">9.7:1 sur bleu nuit</span></li>
-<li class="sg-sw"><span class="sg-sw__chip" style="background:#385144"></span><span class="sg-sw__name">Vert historique</span><code class="sg-sw__hex">#385144</code><span class="sg-sw__role">Fil conducteur : filet de pied de page</span><span class="sg-sw__note">décoratif</span></li>
   </ul>
 
   <h3 class="sg-h">Typographies</h3>

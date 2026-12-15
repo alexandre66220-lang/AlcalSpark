@@ -35,6 +35,9 @@ node scripts/check-prompt.mjs
 echo "[build] Application de site.config.json (prix, horaires, liens)..."
 node scripts/apply-config.mjs out
 
+echo "[build] Pages Games (data/games.json)..."
+node scripts/build-games.mjs out
+
 echo "[build] Assemblage de la navigation et du pied de page communs..."
 node scripts/build-nav.mjs out
 

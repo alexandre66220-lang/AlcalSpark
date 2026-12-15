@@ -1,0 +1,4 @@
+{
+  "_doc": "Source unique des projets ALCALSPARK GAMES. Aucun projet n'est publie tant que 'published' n'est pas true. Rien ne doit etre invente : titre, statut, plateformes, date et liens viennent de vous. Voir scripts/lib-games.mjs pour les champs.",
+  "projects": []
+}

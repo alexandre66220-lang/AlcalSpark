@@ -1,0 +1,65 @@
+<!-- Gabarit d'une fiche projet Games. Rempli par scripts/build-games.mjs à partir de data/games.json. -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#070B10" />
+<title>%%TITLE%% | ALCALSPARK Games</title>
+<meta name="description" content="%%SUMMARY%%" />
+<meta property="og:site_name" content="ALCALSPARK" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="%%URL%%" />
+<meta property="og:title" content="%%TITLE%% | ALCALSPARK Games" />
+<meta property="og:description" content="%%SUMMARY%%" />
+<meta property="og:image" content="%%OGIMAGE%%" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="%%TITLE%% | ALCALSPARK Games" />
+<meta name="twitter:description" content="%%SUMMARY%%" />
+<meta name="twitter:image" content="%%OGIMAGE%%" />
+<link rel="canonical" href="%%URL%%" />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/css/tokens.css?v=p6-1" />
+<link rel="stylesheet" href="/css/universe-ai.css?v=p6-1" />
+<link rel="stylesheet" href="/css/universe-games.css?v=p6-1" />
+<link rel="stylesheet" href="/css/base.css?v=p6-1" />
+<link rel="stylesheet" href="/css/components.css?v=p6-1" />
+<link rel="stylesheet" href="/css/games-page.css?v=p6-1" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,400&family=Syne:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'" />
+<!--@gtag-->
+<script type="application/ld+json">%%JSONLD%%</script>
+</head>
+<body data-universe="games">
+<a class="u-skip" href="#contenu">Aller au contenu</a>
+<!--@nav-->
+
+<main class="u-main" id="contenu">
+  <section class="gm-hero gm-hero--short u-grain" aria-labelledby="gm-h1">
+    <div class="gm-hero__fx" aria-hidden="true"><span class="gm-beam gm-beam--a"></span></div>
+    <div class="u-container gm-hero__inner">
+      <p class="u-eyebrow"><a class="u-link" href="/games/projects">Projets</a></p>
+      <h1 id="gm-h1" class="gm-title gm-title--sm">%%TITLE%%</h1>
+      <p class="u-lead">%%SUMMARY%%</p>
+      <div class="gm-meta">%%BADGES%%</div>
+    </div>
+  </section>
+
+  <section class="u-section">
+    <div class="u-container gm-project">
+      <div class="u-prose">%%DESCRIPTION%%</div>
+      <aside>
+        %%IMAGE%%
+        <dl class="gm-facts">%%FACTS%%</dl>
+        <div class="u-cluster">%%LINKS%%</div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!--@footer-->
+<script src="/js/universe-nav.js?v=p6-1"></script>
+</body>
+</html>

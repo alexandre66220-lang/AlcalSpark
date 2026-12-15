@@ -1,0 +1,33 @@
+<!-- Balises Google (identiques aux autres pages). Inséré par scripts/build-games.mjs dans les fiches projet. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18162516286');
+  // Chargement différé : premier geste utilisateur ou 3,5s.
+  // Les événements gtag() d'avant restent dans dataLayer et sont
+  // traités dès que le script arrive : aucun hit perdu.
+  (function () {
+    var loaded = false;
+    function loadGtag() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18162516286';
+      document.head.appendChild(s);
+    }
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (evt) {
+      addEventListener(evt, loadGtag, { once: true, passive: true });
+    });
+    setTimeout(loadGtag, 3500);
+  })();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GH6PR00V1L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GH6PR00V1L');
+</script>

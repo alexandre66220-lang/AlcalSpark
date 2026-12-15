@@ -1,52 +1,51 @@
-ALCALSPARK AI STUDIO : NOUVELLE PROPOSITION DE CONTENU ET DE STRUCTURE
-Pour validation. Rien n'est intégré : aucune page du site n'a été modifiée pour cette proposition.
+ALCALSPARK AI STUDIO : PROPOSITION DE CONTENU ET DE STRUCTURE (VERSION 2)
+Mise à jour avec vos décisions. Pour validation avant intégration.
+Rien n'est intégré : aucune page du site n'a été modifiée pour cette proposition.
 Ni l'accueil split screen ni Games ne sont touchés.
+Rien n'est publié en production sans votre autorisation explicite.
 
 =====================================================================
-0. CE QUE J'AI MAL COMPRIS ET CE QUE JE CORRIGE
+0. RAPPEL DU POSITIONNEMENT
 =====================================================================
-J'ai présenté AI Studio comme une agence qui développe des solutions d'IA et des applications
-sur mesure. Le vrai positionnement est : conseil, formation et accompagnement à l'IA, pour les
-particuliers ET pour les professionnels. Toute la proposition ci-dessous repart de là.
+ALCALSPARK AI STUDIO : conseil, accompagnement et formation à l'utilisation de l'intelligence
+artificielle, pour les particuliers ET pour les professionnels et entreprises.
 
-Ce qui sort entièrement d'AI Studio :
-  - création de SaaS, d'applications, de logiciels, de sites pour des clients
-  - assistants IA personnalisés vendus comme prestation de développement
-  - workflows et automatisations complexes comme activité principale
-Ce qui reste possible : expliquer et accompagner la prise en main d'outils d'IA ou
-d'automatisation existants (c'est de la transmission, pas du développement).
+Hors périmètre, nulle part sur AI Studio : création de SaaS, d'applications, de logiciels ou de
+sites pour des clients, assistants IA vendus comme développement, automatisations complexes comme
+activité principale. Je peux expliquer et accompagner l'utilisation d'outils d'IA ou
+d'automatisation existants, c'est de la transmission.
 
-Point d'attention important : le site actuellement en ligne contient encore l'ancien
-positionnement (page /ai, pages services, contact, about, descriptions de l'accueil). Voir la
-section 8 pour ce que je propose de faire dès votre validation.
+Aucun statut non vérifié n'est revendiqué : ni Qualiopi, ni CPF, ni OPCO, ni déclaration
+d'organisme de formation, ni certification. L'activité est présentée comme "conseil,
+accompagnement et formation à l'utilisation de l'intelligence artificielle", rien de plus.
 
 =====================================================================
-1. MESSAGE CENTRAL (repris mot pour mot)
+1. RÈGLES DE RÉDACTION (appliquées partout)
 =====================================================================
-"L'intelligence artificielle, expliquée et accessible à tous. Comprendre, apprendre et intégrer
-l'IA à son quotidien ou à son activité professionnelle."
-
-Promesse immédiate, visible dès l'écran d'arrivée :
-"Aucune connaissance préalable n'est nécessaire."
-
-Ton : pédagogique, professionnel, accessible, rassurant. Vouvoiement, voix "je", phrases courtes,
-pas de jargon (ou jargon toujours expliqué), aucune promesse de résultat miracle.
+  - Vocabulaire : "Accompagnement" est le mot principal. "Formation" pour les apprentissages
+    structurés. "Atelier" pour les séances pratiques.
+  - Ton pédagogique, professionnel, accessible, rassurant. Vouvoiement, voix "je".
+  - Message central, repris mot pour mot : "L'intelligence artificielle, expliquée et accessible
+    à tous. Comprendre, apprendre et intégrer l'IA à son quotidien ou à son activité
+    professionnelle."
+  - Promesse visible dès l'arrivée : "Aucune connaissance préalable n'est nécessaire."
+  - AUCUN tarif, AUCUN prix, AUCUNE durée fixe, AUCUN programme commercial définitif, aucun
+    chiffre inventé. Les anciens tarifs (sites, packs, automatisation +400 et +800) n'apparaissent
+    plus nulle part sur AI Studio.
+  - Pas de tiret long ni demi-cadratin dans les textes du site.
 
 =====================================================================
-2. ARBORESCENCE PROPOSÉE
+2. ARBORESCENCE
 =====================================================================
-  /ai                      Page d'entrée AI Studio : message central, deux parcours, quatre piliers
+  /ai                      Page d'entrée : message central, deux parcours, quatre piliers, formats
   /ai/particuliers         Parcours Particuliers
   /ai/professionnels       Parcours Professionnels et entreprises
-  /en/ai ...               Versions anglaises, à faire après validation du français
+  /en/ai, /en/ai/...       Versions anglaises, faites après validation du français
 
-Navigation : le lien "AI Studio" du menu reste unique. Sur les trois pages, une barre secondaire
-discrète "Particuliers | Professionnels et entreprises" permet de passer d'un parcours à l'autre.
-Même identité visuelle partout : fond sombre, vert forêt (#385144) raffiné, typographies élégantes,
+Menu : le lien "AI Studio" reste unique. Sur les trois pages, une barre secondaire discrète
+"Particuliers | Professionnels et entreprises" permet de passer d'un parcours à l'autre.
+Même identité visuelle partout : fond sombre, vert forêt (#385144), typographies élégantes,
 mêmes composants. Seul le contenu change.
-
-Pourquoi trois pages et non une seule : chaque public cherche des mots différents (apprendre
-ChatGPT pour soi / former mon équipe). Cela rend aussi chaque page plus claire pour Google.
 
 =====================================================================
 3. PAGE /ai (ENTRÉE)
@@ -58,10 +57,10 @@ Texte : Comprendre, apprendre et intégrer l'IA à son quotidien ou à son activ
         Je vous accompagne pas à pas, quel que soit votre niveau de départ.
 Bandeau rassurant : Aucune connaissance préalable n'est nécessaire. Vous pouvez venir sans avoir
         jamais utilisé un outil d'IA.
-Deux gros boutons côte à côte (le choix du parcours est LE premier geste) :
-  [Je suis un particulier]                    -> /ai/particuliers
-  [Je suis un professionnel ou une entreprise] -> /ai/professionnels
-Lien discret dessous : "Une question avant de choisir ? Écrivez-moi" -> /contact
+Deux gros boutons côte à côte (le choix du parcours est le premier geste) :
+  [Je suis un particulier]                      -> /ai/particuliers
+  [Je suis un professionnel ou une entreprise]  -> /ai/professionnels
+Lien discret dessous : "Réserver un échange découverte gratuit de 20 minutes" -> /contact
 
 --- 3.2 Deux parcours (deux grandes cartes) ---
 Carte "Particuliers"
@@ -79,7 +78,7 @@ Carte "Professionnels et entreprises"
   Lien : Découvrir le parcours Professionnels
 
 --- 3.3 Les quatre piliers (remplacent les trois anciennes cartes) ---
-Titre de section : Quatre étapes pour prendre l'IA en main
+Titre : Quatre étapes pour prendre l'IA en main
 Sous-titre : Vous pouvez suivre le parcours complet ou entrer par l'étape qui vous correspond.
 
   01  Découvrir et comprendre l'IA
@@ -107,51 +106,75 @@ Sous-titre : Vous pouvez suivre le parcours complet ou entrer par l'étape qui v
       - Intégrer l'IA à vos méthodes de travail existantes
       - Mise en pratique accompagnée, jusqu'à votre autonomie
 
---- 3.4 Pour qui ? Aucune connaissance requise (bloc rassurant) ---
-Titre : Vous pouvez venir sans rien savoir
-Trois points courts :
+--- 3.4 Vous pouvez venir sans rien savoir (bloc rassurant) ---
   - Pas de vocabulaire technique : chaque mot est expliqué.
   - Votre rythme : on part de votre niveau, pas d'un programme imposé.
   - Pas de question bête : se tromper fait partie de l'apprentissage.
 
---- 3.5 Comment ça se passe ---
-  1. Vous m'écrivez : je réponds par écrit sous 24 h.
-  2. Nous faisons le point sur votre besoin et votre niveau.
-  3. Je vous propose un format, un prix et un calendrier avant de démarrer.
+--- 3.5 Comment je peux vous accompagner (formats) ---
+  Accompagnement individuel
+    Des séances rien que pour vous, à votre rythme, à partir de votre niveau et de vos objectifs.
+  Ateliers collectifs
+    Des séances pratiques en groupe pour essayer, s'exercer et échanger.
+  Formations pour les professionnels et les équipes
+    Des apprentissages structurés pour former vos collaborateurs et intégrer l'IA dans vos
+    méthodes de travail.
+  Modalités : en visioconférence, ou en présentiel sur demande, selon les possibilités.
+  Durée : la durée et le nombre de séances sont adaptés à votre niveau et à vos besoins. Un suivi
+  complémentaire peut être proposé lorsque c'est pertinent.
+  Tarif (formulation unique, sans aucun chiffre) :
+    "Accompagnement adapté à vos besoins. Contactez-moi pour obtenir une proposition
+    personnalisée."
+
+--- 3.6 Comment ça se passe ---
+  1. Vous me contactez : je réponds par écrit sous 24 h.
+  2. Nous faisons un échange découverte gratuit de 20 minutes, sans engagement. Il permet de
+     comprendre votre niveau et vos besoins, et de voir quel accompagnement peut vous convenir.
+  3. Je vous envoie une proposition personnalisée.
   4. Vous apprenez en pratiquant, jusqu'à devenir autonome.
 
---- 3.6 Mes principes ---
+--- 3.7 Mes principes ---
   Pédagogie : expliquer simplement, sans jargon.
   Honnêteté : je dis aussi ce que l'IA ne sait pas faire et où elle se trompe. Aucune promesse
               miracle.
   Autonomie : mon but est que vous n'ayez plus besoin de moi.
   Bon usage : sensibilisation à la confidentialité de vos données et aux bonnes pratiques.
 
---- 3.7 Questions fréquentes (FAQ, avec balisage FAQPage) ---
+--- 3.8 Questions fréquentes (FAQ, balisage FAQPage) ---
   - Je n'y connais rien du tout, est-ce pour moi ?
     Oui, c'est précisément pour cela que ce parcours existe. On commence par les bases, à votre
     rythme.
   - Quels outils allez-vous m'apprendre ?
-    ChatGPT, Claude et d'autres outils selon vos besoins. Je vous aide aussi à choisir lequel
-    est le plus adapté à ce que vous voulez faire.
-  - Dois-je payer des abonnements pour suivre l'accompagnement ?
-    [À VALIDER PAR VOUS : réponse exacte, voir questions section 7.]
+    ChatGPT, Claude et d'autres outils selon vos besoins. Je vous aide aussi à choisir le plus
+    adapté à ce que vous voulez faire.
+  - Dois-je payer des abonnements ?
+    Vous utilisez vos propres comptes ChatGPT, Claude ou autres outils. Je vous aide à comprendre
+    les différences entre les versions gratuites et payantes et à choisir les abonnements adaptés
+    à vos besoins. Les abonnements aux outils restent à votre charge et ne sont pas inclus dans
+    mes prestations, sauf indication contraire explicite.
+  - Combien coûte un accompagnement ?
+    Chaque accompagnement est adapté à vos besoins : contactez-moi pour obtenir une proposition
+    personnalisée. Le premier échange découverte de 20 minutes est gratuit et sans engagement.
+  - Combien de temps dure un accompagnement ?
+    La durée et le nombre de séances sont adaptés à votre niveau et à vos besoins. Un suivi
+    complémentaire peut être proposé lorsque c'est pertinent.
+  - Comment se déroulent les séances ?
+    En visioconférence, ou en présentiel sur demande, selon les possibilités.
   - Particulier ou professionnel, quelle différence ?
     Le fond pédagogique est le même. Pour les professionnels, nous partons de votre activité :
     usages pertinents, équipe, méthodes de travail.
   - Créez-vous des applications, des sites ou des automatisations pour moi ?
     Non, ce n'est pas mon métier. Je vous apprends à comprendre et à utiliser l'IA et les outils
-    existants, y compris d'automatisation, et je vous accompagne jusqu'à ce que vous soyez
-    autonome.
+    existants, y compris des outils d'automatisation, et je vous accompagne jusqu'à ce que vous
+    soyez autonome.
   - L'IA peut-elle se tromper ?
-    Oui, et c'est un point central de la formation : apprendre à vérifier et à garder la main.
-  - Où et comment se déroule l'accompagnement ?
-    [À VALIDER PAR VOUS : visio, présentiel, Mazamet et alentours, voir section 7.]
+    Oui, et c'est un point central de l'accompagnement : apprendre à vérifier et à garder la main.
 
---- 3.8 Appel à l'action final ---
+--- 3.9 Appel à l'action final ---
 Titre : Une question avant de commencer ?
-Texte : Écrivez-moi, je réponds par écrit sous 24 h. Sans engagement.   [Réserve : voir 7]
-Bouton : Écrire à ALCALSPARK -> /contact
+Texte : Réservez un échange découverte gratuit de 20 minutes, sans engagement, ou écrivez-moi : je
+        réponds par écrit sous 24 h.
+Bouton : Réserver mon échange découverte -> /contact (sujet "Échange découverte" présélectionné)
 Les deux boutons de parcours sont répétés juste dessous.
 
 =====================================================================
@@ -162,12 +185,12 @@ Texte : Vous êtes curieux, débutant ou déjà utilisateur ? Je vous aide à co
         artificielle, à utiliser ChatGPT, Claude et les autres outils, et à en faire de vrais
         alliés au quotidien.
 Bandeau : Aucune connaissance préalable n'est nécessaire.
-Boutons : [Écrire à ALCALSPARK] et lien "Voir le parcours Professionnels".
+Boutons : [Réserver un échange découverte gratuit] et lien "Voir le parcours Professionnels".
 
 Pour qui :
   - Vous n'avez jamais utilisé l'IA et vous voulez comprendre de quoi il s'agit.
-  - Vous utilisez déjà ChatGPT ou un autre outil, mais vous sentez que vous pourriez en tirer bien
-    plus.
+  - Vous utilisez déjà ChatGPT ou un autre outil, mais vous sentez que vous pourriez en tirer
+    bien plus.
   - Vous voulez gagner du temps, apprendre, créer, rechercher plus efficacement.
   - Vous voulez installer et configurer vos propres outils sans vous perdre.
 
@@ -176,23 +199,33 @@ Les quatre piliers, version Particuliers :
      grandes familles d'outils.
   02 Apprendre à l'utiliser : ChatGPT, Claude et d'autres outils ; écrire de bons prompts ; s'en
      servir pour travailler, créer, rechercher, gagner du temps.
-  03 Choisir, installer, configurer : trouver les outils adaptés à vos besoins, les installer, les
-     régler, prendre en main.
-  04 L'intégrer à votre quotidien : repérer les usages qui comptent pour vous, créer vos habitudes,
-     devenir autonome.
+  03 Choisir, installer, configurer : trouver les outils adaptés, les installer, les régler,
+     prendre en main.
+  04 L'intégrer à votre quotidien : repérer les usages qui comptent pour vous, créer vos
+     habitudes, devenir autonome.
 
 Deux niveaux d'entrée (pour que chacun se reconnaisse) :
   "Je démarre de zéro" : découverte, premiers pas guidés, premiers prompts.
   "Je veux progresser" : prompts plus avancés, méthodes, configuration de vos outils.
 
-Exemples de séances (contenu de programme, pas des témoignages) :
-  [À COMPLÉTER AVEC VOUS : 4 à 6 exemples concrets réalistes, voir section 7.]
-  Exemples de pistes : rédiger un courrier avec l'IA, préparer un voyage, apprendre un sujet, trier
-  et résumer des documents, organiser son quotidien.
+Exemples de thématiques de séances (vos 6 exemples) :
+  - Découvrir et comprendre l'intelligence artificielle
+  - Apprendre à utiliser ChatGPT
+  - Découvrir Claude et les autres assistants IA
+  - Apprendre à rédiger des prompts efficaces
+  - Utiliser l'IA pour apprendre, créer et s'organiser
+  - Installer et configurer ses outils
+  Mention sous la liste : "Ces thématiques sont des exemples. Il ne s'agit ni de formations
+  certifiées ni de programmes définitifs : chaque accompagnement est adapté à votre niveau et à
+  vos besoins."
 
-Format, durée, tarif : [À DÉFINIR PAR VOUS. Je n'écris aucun prix ni durée tant qu'ils ne sont
-pas décidés.]
-FAQ courte (4 questions) + appel à l'action.
+Formats proposés aux particuliers : accompagnement individuel, ateliers collectifs, en
+visioconférence ou en présentiel sur demande selon les possibilités.
+Tarif : "Accompagnement adapté à vos besoins. Contactez-moi pour obtenir une proposition
+personnalisée."
+Abonnements : mention courte "Vous utilisez vos propres comptes ; je vous aide à choisir entre
+gratuit et payant. Les abonnements restent à votre charge."
+FAQ courte (4 questions) + appel à l'action (échange découverte).
 
 =====================================================================
 5. PAGE /ai/professionnels
@@ -202,14 +235,14 @@ Texte : Indépendant, entrepreneur, TPE, PME ou équipe : je vous aide à compre
         faire pour votre activité, à former vos collaborateurs et à l'intégrer concrètement dans
         vos méthodes de travail.
 Bandeau : Aucune connaissance préalable n'est nécessaire, ni pour vous ni pour vos équipes.
-Boutons : [Écrire à ALCALSPARK] et lien "Voir le parcours Particuliers".
+Boutons : [Réserver un échange découverte gratuit] et lien "Voir le parcours Particuliers".
 
-Pour qui : indépendants, entrepreneurs, TPE, PME, équipes et responsables qui veulent y voir
-clair avant d'investir du temps ou de l'argent.
+Pour qui : indépendants, entrepreneurs, TPE, PME, équipes et responsables qui veulent y voir clair
+avant d'investir du temps ou de l'argent.
 
 Les quatre piliers, version Professionnels :
   01 Comprendre les possibilités de l'IA pour votre activité : ce qu'elle apporte, ses limites,
-     ses risques, sensibilisation à la confidentialité des données et à leur bon usage (sans
+     ses risques ; sensibilisation à la confidentialité des données et à leur bon usage (sans
      remplacer un conseil juridique).
   02 Former vous et vos collaborateurs : prise en main de ChatGPT, Claude et d'autres outils,
      prompts adaptés à vos métiers, bonnes pratiques d'équipe.
@@ -220,99 +253,114 @@ Les quatre piliers, version Professionnels :
      activité, les intégrer à vos façons de faire existantes, accompagner la mise en pratique
      jusqu'à votre autonomie.
 
-Déroulé d'un accompagnement :
-  1. Écoute et cadrage de votre activité et de vos besoins.
-  2. Repérage des usages pertinents et choix des outils.
-  3. Formation et mise en place avec vous et votre équipe.
-  4. Mise en pratique et autonomie.
-  [Durées et suivi : à définir par vous, voir section 7.]
+Exemples de thématiques (vos 6 exemples) :
+  - Comprendre les possibilités de l'IA dans son métier
+  - Sensibiliser et former les collaborateurs
+  - Utiliser l'IA pour les tâches administratives
+  - Créer des documents, contenus et supports avec l'IA
+  - Découvrir les outils d'automatisation
+  - Intégrer progressivement l'IA dans les méthodes de travail
+  Mention sous la liste : "Ces thématiques sont des exemples. Il ne s'agit ni de formations
+  certifiées ni de programmes définitifs : chaque accompagnement est adapté à votre activité et à
+  vos besoins."
 
-Ce que je ne fais pas (écrit clairement pour éviter tout malentendu) :
+Déroulé d'un accompagnement (sans durée fixe) :
+  1. Échange découverte gratuit de 20 minutes, sans engagement.
+  2. Écoute de votre activité et repérage des usages pertinents.
+  3. Formation, ateliers et mise en place avec vous et votre équipe.
+  4. Mise en pratique, autonomie, et suivi complémentaire lorsque c'est pertinent.
+
+Formats proposés : accompagnement individuel, ateliers collectifs, formations pour les
+professionnels et les équipes ; en visioconférence ou en présentiel sur demande selon les
+possibilités.
+Tarif : "Accompagnement adapté à vos besoins. Contactez-moi pour obtenir une proposition
+personnalisée."
+
+Ce que je ne fais pas (écrit clairement) :
   "Je ne développe pas de logiciel, d'application ou de site sur mesure. J'explique, je forme et
   j'accompagne l'utilisation d'outils existants, y compris des outils d'automatisation."
-
-Format, durée, tarif : [À DÉFINIR PAR VOUS.]
-FAQ courte (4 questions : former une équipe, confidentialité, outils utilisés, ce qui est inclus)
-+ appel à l'action.
+FAQ courte (4 questions : former une équipe, confidentialité, outils utilisés, abonnements) +
+appel à l'action.
 
 =====================================================================
-6. ÉTUDES DE CAS, PREUVES, ÉLÉMENTS À NE PAS INVENTER
+6. PREUVES ET ÉTUDES DE CAS
 =====================================================================
-  - Je n'écris aucune étude de cas ni témoignage fictif. Aucun client réel n'existe à ce jour sur
-    AI Studio dans le site (le fichier de témoignages est vide).
-  - À la place : des "exemples de séances" (contenu de programme) et votre parcours personnel
-    (déjà dans la page À propos : comptabilité, commerce, marketing digital, développement).
-  - Dès que vous avez de vrais retours, avec leur accord, je les intègre.
-  - Pas de logos, pas de certifications, pas de labels, pas de chiffres, pas de promesses de
-    résultat : uniquement ce que vous confirmez.
+  - Aucune étude de cas ni témoignage fictif. Le fichier de témoignages est vide et reste hors
+    des pages AI Studio.
+  - À la place : les thématiques d'exemples ci-dessus et votre parcours (déjà dans À propos).
+  - Aucun logo, label, certification, chiffre ou promesse de résultat.
+  - Les vrais retours pourront être ajoutés plus tard, avec l'accord des personnes.
 
 =====================================================================
-7. QUESTIONS POUR VOUS (j'ai besoin de vos réponses, sinon les zones restent marquées)
+7. CORRECTIONS DU RESTE DU SITE (prévues à l'intégration, après votre validation)
 =====================================================================
-  1. Tarifs : quels formats et quels prix (séance individuelle, parcours, formation d'équipe) ?
-     Aucun prix n'est dans la configuration pour ce nouveau positionnement. Les anciens prix
-     (automatisation +400 et +800, packs sites) ne seront plus affichés sur AI Studio.
-  2. Formats : visio, présentiel (Mazamet, Tarn, ailleurs), individuel, petit groupe, équipes ?
-  3. Durées : durée d'une séance, nombre de séances d'un parcours, suivi après formation ?
-  4. Abonnements : les participants doivent-ils payer eux-mêmes ChatGPT, Claude, etc. ? Que
-     recommandez-vous (version gratuite pour débuter) ?
-  5. Cadre légal et financement : êtes-vous ou serez-vous déclaré comme organisme de formation ?
-     Une prise en charge (OPCO, CPF) est-elle prévue ? Je n'en parlerai que si c'est vrai.
-  6. Première prise de contact : un premier échange gratuit est-il proposé ? Je n'écris
-     "sans engagement" que si c'est confirmé.
-  7. Capacité : l'ancienne mention "2 projets par mois" ne s'applique plus. Faut-il une mention
-     de disponibilité, et laquelle ?
-  8. Exemples de séances : donnez-moi 4 à 6 exemples réalistes par parcours.
-  9. Mots de vocabulaire : préférez-vous "formation", "accompagnement" ou "atelier" comme mot
-     principal ? Je propose "accompagnement" en titre et "formation" dans le contenu.
-  10. Blog et ressources : voulez-vous que je rapproche les articles IA existants (5 raisons
-      d'intégrer l'IA, quelle IA utiliser, IA payantes ou gratuites, RGPD, erreurs à éviter) des
-      deux parcours ? Ils collent bien au nouveau positionnement.
+Pages de développement retirées :
+  - /services/applications-saas et /services/automatisation-ia (FR) ; /en/services/... (EN) :
+    déplacées dans _archive/legacy-pages (aucun fichier supprimé), redirections 301 vers /ai
+    (FR) et /en/ai (EN), retirées du sitemap. Les liens qui y menaient (portfolio, ressources,
+    produits, blog, CGV, etc.) sont réécrits ou retirés.
+
+Contact (aujourd'hui en ligne avec des prix d'automatisation dans la FAQ : à corriger en priorité) :
+  - Sujet de la demande : Échange découverte gratuit (20 min) / Accompagnement individuel /
+    Atelier collectif / Formation pour mon équipe ou mon entreprise / Games : collaboration ou
+    partenariat / Autre.
+  - Nouveau champ "Vous êtes" : Particulier / Professionnel ou entreprise.
+  - FAQ : collaboration, échange découverte, visio ou présentiel, abonnements. Aucun prix.
+  - Même formulaire Web3Forms, même clé, même page de remerciement. Les liens "Réserver mon
+    échange découverte" ouvrent /contact avec le sujet présélectionné.
+
+À propos : lignes "Développement logiciel" et "Automatisation" reformulées en parcours et
+méthode ; section "Un studio, deux univers" mise à jour ; JSON-LD et métadonnées sans offre de
+développement.
+
+Portfolio (conservé comme réalisations et démonstrations personnelles) :
+  - Titre et introduction reformulés : "Réalisations et démonstrations personnelles".
+  - Phrase explicite en tête de page : "Ces projets sont des démonstrations personnelles. Ils ne
+    sont pas proposés comme prestations : AI Studio est consacré à l'accompagnement et à la
+    formation à l'IA."
+  - Appels à l'action "Créons ensemble quelque chose d'unique", "Démarrer un projet", "Un projet
+    similaire en tête ?" remplacés par un renvoi vers AI Studio. Même chose sur les fiches projet.
+  - Les six projets actuels (Nova Studio, Lumenia, Auréa, Vitrum, Kairox Studios, Alchemist) sont
+    conservés. Dites-moi si certains ne sont pas pertinents pour vous.
+  - La fiche "Hero 3D et assistant IA" est déjà archivée.
+
+SPARK (désactivé sur le site) : l'endpoint existe encore côté serveur et son prompt décrit
+l'ancienne offre avec les anciens prix. Je propose de le réécrire pour le nouveau positionnement
+dès l'intégration, afin qu'il ne puisse jamais citer d'ancien tarif, même désactivé.
+
+Autres éléments : og-ai.jpg (image de partage), liens internes depuis les articles IA du blog et
+des ressources vers les deux parcours (optionnel), tests lint, SEO et vérification du prompt
+adaptés. /produits (Stripe) reste à relire pour vérifier qu'il colle au positionnement.
+L'accueil split screen (descriptions de la carte AI Studio) et Games ne sont pas touchés tant que
+vous ne le demandez pas.
+
+SEO prévu :
+  /ai                 Titre : Accompagnement et formation à l'IA | ALCALSPARK AI Studio
+                      Description : Comprendre, apprendre et intégrer l'IA, pour particuliers et
+                      professionnels. Aucune connaissance préalable nécessaire.
+  /ai/particuliers    Titre : Apprendre l'IA, ChatGPT et Claude : particuliers | AI Studio
+  /ai/professionnels  Titre : Former vos équipes à l'IA et l'intégrer : professionnels | AI Studio
+  Un seul h1 par page, canonical, FAQPage JSON-LD, accessibilité et mouvement réduit respectés.
+  Aucune balise de prix ni Offer.
 
 =====================================================================
-8. IMPACT SUR LE RESTE DU SITE (rien n'est modifié tant que vous n'avez pas validé)
+8. POINTS ENCORE À CONFIRMER (petits)
 =====================================================================
-A retirer ou réorienter :
-  - /services/applications-saas (FR et EN) : développement pour clients, hors positionnement.
-    Proposition : retrait et redirection 301 vers /ai.
-  - /services/automatisation-ia (FR et EN) : idem, redirection vers /ai.
-  - /ai et /en/ai : réécrites selon cette proposition (les trois cartes supprimées).
-  - Contact : liste "Sujet de votre demande" remplacée par Découvrir l'IA / Me former /
-    Installer mes outils / Intégrer l'IA, avec un choix Particulier ou Professionnel, plus Games.
-  - À propos : reformuler les lignes "Développement logiciel" et "Automatisation" en parcours et
-    méthode, ajouter le message AI Studio corrigé.
-  - JSON-LD et métadonnées de /about, /contact : réécrits (plus d'offres de développement).
-  - Descriptions et textes de l'accueil (carte AI Studio) : à corriger, mais vous m'avez demandé
-    de ne pas toucher l'accueil. Je ne le ferai qu'avec votre accord explicite.
-  - Prompt de SPARK : réécrit pour ce positionnement avant toute réactivation (SPARK reste
-    désactivé aujourd'hui).
-  - OG image og-ai.jpg : à régénérer avec le nouveau message si vous le souhaitez.
-A décider avec vous :
-  - Portfolio (démos web : Aurea, Vitrum, Lumenia, Nova Studio, etc.) : elles montrent du
-    développement web, ce qui peut brouiller le message. Options : A) les garder en ligne sans les
-    mettre en avant (pas dans le menu, déjà le cas) ; B) les passer en noindex ; C) les archiver
-    avec redirection. Je recommande A pour l'instant, par prudence SEO.
-  - /produits ("SaaS et ressources", Stripe) : à relire pour vérifier que l'offre correspond au
-    nouveau positionnement.
-  - Page BTP (brief artisan) : reste en ligne non indexée, sans lien depuis les pages AI Studio.
-
-Le site EN : même structure, traduite après validation du français.
-
-SEO prévu (longueurs conformes à l'audit) :
-  /ai               Titre : Accompagnement et formation à l'IA | ALCALSPARK AI Studio
-                    Description : Comprendre, apprendre et intégrer l'IA, pour particuliers et
-                    professionnels. Aucune connaissance préalable nécessaire.
-  /ai/particuliers  Titre : Apprendre l'IA, ChatGPT et Claude : particuliers | AI Studio
-  /ai/professionnels Titre : Former vos équipes à l'IA et l'intégrer : professionnels | AI Studio
-  Chaque page : un seul h1, canonical, hreflang quand la version EN existera, FAQPage JSON-LD,
-  accessibilité et mouvement réduit respectés. Aucun prix annoncé tant qu'il n'est pas décidé.
+  1. Échange découverte de 20 minutes : par visioconférence, par téléphone, au choix ? Je n'écris
+     pas le moyen tant que vous ne l'avez pas précisé (il est écrit "échange").
+  2. Réservation : par le formulaire de contact avec réponse sous 24 h (ce que je propose), ou
+     souhaitez-vous brancher plus tard un agenda en ligne ?
+  3. Répartition des formats : particuliers = accompagnement individuel et ateliers collectifs ;
+     professionnels = les trois formats. Cela vous convient-il ?
+  4. Portfolio : les six projets sont-ils tous à conserver ?
+  5. Liens depuis les articles IA du blog et des ressources vers les parcours : oui ou non ?
 
 =====================================================================
-9. CE QUE JE FERAI APRÈS VOTRE VALIDATION
+9. APRÈS VOTRE VALIDATION
 =====================================================================
-  1. Intégrer les trois pages FR (même direction artistique, mêmes composants).
-  2. Mettre à jour contact, à propos, redirections, sitemap, tests (lint, SEO, vérification du
-     prompt).
-  3. Vous présenter le résultat visuel avant toute mise en ligne.
-  4. Traduire en EN.
-  Je ne publie rien en production sans votre demande explicite.
+  1. Intégration des trois pages FR (même direction artistique, mêmes composants).
+  2. Contact, À propos, portfolio, redirections, sitemap, prompt SPARK, tests.
+  3. Je vous présente le résultat visuel avant toute mise en ligne.
+  4. Traduction EN.
+  Aucune publication en production ni modification de la branche de production sans votre
+  demande explicite.

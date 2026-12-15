@@ -109,3 +109,264 @@
   for = "/_next/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# ============================================================
+# Refonte « une marque, deux univers » : anciennes pages archivées
+# (_archive/legacy-pages/), redirigées en 301 vers le nouvel univers.
+# ============================================================
+
+# FR : services web, tarifs, agences, pages locales, offre BTP -> AI Studio
+[[redirects]]
+  from = "/services"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-web"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-web.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-site-web-albi"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-site-web-albi.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-site-web-castres"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-site-web-castres.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-site-web-mazamet"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-site-web-mazamet.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-site-web-occitanie"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-site-web-occitanie.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-site-web-toulouse"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/creation-site-web-toulouse.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/design-ui-ux"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/design-ui-ux.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/branding"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/branding.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/seo-marketing"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/seo-marketing.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/conseil-strategique"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/conseil-strategique.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/tarifs"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/tarifs.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/agences"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/agences.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/offre-site-artisan-btp"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/offre-site-artisan-btp.html"
+  to = "/ai"
+  status = 301
+
+
+# EN : services web, tarifs, agencies, offre BTP -> AI Studio
+[[redirects]]
+  from = "/en/services"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services.html"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/creation-web"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/creation-web.html"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/design-ui-ux"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/design-ui-ux.html"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/branding"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/branding.html"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/seo-marketing"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/seo-marketing.html"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/conseil-strategique"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/conseil-strategique.html"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/tarifs"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/tarifs.html"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/agencies"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/agencies.html"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/offre-site-artisan-btp"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/offre-site-artisan-btp.html"
+  to = "/en/ai"
+  status = 301
+
+
+# EN : About et Contact retirés provisoirement -> accueil EN
+[[redirects]]
+  from = "/en/about"
+  to = "/en/"
+  status = 301
+
+[[redirects]]
+  from = "/en/about.html"
+  to = "/en/"
+  status = 301
+
+[[redirects]]
+  from = "/en/contact"
+  to = "/en/"
+  status = 301
+
+[[redirects]]
+  from = "/en/contact.html"
+  to = "/en/"
+  status = 301
+

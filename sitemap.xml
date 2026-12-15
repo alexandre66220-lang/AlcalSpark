@@ -581,4 +581,24 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://alcalspark.com/ai</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://alcalspark.com/ai" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://alcalspark.com/en/ai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alcalspark.com/ai" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://alcalspark.com/en/ai</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://alcalspark.com/ai" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://alcalspark.com/en/ai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alcalspark.com/ai" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>

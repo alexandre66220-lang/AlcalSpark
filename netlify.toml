@@ -38,25 +38,25 @@
 # Page automatisation : ancienne URL locale vers la nouvelle URL nationale (301)
 [[redirects]]
   from = "/services/automatisation-n8n-castres"
-  to = "/services/automatisation-ia"
+  to = "/ai"
   status = 301
   force = true
 
 [[redirects]]
   from = "/services/automatisation-n8n-castres.html"
-  to = "/services/automatisation-ia"
+  to = "/ai"
   status = 301
   force = true
 
 [[redirects]]
   from = "/en/services/automatisation-n8n-castres"
-  to = "/en/services/automatisation-ia"
+  to = "/en/ai"
   status = 301
   force = true
 
 [[redirects]]
   from = "/en/services/automatisation-n8n-castres.html"
-  to = "/en/services/automatisation-ia"
+  to = "/en/ai"
   status = 301
   force = true
 
@@ -257,14 +257,146 @@
   status = 301
 
 
+# Applications et automatisation : plus proposées (AI Studio = conseil, formation, accompagnement)
 [[redirects]]
-  from = "/portfolio/hero-3d-assistant-ia"
+  from = "/services/applications-saas"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/applications-saas.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/automatisation-ia"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/services/automatisation-ia.html"
+  to = "/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/applications-saas"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/applications-saas.html"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/automatisation-ia"
+  to = "/en/ai"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/automatisation-ia.html"
+  to = "/en/ai"
+  status = 301
+
+# Portfolio : projets retirés de la vitrine (archivés), redirigés vers la page Réalisations
+[[redirects]]
+  from = "/portfolio/nova-studio"
   to = "/portfolio"
   status = 301
 
 [[redirects]]
-  from = "/portfolio/hero-3d-assistant-ia.html"
+  from = "/portfolio/nova-studio.html"
   to = "/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/en/portfolio/nova-studio"
+  to = "/en/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/en/portfolio/nova-studio.html"
+  to = "/en/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/lumenia"
+  to = "/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/lumenia.html"
+  to = "/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/en/portfolio/lumenia"
+  to = "/en/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/en/portfolio/lumenia.html"
+  to = "/en/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/aurea"
+  to = "/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/aurea.html"
+  to = "/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/en/portfolio/aurea"
+  to = "/en/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/en/portfolio/aurea.html"
+  to = "/en/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/alchemist"
+  to = "/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/alchemist.html"
+  to = "/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/en/portfolio/alchemist"
+  to = "/en/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/en/portfolio/alchemist.html"
+  to = "/en/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/kairox-studios"
+  to = "/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/kairox-studios.html"
+  to = "/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/en/portfolio/kairox-studios"
+  to = "/en/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/en/portfolio/kairox-studios.html"
+  to = "/en/portfolio"
   status = 301
 
 # EN : services web, tarifs, agencies, offre BTP -> AI Studio

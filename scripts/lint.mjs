@@ -303,7 +303,6 @@ for (const f of publicHtml) {
     if (sitemap.includes(`<loc>https://alcalspark.com/${slug}</loc>`)) fail("sitemap", `/${slug} est archivee mais encore dans sitemap.xml`);
   }
 }
-if (!existsSync(join(ROOT, "en/services/automatisation-ia.html"))) fail("refonte", "en/services/automatisation-ia.html est absent");
 
 // hreflang : une seule annotation par langue et par page.
 for (const f of htmlFiles) {
@@ -326,11 +325,11 @@ for (const f of htmlFiles) {
     }
   }
 }
-// Redirections 301 de l'ancienne URL automatisation (nom local) vers /services/automatisation-ia.
+// Redirections 301 de l'ancienne URL automatisation (nom local) vers /ai (page automatisation archivee).
 {
   const toml = readFileSync(join(ROOT, "netlify.toml"), "utf-8");
   for (const from of ["/services/automatisation-n8n-castres", "/en/services/automatisation-n8n-castres"]) {
-    const to = from.replace("automatisation-n8n-castres", "automatisation-ia");
+    const to = from.startsWith("/en/") ? "/en/ai" : "/ai";
     const re = new RegExp(`from = "${from}"\\s*\\n\\s*to = "${to}"\\s*\\n\\s*status = 301`);
     if (!re.test(toml)) fail("redirections", `netlify.toml : redirection 301 ${from} -> ${to} absente`);
   }

@@ -250,18 +250,16 @@ export default async function ArticlePage({
 
       <section className="article-cta">
         <div className="article-cta-inner">
-          <h2>Vous avez un problème à résoudre, pas forcément un site à commander.</h2>
+          <h2>Une question sur l&apos;IA ou sur votre situation ?</h2>
           <p>
-            Commençons par comprendre votre situation. Si une solution digitale
-            est le bon levier, on la conçoit et on la réalise. Sinon, on vous le
-            dit clairement.
+            Décrivez-la par écrit : nous verrons comment je peux vous aider à
+            comprendre, apprendre ou intégrer l&apos;intelligence artificielle.
           </p>
           <a href="/contact" className="article-cta-btn">
-            Décrire mon besoin par écrit <span aria-hidden="true">&#8594;</span>
+            Écrire à ALCALSPARK <span aria-hidden="true">&#8594;</span>
           </a>
           <p className="article-cta-links">
-            Voir aussi : <a href="/ai">AI Studio</a>,{" "}
-            <a href="/services/automatisation-ia">automatisation IA</a>.
+            Voir aussi : <a href="/ai">AI Studio</a>.
           </p>
         </div>
       </section>

@@ -168,7 +168,6 @@ export default function RootLayout({
               <a href="/contact">Contact</a>
               <a href="/ai">AI Studio</a>
               <a href="/games">Games</a>
-              <a href="/services/automatisation-ia">Automatisation IA</a>
               <a href="/blog/">Blog</a>
             </nav>
           </div>

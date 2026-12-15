@@ -41,6 +41,9 @@ node scripts/build-games.mjs out
 echo "[build] Assemblage de la navigation et du pied de page communs..."
 node scripts/build-nav.mjs out
 
+echo "[build] Second passage de la config (blocs conditionnels des menus et pieds de page)..."
+node scripts/apply-config.mjs out
+
 # Build Next.js blog uniquement si les variables Sanity sont disponibles
 if [ -n "${NEXT_PUBLIC_SANITY_PROJECT_ID:-}" ]; then
   echo "[build] Variables Sanity detectees, build du blog..."
@@ -67,5 +70,8 @@ if [ -d blog-static ]; then
   mkdir -p out/blog
   cp -r blog-static/. out/blog/
 fi
+
+echo "[build] Interrupteurs de publication (offre professionnels, CGV)..."
+node scripts/apply-offers-flag.mjs out
 
 echo "[build] Termine. Publication depuis out/"

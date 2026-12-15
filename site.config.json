@@ -50,6 +50,8 @@
   "PRIX_MENTION": "TVA non applicable, art. 293 B du CGI",
   "PRIX_MENTION_EN": "VAT not applicable, art. 293 B of the French Tax Code (CGI)",
   "LIEN_PAIEMENT_ACOMPTE": "https://buy.stripe.com/cNi4gs2jt6iz59b0n75Ne04",
+  "ENABLE_INDIVIDUAL_OFFERS": false,
+  "PUBLISH_CGV": false,
   "OFFRE_LANCEMENT_ACTIVE": false,
   "OFFRE_LANCEMENT_TEXTE": "",
   "OFFRE_LANCEMENT_TEXTE_EN": ""

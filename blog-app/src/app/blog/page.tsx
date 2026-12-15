@@ -49,10 +49,9 @@ export default async function BlogListPage() {
         <a href="/ressources">Découvrez nos guides en carrousel →</a>
       </p>
       <p className="blog-resources-banner">
-        Besoin d&apos;un site ou d&apos;une automatisation ?{" "}
-        <a href="/tarifs">Voir les tarifs</a> ·{" "}
-        <a href="/services/automatisation-ia">Automatisation IA</a> ·{" "}
-        <a href="/agences">Offre agences</a>
+        Besoin d&apos;une automatisation ou d&apos;un assistant IA ?{" "}
+        <a href="/ai">AI Studio</a> ·{" "}
+        <a href="/services/automatisation-ia">Automatisation IA</a>
       </p>
     </>
   );

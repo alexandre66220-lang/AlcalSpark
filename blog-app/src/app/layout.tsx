@@ -127,8 +127,8 @@ export default function RootLayout({
             </label>
             <nav className="blog-nav blog-nav-desktop">
               <a href="/">Accueil</a>
-              <a href="/services">Services</a>
-              <a href="/tarifs">Tarifs</a>
+              <a href="/ai">AI Studio</a>
+              <a href="/games">Games</a>
               <a href="/portfolio">Portfolio</a>
               <a href="/about">À propos</a>
               <a href="/blog/" aria-current="page">
@@ -144,8 +144,8 @@ export default function RootLayout({
         </header>
         <nav className="blog-nav blog-nav-mobile">
           <a href="/">Accueil</a>
-          <a href="/services">Services</a>
-          <a href="/tarifs">Tarifs</a>
+          <a href="/ai">AI Studio</a>
+          <a href="/games">Games</a>
           <a href="/portfolio">Portfolio</a>
           <a href="/about">À propos</a>
           <a href="/blog/" aria-current="page">
@@ -166,9 +166,9 @@ export default function RootLayout({
             <nav>
               <a href="/mentions-legales">Mentions legales</a>
               <a href="/contact">Contact</a>
-              <a href="/tarifs">Tarifs</a>
+              <a href="/ai">AI Studio</a>
+              <a href="/games">Games</a>
               <a href="/services/automatisation-ia">Automatisation IA</a>
-              <a href="/agences">Agences</a>
               <a href="/blog/">Blog</a>
             </nav>
           </div>

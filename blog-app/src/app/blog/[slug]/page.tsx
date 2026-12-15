@@ -260,9 +260,8 @@ export default async function ArticlePage({
             Décrire mon besoin par écrit <span aria-hidden="true">&#8594;</span>
           </a>
           <p className="article-cta-links">
-            Voir aussi : <a href="/tarifs">tarifs et packs</a>,{" "}
-            <a href="/services/automatisation-ia">automatisation IA</a>,{" "}
-            <a href="/agences">offre agences (marque blanche)</a>.
+            Voir aussi : <a href="/ai">AI Studio</a>,{" "}
+            <a href="/services/automatisation-ia">automatisation IA</a>.
           </p>
         </div>
       </section>

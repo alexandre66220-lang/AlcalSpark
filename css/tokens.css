@@ -73,11 +73,20 @@
   --u-accent-text:#E6E1D8;  /* accent utilisé comme texte (liens, étiquettes) */
   --u-focus:     #E6E1D8;
   --u-glow:      rgba(56, 81, 68, .35);
-  --u-brand-green: #385144; /* vert de la marque, conservé */
+  --u-accent-2:      #A4A8A0;
+  --u-accent-2-ink:  #0A0D0B;
+  --u-accent-2-text: #A4A8A0;
+  --u-glow-2:    rgba(56, 81, 68, .2);
+  --u-brand-green: #385144; /* vert historique de la marque : fil conducteur */
+
+  /* Couleur d'identité de chaque univers, disponible partout
+     (onglets de la navigation, repères), quelle que soit la page. */
+  --u-ai-color:    #4FCB9B;
+  --u-games-color: #7C4DFF;
 }
 
-/* Les attributs data-universe sont posés sur <body> : ai, games, brand. */
-body[data-universe="brand"] { color-scheme: dark; }
+/* data-universe se pose sur <body> (ou sur un conteneur) : ai, games, brand. */
+[data-universe="brand"] { color-scheme: dark; }
 
 @media (prefers-reduced-motion: reduce) {
   :root {

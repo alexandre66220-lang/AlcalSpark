@@ -2,7 +2,7 @@
    ALCALSPARK · Composants partagés par les deux univers
    Les couleurs viennent exclusivement des variables --u-* :
    le même composant prend l'allure d'AI Studio ou de Games
-   selon body[data-universe]. Aucun !important.
+   selon data-universe. Aucun !important.
    ============================================================ */
 
 /* ---------- Étiquette de section ---------- */
@@ -49,6 +49,12 @@
   border-color: var(--u-line);
 }
 .u-btn--ghost:hover { border-color: var(--u-accent-text); color: var(--u-accent-text); }
+.u-btn--secondary {
+  background: transparent;
+  color: var(--u-accent-2-text);
+  border-color: var(--u-accent-2);
+}
+.u-btn--secondary:hover { background: var(--u-accent-2); color: var(--u-accent-2-ink); box-shadow: 0 0 2rem var(--u-glow-2); }
 .u-btn[disabled], .u-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 
 /* ---------- Lien fléché ---------- */
@@ -108,6 +114,7 @@ a.u-card:hover { border-color: var(--u-accent-text); transform: translateY(-2px)
   color: var(--u-muted);
 }
 .u-badge--accent { border-color: var(--u-accent-text); color: var(--u-accent-text); }
+.u-badge--alt { border-color: var(--u-accent-2-text); color: var(--u-accent-2-text); }
 
 /* ---------- État vide (aucun jeu, aucune actualité) ----------
    Affiché tant qu'aucune donnée réelle n'existe : jamais de faux contenu. */
@@ -169,7 +176,7 @@ a.u-card:hover { border-color: var(--u-accent-text); transform: translateY(-2px)
    NAVIGATION COMMUNE
    Accueil · AI Studio · Games · À propos · Contact
    L'univers courant est signalé de 3 façons : étiquette à côté du logo
-   (selon body[data-universe]), lien courant marqué (aria-current) et
+   (selon data-universe), lien courant marqué (aria-current) et
    filet de couleur propre à chaque univers sous son onglet.
    ============================================================ */
 .u-nav {
@@ -223,8 +230,8 @@ a.u-card:hover { border-color: var(--u-accent-text); transform: translateY(-2px)
   text-transform: uppercase;
   color: var(--u-accent-text);
 }
-body[data-universe="ai"] .u-nav__universe[data-for="ai"],
-body[data-universe="games"] .u-nav__universe[data-for="games"] { display: inline; }
+[data-universe="ai"] .u-nav__universe[data-for="ai"],
+[data-universe="games"] .u-nav__universe[data-for="games"] { display: inline; }
 
 .u-nav__menu {
   display: flex;
@@ -241,6 +248,7 @@ body[data-universe="games"] .u-nav__universe[data-for="games"] { display: inline
   font-size: var(--u-fs-sm);
   font-weight: 500;
   letter-spacing: .03em;
+  white-space: nowrap;
   color: var(--u-muted);
   text-decoration: none;
   transition: color var(--u-dur-2) var(--u-ease);
@@ -260,8 +268,8 @@ body[data-universe="games"] .u-nav__universe[data-for="games"] { display: inline
 .u-nav__link[aria-current]::after { transform: scaleX(1); }
 .u-nav__link[aria-current] { color: var(--u-text); }
 /* Couleur propre à chaque univers, quelle que soit la page affichée */
-.u-nav__link[data-u="ai"]    { --link-accent: #D8B36A; }
-.u-nav__link[data-u="games"] { --link-accent: #7C4DFF; }
+.u-nav__link[data-u="ai"]    { --link-accent: var(--u-ai-color); }
+.u-nav__link[data-u="games"] { --link-accent: var(--u-games-color); }
 
 .u-nav__lang {
   padding: .25rem .6rem;
@@ -344,7 +352,7 @@ html.u-nav-open { overflow: hidden; }
 .u-footer {
   padding-block: var(--u-sp-8) var(--u-sp-6);
   background: var(--u-bg);
-  border-top: 1px solid var(--u-line);
+  border-top: 2px solid var(--u-brand-green); /* fil conducteur : vert historique */
   font-size: var(--u-fs-sm);
 }
 .u-footer__top {
@@ -382,3 +390,61 @@ html.u-nav-open { overflow: hidden; }
 @media (max-width: 30rem) {
   .u-footer__top { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   FONDS ET EFFETS (calculés à partir des variables d'univers)
+   ============================================================ */
+
+/* Halos de lumière : vert + or en AI Studio, violet + bleu en Games */
+.u-aurora {
+  background:
+    radial-gradient(60rem 30rem at 12% -10%, var(--u-glow), transparent 62%),
+    radial-gradient(48rem 26rem at 92% 8%, var(--u-glow-2), transparent 58%),
+    var(--u-bg);
+}
+
+/* Verre dépoli */
+.u-glass {
+  background: color-mix(in srgb, var(--u-surface) 58%, transparent);
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+
+/* Grain de pellicule : ajoute de la matière sur les grands aplats */
+.u-grain { position: relative; isolation: isolate; }
+.u-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Traînée de lumière diagonale, qui glisse au survol */
+.u-streak { position: relative; overflow: hidden; }
+.u-streak::before {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 42%, var(--u-glow) 50%, transparent 58%);
+  transform: translateX(-30%);
+  transition: transform var(--u-dur-3) var(--u-ease-out);
+}
+.u-streak:hover::before { transform: translateX(30%); }
+
+/* Filet lumineux */
+.u-rule {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--u-accent-text), transparent);
+  opacity: .5;
+}
+
+/* Lueur de titre */
+.u-glow-text { text-shadow: 0 0 2.2rem var(--u-glow); }

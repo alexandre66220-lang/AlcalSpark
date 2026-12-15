@@ -42,11 +42,14 @@
   // Optional "brief:" / "contact:" / "tarifs:" / "ai:" prefix picks the destination; a marker
   // without prefix keeps pointing to the contact page.
   var CTA_RE = /\[\[CTA:(?:(brief|contact|tarifs|ai):)?([^\]]{1,60})\]\]\s*$/;
-  var CTA_PAGES = { contact: 'contact', brief: 'brief-site-artisan-btp', tarifs: 'tarifs', ai: 'ai#tarifs' };
+  var CTA_PAGES = { contact: 'contact', brief: 'brief-site-artisan-btp', tarifs: 'contact', ai: 'ai#tarifs' };
 
   function ctaHref(target) {
-    var prefix = document.documentElement.lang === 'en' ? '/en/' : '/';
-    return prefix + (CTA_PAGES[target] || CTA_PAGES.contact);
+    var isEn = document.documentElement.lang === 'en';
+    var page = CTA_PAGES[target] || CTA_PAGES.contact;
+    // La page Contact EN est retirée (redirigée vers /en/) : le contact EN passe par l'email.
+    if (isEn && page === 'contact') return 'mailto:contact@alcalspark.com';
+    return (isEn ? '/en/' : '/') + page;
   }
 
   var session = null; // singleton, see getSession()

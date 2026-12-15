@@ -14,7 +14,7 @@
  *     et identiques a ceux publies sur les pages du site (offre, tarifs, n8n, zones).
  *  6. Pas de tiret cadratin / demi-cadratin / double tiret dans le texte envoye au modele.
  */
-import { readFileSync } from "fs";
+import { readFileSync, existsSync } from "fs";
 import { resolve, dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { createRequire } from "module";
@@ -171,7 +171,9 @@ if (prompt) {
     ["contact.html", ["DELAI_PLAGE"]],
     ["en/contact.html", ["DELAI_PLAGE_EN"]],
   ];
+  // Pages archivees (refonte) : plus publiees, donc plus controlees ici. Les valeurs restent dans la config.
   for (const [file, keys] of tokenPages) {
+    if (!existsSync(join(ROOT, file))) continue;
     const html = page(file);
     for (const key of keys) {
       if (!html.includes(`{{${key}}}`)) errors.push(`${file} n'utilise plus le jeton {{${key}}} : la valeur doit venir de site.config.json`);
@@ -188,10 +190,11 @@ if (prompt) {
     ["en/offre-site-artisan-btp.html", ["{{TEXTES_BASE_EN}}", "{{TEXTES_COMPLETS_EN}}"]],
     ["cgv.html", ["{{TEXTES_BASE}}", "{{TEXTES_COMPLETS}}"]],
   ]) {
+    if (!existsSync(join(ROOT, file))) continue;
     for (const t of tokens) if (!page(file).includes(t)) errors.push(`${file} n'utilise plus le jeton ${t} : la regle sur les textes doit venir de site.config.json`);
   }
   // Formation SEO local : montant affiche sur la page Tarifs.
-  if (!new RegExp(`(?<![0-9])${config.PRIX_FORMATION_SEO}<span class="pc-currency">|\\{\\{PRIX_FORMATION_SEO\\}\\}&nbsp;€`).test(page("tarifs.html"))) {
+  if (existsSync(join(ROOT, "tarifs.html")) && !new RegExp(`(?<![0-9])${config.PRIX_FORMATION_SEO}<span class="pc-currency">|\\{\\{PRIX_FORMATION_SEO\\}\\}&nbsp;€`).test(page("tarifs.html"))) {
     errors.push(`tarifs.html n'affiche plus ${config.PRIX_FORMATION_SEO} € (PRIX_FORMATION_SEO) : le prompt et la page divergent`);
   }
 

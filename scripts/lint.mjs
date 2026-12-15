@@ -110,6 +110,8 @@ for (const f of htmlFiles) {
   }
 }
 
+const REDIRECT_FROMS = new Set([...readFileSync(join(ROOT, "netlify.toml"), "utf-8").matchAll(/from = "(\/[^"*]*)"/g)].map((m) => m[1]));
+
 /* 3. Liens et ressources locales ------------------------------------ */
 const LINK_RE = /\s(?:href|src)="([^"]+)"/g;
 for (const f of htmlFiles) {
@@ -125,16 +127,15 @@ for (const f of htmlFiles) {
     const target = url.startsWith("/") ? join(ROOT, url) : resolve(dirname(f), url);
     if (existsSync(target)) continue;
     if (existsSync(target + ".html")) continue; // pretty URLs Netlify
+    if (REDIRECT_FROMS.has(url.replace(/\/$/, ""))) continue; // page archivee, redirigee en 301 (netlify.toml)
     fail("liens", `${rel(f)}: ressource introuvable "${m[1]}"`);
   }
 }
 
 /* 4. Pages de l'offre artisan --------------------------------------- */
 const OFFRE_PAGES = [
-  "offre-site-artisan-btp.html",
   "brief-site-artisan-btp.html",
   "brief-site-artisan-btp-merci.html",
-  "en/offre-site-artisan-btp.html",
   "en/brief-site-artisan-btp.html",
   "en/brief-site-artisan-btp-merci.html",
   "js/testimonials.js",
@@ -164,9 +165,6 @@ for (const f of walk(join(ROOT, "js"), ".js")) {
 
 /* 6. Sitemap --------------------------------------------------------- */
 const sitemap = readFileSync(join(ROOT, "sitemap.xml"), "utf-8");
-for (const u of ["https://alcalspark.com/offre-site-artisan-btp", "https://alcalspark.com/en/offre-site-artisan-btp"]) {
-  if (!sitemap.includes(`<loc>${u}</loc>`)) fail("sitemap", `${u} absent de sitemap.xml`);
-}
 for (const u of ["brief-site-artisan-btp", "brief-site-artisan-btp-merci"]) {
   if (sitemap.includes(u)) fail("sitemap", `${u} ne doit pas etre dans le sitemap (noindex)`);
 }
@@ -294,18 +292,16 @@ for (const f of publicHtml) {
   }
 }
 
-// Pages agences FR/EN : existence, tokens, mailto avec objet prerempli, hreflang reciproque, sitemap.
-for (const [file, subject, other, url] of [
-  ["agences.html", "Collaboration%20%2F%20sous-traitance", "en/agencies", "https://alcalspark.com/agences"],
-  ["en/agencies.html", "Collaboration%20%2F%20subcontracting", "agences", "https://alcalspark.com/en/agencies"],
-]) {
-  const abs = join(ROOT, file);
-  if (!existsSync(abs)) { fail("refonte", `${file} est absent`); continue; }
-  const html = readFileSync(abs, "utf-8");
-  if (!html.includes(`mailto:contact@alcalspark.com?subject=${subject}`)) fail("refonte", `${file}: mailto avec objet prerempli absent`);
-  if (!html.includes(`hreflang="${file.startsWith("en/") ? "fr" : "en"}" href="https://alcalspark.com/${other}"`)) fail("refonte", `${file}: hreflang vers ${other} absent`);
-  if (!sitemap.includes(`<loc>${url}</loc>`)) fail("sitemap", `${url} absent de sitemap.xml`);
-  if (!new RegExp(`<loc>${url.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&")}</loc>\\s*<xhtml:link rel="alternate" hreflang="fr"`).test(sitemap)) fail("sitemap", `${url}: annotations hreflang absentes du sitemap`);
+// Pages archivees (refonte) : chacune doit etre redirigee en 301 et absente du sitemap.
+{
+  const arch = join(ROOT, "_archive", "legacy-pages");
+  const toml = readFileSync(join(ROOT, "netlify.toml"), "utf-8");
+  for (const f of walk(arch, ".html")) {
+    const slug = relative(arch, f).replace(/\\/g, "/").replace(/\.html$/, "");
+    const re = new RegExp(`from = "/${slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"\\s*\\n\\s*to = "[^"]+"\\s*\\n\\s*status = 301`);
+    if (!re.test(toml)) fail("redirections", `netlify.toml : redirection 301 absente pour la page archivee /${slug}`);
+    if (sitemap.includes(`<loc>https://alcalspark.com/${slug}</loc>`)) fail("sitemap", `/${slug} est archivee mais encore dans sitemap.xml`);
+  }
 }
 if (!existsSync(join(ROOT, "en/services/automatisation-ia.html"))) fail("refonte", "en/services/automatisation-ia.html est absent");
 
@@ -344,7 +340,6 @@ for (const f of htmlFiles) {
 // Contact : ligne de sous-traitance visible, aucune heure de rappel.
 for (const [file, needle] of [
   ["contact.html", "Sous-traitance, collaboration ou partenariat : écrivez-moi à"],
-  ["en/contact.html", "Subcontracting, collaboration or partnership inquiries:"],
 ]) {
   if (!readFileSync(join(ROOT, file), "utf-8").includes(needle)) fail("refonte", `${file}: ligne de sous-traitance absente`);
 }
@@ -367,7 +362,7 @@ for (const f of publicHtml) {
   }
 }
 // Offres JSON-LD : /tarifs declare ses Offers.
-for (const f of ["tarifs.html", "en/tarifs.html"]) {
+for (const f of ["tarifs.html", "en/tarifs.html"].filter((x) => existsSync(join(ROOT, x)))) {
   const html = readFileSync(join(ROOT, f), "utf-8");
   if (!/"@type": "Offer"/.test(html) || !html.includes('"price": "{{PRIX_ESSENTIEL}}"')) fail("refonte", `${f}: makesOffer sans les Offers de la grille`);
   if (/"priceRange": "€€€"/.test(html)) fail("refonte", `${f}: priceRange generique a remplacer`);

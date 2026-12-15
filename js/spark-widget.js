@@ -38,7 +38,7 @@
     send: 'Send',
     placeholder: 'Ask about ALCALSPARK',
     hint: 'ALCALSPARK system: services, pricing, portfolio, contact.',
-    contactHref: '/en/contact'
+    contactHref: 'mailto:contact@alcalspark.com'
   } : {
     openLabel: "Ouvrir l'assistant SPARK",
     closeLabel: "Fermer l'assistant SPARK",

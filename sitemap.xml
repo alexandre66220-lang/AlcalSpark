@@ -601,4 +601,24 @@
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>https://alcalspark.com/games</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://alcalspark.com/games" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://alcalspark.com/en/games" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alcalspark.com/games" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://alcalspark.com/en/games</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://alcalspark.com/games" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://alcalspark.com/en/games" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alcalspark.com/games" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>

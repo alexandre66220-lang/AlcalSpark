@@ -373,6 +373,20 @@ for (const f of ["tarifs.html", "en/tarifs.html"]) {
   if (/"priceRange": "€€€"/.test(html)) fail("refonte", `${f}: priceRange generique a remplacer`);
 }
 
+// Games : data/games.json valide, et aucun contenu commercial invente sur les pages sources.
+{
+  const { loadGames } = await import("./lib-games.mjs");
+  const g = loadGames();
+  for (const e of g.errors) fail("games", e);
+  for (const f of ["games.html", "en/games.html", "games/projects.html"]) {
+    const html = readFileSync(join(ROOT, f), "utf-8");
+    for (const n of ["<!--@nav-->", "<!--@footer-->", 'data-universe="games"']) if (!html.includes(n)) fail("games", `${f}: element attendu absent (${n})`);
+    if ((html.match(/<h1[\s>]/g) || []).length !== 1) fail("games", `${f}: la page doit avoir exactement un h1`);
+    const text = visibleText(join(ROOT, f));
+    if (/steam|playstation|xbox|nintendo|trailer|wishlist|pr[ée]commande|pre-?order|app store|google play|epic games|sortie le|release date/i.test(text)) fail("games", `${f}: mention de plateforme, trailer, date ou precommande sans projet publie dans data/games.json`);
+  }
+}
+
 // Partiels du nouveau menu et du nouveau pied de page.
 for (const lang of ["fr", "en"]) {
   const pre = lang === "en" ? "/en" : "";

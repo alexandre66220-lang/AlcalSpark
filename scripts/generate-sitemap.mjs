@@ -18,6 +18,7 @@
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "fs";
 import { resolve, dirname, join } from "path";
+import { loadGames } from "./lib-games.mjs";
 import { fileURLToPath } from "url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -75,6 +76,13 @@ function collectRealUrls() {
       const loc = `${BASE_URL}/${prefix}${slug}`;
       urls.set(loc, { priority: defaultPriority });
     }
+  }
+
+  // Projets Games publies (data/games.json) : liste + une fiche par projet.
+  const games = loadGames().projects;
+  if (games.length) {
+    urls.set(`${BASE_URL}/games/projects`, { priority: "0.6" });
+    for (const p of games) urls.set(`${BASE_URL}/games/projects/${p.slug}`, { priority: "0.6" });
   }
 
   // Articles de blog statiques : blog-static/<slug>/index.html -> /blog/<slug>/

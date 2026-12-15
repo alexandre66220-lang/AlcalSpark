@@ -168,7 +168,7 @@ if (prompt) {
     ["tarifs.html", ["PAIEMENT_PACK_ACOMPTE_POURCENT"]],
     ["agences.html", ["PRIX_AGENCE_MIN", "PRIX_AGENCE_MAX"]],
     ["en/agencies.html", ["PRIX_AGENCE_MIN", "PRIX_AGENCE_MAX"]],
-    ["contact.html", ["DELAI_PLAGE"]],
+    ["contact.html", ["PRIX_AUTOMATISATION_LEADS", "PRIX_AUTOMATISATION_COMPLET", "DELAI_AUTOMATISATION"]],
     ["en/contact.html", ["DELAI_PLAGE_EN"]],
   ];
   // Pages archivees (refonte) : plus publiees, donc plus controlees ici. Les valeurs restent dans la config.

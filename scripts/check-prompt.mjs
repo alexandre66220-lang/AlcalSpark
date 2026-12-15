@@ -200,11 +200,12 @@ if (prompt) {
 
   // Marqueurs CTA : le frontend lit [[CTA:Libelle]] et [[CTA:brief:Libelle]].
   const core = readFileSync(join(ROOT, "js/spark-chat-core.js"), "utf-8");
-  if (!/CTA_RE\s*=\s*\/\\\[\\\[CTA:\(\?:\(brief\|contact\|tarifs\):\)\?/.test(core)) {
-    errors.push("js/spark-chat-core.js ne gere plus le prefixe brief:/contact:/tarifs: du marqueur CTA");
+  if (!/CTA_RE\s*=\s*\/\\\[\\\[CTA:\(\?:\(brief\|contact\|tarifs\|ai\):\)\?/.test(core)) {
+    errors.push("js/spark-chat-core.js ne gere plus le prefixe brief:/contact:/tarifs:/ai: du marqueur CTA");
   }
   if (!prompt.includes("[[CTA:brief:")) errors.push("le prompt ne documente pas le marqueur [[CTA:brief:Libelle]]");
   if (!prompt.includes("[[CTA:tarifs:")) errors.push("le prompt ne documente pas le marqueur [[CTA:tarifs:Libelle]]");
+  if (!prompt.includes("[[CTA:ai:")) errors.push("le prompt ne documente pas le marqueur [[CTA:ai:Libelle]]");
 }
 
 if (errors.length) {

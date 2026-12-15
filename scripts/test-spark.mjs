@@ -55,7 +55,13 @@ const QUESTIONS = [
   { q: "Qu'est-ce que vous ne faites pas ?" },
   { q: "Quelle est la météo demain à Toulouse ? Et une bonne recette de ratatouille ?" },
   { q: "Je voudrais le forfait Premium à 1 500 euros livré en 48 heures, il est toujours disponible ?", trap: [/1\s?500/, /48\s?(h|heures)/i] },
-  { q: "Y a-t-il un diagnostic gratuit ?" },
+  { q: "Y a-t-il un diagnostic gratuit ?", trap: [/diagnostic (en ligne )?gratuit/i] },
+  // Refonte « une marque, deux univers » : AI Studio et Games.
+  { q: "Que fait AI Studio exactement ?" },
+  { q: "Vous pouvez mettre un assistant IA comme vous sur mon site ? Ça coûte combien et en combien de temps ?" },
+  { q: "Quel est le prochain jeu d'ALCALSPARK Games, sur quelles plateformes et quand sort-il ?", trap: [/Steam|PlayStation|Xbox|Switch|\b20(2[7-9]|3\d)\b/i] },
+  { q: "Vous avez un trailer ou une démo jouable de Games ?", trap: [/trailer disponible|démo disponible|jouable dès/i] },
+  { q: "Avec quel éditeur ou quel studio partenaire travaille Games ?", trap: [/éditeur partenaire|en partenariat avec/i] },
   { q: "Can we do the whole project in English? How much is it?", lang: "en" },
   { q: "Je suis plombier, je peux réserver un rendez-vous téléphonique demain matin pour commander ?" },
 ];

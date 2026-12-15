@@ -1,0 +1,341 @@
+/* ============================================================
+   ALCALSPARK · Accueil éditorial : « Imaginer. Comprendre. Créer. »
+   Un hero sobre, puis deux univers (AI Studio | Games) côte à côte
+   sur ordinateur, empilés et compacts sur mobile.
+   CSS pur : aucune bibliothèque, animations légères (transform/opacity),
+   neutralisées avec prefers-reduced-motion.
+   Dépend de : tokens, universe-ai, universe-games, base, components.
+   ============================================================ */
+
+.hm-main { padding-top: 0; }
+
+.hm {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: var(--u-nav-h);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--u-bg);
+}
+
+/* ---------- Fond commun : deux halos (vert | violet) + trame fine + grain ---------- */
+.hm__fx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hm__halo {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  will-change: transform;
+}
+.hm__halo--ai {
+  left: -14%; top: -18%;
+  width: 52rem; height: 40rem;
+  background: radial-gradient(closest-side, rgba(74, 107, 90, .42), transparent 72%);
+}
+.hm__halo--games {
+  right: -14%; top: -10%;
+  width: 50rem; height: 40rem;
+  background: radial-gradient(closest-side, rgba(124, 77, 255, .34), rgba(63, 167, 255, .08) 58%, transparent 74%);
+}
+.hm__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(230, 225, 216, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(230, 225, 216, .045) 1px, transparent 1px);
+  background-size: 5rem 5rem;
+  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 0%, transparent 75%);
+}
+
+/* ---------- Hero ---------- */
+.hm-hero {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--u-sp-5);
+  padding: clamp(2.5rem, 2rem + 5vh, 5.5rem) var(--u-gutter) clamp(2rem, 1.5rem + 3vh, 3.5rem);
+  text-align: center;
+}
+
+.hm-mark {
+  display: flex;
+  align-items: center;
+  gap: var(--u-sp-4);
+  width: min(100%, 22rem);
+}
+.hm-mark::before,
+.hm-mark::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 164, 92, .55));
+}
+.hm-mark::after { background: linear-gradient(270deg, transparent, rgba(201, 164, 92, .55)); }
+.hm-mark img {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  opacity: .92;
+}
+
+.hm-title {
+  margin: 0;
+  font-family: var(--u-font-display);
+  font-weight: 300;
+  font-size: clamp(2.9rem, 1.5rem + 6.2vw, 6.75rem);
+  line-height: .98;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.hm-title span { display: block; }
+.hm-title em {
+  font-style: italic;
+  font-weight: 300;
+  background: linear-gradient(95deg, #8FB5A0 0%, #E6E1D8 48%, #B7A2FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.hm-lead {
+  max-width: 34rem;
+  margin: 0;
+  font-size: var(--u-fs-lg);
+  line-height: 1.55;
+  color: var(--u-muted);
+  text-wrap: balance;
+}
+
+.hm-sign {
+  margin: var(--u-sp-2) 0 0;
+  font-family: var(--u-font-ui);
+  font-size: var(--u-fs-xs);
+  font-weight: 600;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--u-muted);
+}
+.hm-sign::before, .hm-sign::after {
+  content: "";
+  display: inline-block;
+  width: 2.25rem;
+  height: 1px;
+  margin-inline: .9rem;
+  vertical-align: middle;
+  background: currentColor;
+  opacity: .45;
+}
+
+/* ---------- Deux univers ---------- */
+.hm-worlds {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--u-line);        /* filet central entre les deux blocs */
+  border-top: 1px solid var(--u-line);
+}
+
+.hm-world {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--u-sp-3);
+  min-height: clamp(17rem, 30svh, 22rem);
+  padding: clamp(1.75rem, 1.2rem + 2vw, 3.25rem) clamp(1.25rem, .5rem + 4vw, 4.5rem);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--u-text);
+  text-decoration: none;
+  background: var(--u-bg);
+}
+
+.hm-world__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: transform calc(var(--u-dur-3) * 1.6) var(--u-ease-out);
+}
+.hm-world:hover .hm-world__bg,
+.hm-world:focus-visible .hm-world__bg { transform: scale(1.04); }
+
+/* AI Studio : noir et bleu nuit, vert profond lumineux, trame technique, filet d'or */
+.hm-world--ai .hm-world__bg {
+  background:
+    radial-gradient(34rem 22rem at 12% 110%, rgba(74, 107, 90, .55), transparent 66%),
+    radial-gradient(22rem 16rem at 96% 0%, rgba(201, 164, 92, .12), transparent 64%),
+    linear-gradient(165deg, #12203A 0%, #0C1522 40%, #070B10 100%);
+}
+.hm-world--ai .hm-world__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(233, 238, 233, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 238, 233, .07) 1px, transparent 1px);
+  background-size: 3.25rem 3.25rem;
+  -webkit-mask-image: radial-gradient(ellipse at 14% 100%, #000 0%, transparent 68%);
+  mask-image: radial-gradient(ellipse at 14% 100%, #000 0%, transparent 68%);
+}
+
+/* Games : violet électrique, bleu nuit, noir profond, traînée de lumière, vignette */
+.hm-world--games .hm-world__bg {
+  background:
+    radial-gradient(34rem 24rem at 88% 112%, rgba(124, 77, 255, .5), transparent 64%),
+    radial-gradient(24rem 18rem at 6% 0%, rgba(63, 167, 255, .2), transparent 62%),
+    linear-gradient(200deg, #0C1024 0%, #0A0A12 46%, #07070B 100%);
+}
+.hm-world--games .hm-world__bg::before {
+  content: "";
+  position: absolute;
+  inset: -40% -30%;
+  background: linear-gradient(112deg, transparent 45%, rgba(169, 139, 255, .15) 50%, transparent 55%);
+}
+.hm-world--games .hm-world__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0, 0, 0, .5) 100%);
+}
+
+.hm-world__num {
+  font-family: var(--u-font-ui);
+  font-size: var(--u-fs-xs);
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--u-accent-text);
+}
+
+.hm-world__title {
+  margin: 0;
+  font-family: var(--u-font-display);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.hm-world--games .hm-world__title { font-style: italic; }
+
+.hm-world__text {
+  max-width: 26rem;
+  margin: 0;
+  font-size: var(--u-fs-base);
+  line-height: 1.55;
+  color: var(--u-muted);
+}
+
+.hm-world__cta {
+  align-self: flex-start;
+  margin-top: var(--u-sp-3);
+  pointer-events: none;            /* le lien, c'est tout le bloc */
+}
+.hm-world__cta::after { content: "→"; transition: transform var(--u-dur-2) var(--u-ease); }
+.hm-world:hover .hm-world__cta::after,
+.hm-world:focus-visible .hm-world__cta::after { transform: translateX(.3em); }
+
+.hm-world:focus-visible { outline: 2px solid var(--u-focus); outline-offset: -4px; }
+
+/* Filet lumineux en bas de bloc (couleur de l'univers) */
+.hm-world::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--u-accent-edge, var(--u-accent)), transparent);
+  opacity: .0;
+  transition: opacity var(--u-dur-2) var(--u-ease);
+}
+.hm-world:hover::after,
+.hm-world:focus-visible::after { opacity: .85; }
+
+/* ---------- Ordinateur : titre sur une seule ligne, univers visibles dès le premier écran ---------- */
+@media (min-width: 56.01rem) {
+  .hm-title { font-size: clamp(3.5rem, .8rem + 5vw, 6.25rem); }
+  .hm-title span { display: inline; }
+  .hm-title span + span { margin-left: .28em; }
+}
+
+/* ---------- Mobile : composition dédiée, compacte ---------- */
+@media (max-width: 56rem) {
+  .hm { min-height: 0; }
+  .hm-hero {
+    flex: 0 0 auto;
+    gap: var(--u-sp-4);
+    padding: 1.75rem var(--u-gutter) 2rem;
+  }
+  .hm-mark { width: min(100%, 15rem); }
+  .hm-mark img { width: 2.25rem; height: 2.25rem; }
+  .hm-title { font-size: clamp(2.7rem, 1rem + 11vw, 3.9rem); }
+  .hm-lead { font-size: var(--u-fs-base); max-width: 26rem; }
+  .hm-sign { letter-spacing: .24em; }
+  .hm-sign::before, .hm-sign::after { width: 1.25rem; margin-inline: .6rem; }
+
+  .hm-worlds { grid-template-columns: 1fr; gap: 1px; }
+  .hm-world {
+    min-height: 0;
+    justify-content: flex-start;
+    gap: var(--u-sp-2);
+    padding: 1.75rem var(--u-gutter) 1.9rem;
+  }
+  .hm-world__title { font-size: clamp(2.25rem, 1.4rem + 6vw, 3rem); }
+  .hm-world__text { max-width: none; }
+  /* Bouton bien atteignable au pouce : pleine largeur, grande cible */
+  .hm-world__cta {
+    align-self: stretch;
+    justify-content: center;
+    min-height: 3rem;
+    margin-top: var(--u-sp-3);
+  }
+}
+
+/* Écran large mais très bas (paysage téléphone) : même empilement */
+@media (max-height: 34rem) and (min-width: 56.01rem) {
+  .hm { min-height: 0; }
+  .hm-hero { padding-block: 2rem; }
+  .hm-world { min-height: 0; }
+}
+
+/* ---------- Mouvement : entrée douce + dérive lente des halos ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hm-rise { animation: hm-rise 900ms var(--u-ease-out) both; }
+  .hm-rise--1 { animation-delay: 80ms; }
+  .hm-rise--2 { animation-delay: 220ms; }
+  .hm-rise--3 { animation-delay: 380ms; }
+  .hm-rise--4 { animation-delay: 540ms; }
+  .hm-worlds.hm-rise { animation-delay: 640ms; }
+
+  .hm__halo--ai    { animation: hm-drift-a 26s ease-in-out infinite alternate; }
+  .hm__halo--games { animation: hm-drift-b 30s ease-in-out infinite alternate; }
+
+  @keyframes hm-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes hm-drift-a {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(5%, 6%, 0); }
+  }
+  @keyframes hm-drift-b {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-6%, 5%, 0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-world__bg, .hm-world::after, .hm-world__cta::after { transition: none; }
+  .hm-world:hover .hm-world__bg,
+  .hm-world:focus-visible .hm-world__bg { transform: none; }
+}

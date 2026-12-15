@@ -1,0 +1,34 @@
+/* Menu et pied de page communs sur les pages historiques (style.css) : uniquement les utilitaires
+   dont .u-nav et .u-footer ont besoin, sans reset global (base.css reste réservé aux nouvelles pages). */
+.u-skip {
+  position: fixed;
+  top: .75rem; left: .75rem;
+  z-index: calc(var(--u-z-overlay) + 1);
+  padding: .75rem 1rem;
+  background: var(--u-accent);
+  color: var(--u-accent-ink);
+  font-family: var(--u-font-ui);
+  font-size: var(--u-fs-sm);
+  font-weight: 600;
+  border-radius: var(--u-radius-sm);
+  transform: translateY(-200%);
+  transition: transform var(--u-dur-1) var(--u-ease);
+}
+.u-skip:focus { transform: none; }
+.u-container {
+  width: 100%;
+  max-width: var(--u-container);
+  margin-inline: auto;
+  padding-inline: var(--u-gutter);
+}
+.u-sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.u-nav, .u-nav *, .u-footer, .u-footer * { box-sizing: border-box; }
+.u-nav :focus-visible, .u-footer :focus-visible { outline: 2px solid var(--u-focus); outline-offset: 3px; }

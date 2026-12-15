@@ -23,7 +23,7 @@
      'start'  ()                             -- network request is starting (post-validation)
      'firstToken' ()                         -- first text chunk of the reply arrived
      'chunk'  ({safeText, rawLen})           -- safeText is ready to reveal (CTA-marker-safe tail already held back); rawLen is the raw arrived-chunk length, for pulse/kick animations
-     'cta'    ({label, target, href})        -- reply ended with a [[CTA:Label]] or [[CTA:brief:Label]] marker; target is 'contact' (default), 'brief' (artisan offer questionnaire) 'tarifs' (site packs pricing page) or 'ai' (AI Studio pricing section), href is the matching page for the current language
+     'cta'    ({label, target, href})        -- reply ended with a [[CTA:Label]] or [[CTA:brief:Label]] marker; target is 'contact' (default, free discovery call form) or 'ai' (AI Studio page); 'brief' and 'tarifs' are legacy and also lead to contact, href is the matching page for the current language
      'done'   ({remainder})                  -- reply finished normally; remainder is the last CTA-safe slice to flush into the typewriter
      'error'  (text)                         -- show this as the reply (network failure, bad response, mid-stream error, or the local "message too long" rejection)
      'end'    ()                             -- the whole turn is over (success or failure) and `busy` is already back to false -- the right moment for an end-of-reply blink/refocus
@@ -42,13 +42,14 @@
   // Optional "brief:" / "contact:" / "tarifs:" / "ai:" prefix picks the destination; a marker
   // without prefix keeps pointing to the contact page.
   var CTA_RE = /\[\[CTA:(?:(brief|contact|tarifs|ai):)?([^\]]{1,60})\]\]\s*$/;
-  var CTA_PAGES = { contact: 'contact', brief: 'brief-site-artisan-btp', tarifs: 'contact', ai: 'ai#tarifs' };
+  // brief: et tarifs: sont des marqueurs hérités (offres retirées) : ils mènent au contact.
+  var CTA_PAGES = { contact: 'contact?sujet=decouverte', brief: 'contact?sujet=decouverte', tarifs: 'contact?sujet=decouverte', ai: 'ai' };
 
   function ctaHref(target) {
     var isEn = document.documentElement.lang === 'en';
     var page = CTA_PAGES[target] || CTA_PAGES.contact;
     // La page Contact EN est retirée (redirigée vers /en/) : le contact EN passe par l'email.
-    if (isEn && page === 'contact') return 'mailto:contact@alcalspark.com';
+    if (isEn && page.indexOf('contact') === 0) return 'mailto:contact@alcalspark.com';
     return (isEn ? '/en/' : '/') + page;
   }
 

@@ -1,0 +1,89 @@
+/* ============================================================
+   ALCALSPARK · Tokens communs "ONE BRAND. TWO UNIVERSES."
+   Préfixe --u- : aucune collision avec as-tokens.css.
+   Couleurs d'univers : voir universe-ai.css et universe-games.css.
+   Chargé uniquement par les nouvelles pages (refonte).
+   ============================================================ */
+
+:root {
+  /* Typographies de la marque (les 3 familles actuelles sont conservées) */
+  --u-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --u-font-ui:      'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --u-font-body:    'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Échelle typographique fluide */
+  --u-fs-xs:   clamp(.75rem, .73rem + .1vw, .8125rem);
+  --u-fs-sm:   clamp(.875rem, .85rem + .12vw, .9375rem);
+  --u-fs-base: clamp(1rem, .97rem + .15vw, 1.0625rem);
+  --u-fs-lg:   clamp(1.125rem, 1.05rem + .35vw, 1.3125rem);
+  --u-fs-h3:   clamp(1.375rem, 1.2rem + .8vw, 1.75rem);
+  --u-fs-h2:   clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  --u-fs-h1:   clamp(2.5rem, 1.6rem + 4vw, 5rem);
+  --u-lh-tight: 1.1;
+  --u-lh-body:  1.65;
+
+  /* Espacements (base 4 px) */
+  --u-sp-1: .25rem;
+  --u-sp-2: .5rem;
+  --u-sp-3: .75rem;
+  --u-sp-4: 1rem;
+  --u-sp-5: 1.5rem;
+  --u-sp-6: 2rem;
+  --u-sp-7: 3rem;
+  --u-sp-8: 4.5rem;
+  --u-sp-9: 7rem;
+  --u-section-y: clamp(4rem, 3rem + 5vw, 8rem);
+  --u-gutter:    clamp(1rem, .5rem + 2.5vw, 2.5rem);
+  --u-container: 76rem;
+  --u-container-narrow: 48rem;
+
+  /* Formes */
+  --u-radius-sm: .375rem;
+  --u-radius:    .75rem;
+  --u-radius-lg: 1.25rem;
+  --u-radius-pill: 999px;
+
+  /* Mouvement */
+  --u-ease:     cubic-bezier(.22, .61, .36, 1);
+  --u-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --u-dur-1: 160ms;
+  --u-dur-2: 320ms;
+  --u-dur-3: 600ms;
+  --u-dur-split: 700ms;   /* agrandissement des panneaux du split screen */
+
+  /* Hauteur de la barre de navigation */
+  --u-nav-h: 4.25rem;
+
+  /* Couches */
+  --u-z-nav: 1000;
+  --u-z-overlay: 1100;
+
+  /* ----------------------------------------------------------
+     Couleurs par défaut = marque neutre (univers "brand") :
+     accueil, À propos, Contact, pages légales.
+     ---------------------------------------------------------- */
+  --u-bg:        #0A0D0B;
+  --u-surface:   #111815;
+  --u-surface-2: #18211C;
+  --u-text:      #E6E1D8;
+  --u-muted:     #A4A8A0;
+  --u-line:      rgba(230, 225, 216, .12);
+  --u-accent:    #E6E1D8;   /* fond des boutons principaux */
+  --u-accent-ink:#0A0D0B;   /* texte sur --u-accent */
+  --u-accent-text:#E6E1D8;  /* accent utilisé comme texte (liens, étiquettes) */
+  --u-focus:     #E6E1D8;
+  --u-glow:      rgba(56, 81, 68, .35);
+  --u-brand-green: #385144; /* vert de la marque, conservé */
+}
+
+/* Les attributs data-universe sont posés sur <body> : ai, games, brand. */
+body[data-universe="brand"] { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --u-dur-1: 1ms;
+    --u-dur-2: 1ms;
+    --u-dur-3: 1ms;
+    --u-dur-split: 1ms;
+  }
+}

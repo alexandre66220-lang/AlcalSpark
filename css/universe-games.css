@@ -1,0 +1,26 @@
+/* ============================================================
+   UNIVERS 2 · ALCALSPARK GAMES
+   Noir, anthracite, bleu nuit, violet électrique, blanc cassé.
+   Ne définit QUE des variables : tout le reste est partagé.
+   Contrastes calculés (WCAG) : texte/fond 16,5:1, atténué/fond 8,1:1,
+   violet/fond 4,2:1 (éléments graphiques, boutons), violet clair
+   (texte) /fond 7,5:1, blanc/violet (boutons) 4,8:1.
+   ============================================================ */
+
+body[data-universe="games"] {
+  color-scheme: dark;
+  --u-bg:        #07070B;
+  --u-surface:   #14141B;   /* anthracite */
+  --u-surface-2: #1D1D27;
+  --u-night:     #0C1024;   /* bleu nuit */
+  --u-text:      #ECE8E1;   /* blanc cassé */
+  --u-muted:     #A5A3AF;
+  --u-line:      rgba(236, 232, 225, .12);
+  --u-accent:    #7C4DFF;   /* violet électrique, fond des boutons */
+  --u-accent-ink:#FFFFFF;
+  --u-accent-text:#A98BFF;  /* violet éclairci pour le texte */
+  --u-focus:     #A98BFF;
+  --u-glow:      rgba(124, 77, 255, .35);
+  --u-glow-cool: rgba(12, 16, 36, .9);
+  --u-brand-green: #385144;
+}

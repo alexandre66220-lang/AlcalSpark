@@ -1,0 +1,25 @@
+/* ============================================================
+   UNIVERS 1 · ALCALSPARK AI STUDIO
+   Noir profond, bleu nuit, accents dorés et lumineux.
+   Ne définit QUE des variables : tout le reste est partagé.
+   Contrastes calculés (WCAG) : texte/fond 15,9:1, atténué/fond 8,3:1,
+   or/fond 9,9:1, encre/or (boutons) 9,8:1.
+   ============================================================ */
+
+body[data-universe="ai"] {
+  color-scheme: dark;
+  --u-bg:        #080B10;
+  --u-surface:   #0E1520;   /* bleu nuit */
+  --u-surface-2: #152033;
+  --u-text:      #ECE6DA;
+  --u-muted:     #A3A8B3;
+  --u-line:      rgba(236, 230, 218, .12);
+  --u-accent:    #D8B36A;   /* or, fond des boutons */
+  --u-accent-ink:#0A0D12;
+  --u-accent-text:#EBC97F;  /* or éclairci pour le texte */
+  --u-focus:     #EBC97F;
+  --u-glow:      rgba(216, 179, 106, .22);
+  --u-glow-cool: rgba(58, 91, 168, .28);
+  --u-brand-green: #385144;
+  --u-green-text: #7FAE95;  /* vert de marque éclairci, lisible sur fond sombre */
+}

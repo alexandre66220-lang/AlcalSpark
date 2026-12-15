@@ -731,6 +731,12 @@
   // /css/* (netlify.toml).
   var ASSET_VERSION = '5';
 
+  // SPARK est désactivé sur le site pour l'instant (décision du propriétaire,
+  // réintégration à étudier plus tard). Passer à true pour le réactiver : aucun
+  // autre fichier à modifier (voir aussi les balises de ai.html et en/ai.html,
+  // retirées, à remettre si besoin).
+  var SPARK_ENABLED = false;
+
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
@@ -770,6 +776,8 @@
       setTimeout(cb, 200);
     }
   }
+
+  if (!SPARK_ENABLED) return;
 
   if (document.readyState === 'complete') {
     whenIdle(boot);

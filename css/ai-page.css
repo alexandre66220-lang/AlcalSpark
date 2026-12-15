@@ -43,5 +43,4 @@
 .ai-cta .u-cluster { justify-content: center; }
 .ai-cta .u-lead { margin-inline: auto; }
 
-/* Widget SPARK : polices du système de design (le widget garde sa propre palette) */
-.spark-widget { --font-ui: var(--u-font-ui); --font-mono: var(--u-font-ui); }
+/* (widget SPARK désactivé : règle de polices retirée) */

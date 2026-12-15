@@ -257,6 +257,16 @@
   status = 301
 
 
+[[redirects]]
+  from = "/portfolio/hero-3d-assistant-ia"
+  to = "/portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/hero-3d-assistant-ia.html"
+  to = "/portfolio"
+  status = 301
+
 # EN : services web, tarifs, agencies, offre BTP -> AI Studio
 [[redirects]]
   from = "/en/services"

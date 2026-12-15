@@ -21,6 +21,10 @@ rsync -a \
   --exclude=package-lock.json \
   --exclude=site.config.json \
   --exclude=node_modules \
+  --exclude=/scripts \
+  --exclude=/articles \
+  --exclude=/_archive \
+  --exclude="*.md" \
   . out/
 
 echo "[build] Verification du prompt SPARK (coherence avec site.config.json)..."

@@ -3,6 +3,10 @@ import { getAllArticles } from "../../../lib/queries";
 import { ArticleGrid } from "./components/ArticleGrid";
 import { withStaticArticles } from "../../../lib/staticArticles";
 
+// Doit refléter ENABLE_INDIVIDUAL_OFFERS de site.config.json (false = offre réservée aux professionnels).
+// Réactivation : définir NEXT_PUBLIC_ENABLE_INDIVIDUAL_OFFERS=true dans Netlify avec la clé de la config.
+const ENABLE_INDIVIDUAL_OFFERS = process.env.NEXT_PUBLIC_ENABLE_INDIVIDUAL_OFFERS === "true";
+
 export const metadata: Metadata = {
   title: "Blog - Conseils création web et SEO",
   description:
@@ -50,7 +54,11 @@ export default async function BlogListPage() {
       </p>
       <p className="blog-resources-banner">
         Envie de comprendre et d&apos;utiliser l&apos;IA ?{" "}
-        <a href="/ai/particuliers">Particuliers</a> ·{" "}
+        {ENABLE_INDIVIDUAL_OFFERS && (
+          <>
+            <a href="/ai/particuliers">Particuliers</a> ·{" "}
+          </>
+        )}
         <a href="/ai/professionnels">Professionnels</a>
       </p>
     </>

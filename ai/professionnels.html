@@ -144,12 +144,12 @@
 <main class="u-main" id="contenu">
   <section class="ai-hero u-aurora" aria-labelledby="ai-h1">
     <div class="u-container ai-hero__inner">
-      <nav class="ai-switch" aria-label="Choisir un parcours"><a href="/ai/particuliers">Particuliers</a><a href="/ai/professionnels" aria-current="page">Professionnels et entreprises</a></nav>
-      <p class="u-eyebrow">ALCALSPARK AI Studio</p>
+<!--IF:ENABLE_INDIVIDUAL_OFFERS-->      <nav class="ai-switch" aria-label="Choisir un parcours"><a href="/ai/particuliers">Particuliers</a><a href="/ai/professionnels" aria-current="page">Professionnels et entreprises</a></nav>
+<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->      <p class="u-eyebrow">ALCALSPARK AI Studio</p>
       <h1 id="ai-h1">Comprendre, former, intégrer l'IA dans votre activité.</h1>
       <p class="u-lead">Indépendant, entrepreneur, TPE, PME ou équipe : je vous aide à comprendre ce que l'IA peut faire pour votre activité, à former vos collaborateurs et à l'intégrer concrètement dans vos méthodes de travail.</p>
       <p class="ai-reassure"><span aria-hidden="true" class="ai-reassure__dot"></span>Aucune connaissance préalable n'est nécessaire. Ni pour vous ni pour vos équipes.</p>
-      <div class="u-cluster"><a class="u-btn u-btn--primary" href="/contact?sujet=decouverte">Réserver un échange découverte gratuit</a><a class="u-btn u-btn--ghost" href="/ai/particuliers">Voir le parcours Particuliers</a></div>
+      <div class="u-cluster"><a class="u-btn u-btn--primary" href="/contact?sujet=decouverte">Réserver un échange découverte gratuit</a><!--IF:ENABLE_INDIVIDUAL_OFFERS--><a class="u-btn u-btn--ghost" href="/ai/particuliers">Voir le parcours Particuliers</a><!--ENDIF:ENABLE_INDIVIDUAL_OFFERS--></div>
       <p class="ai-hero__sub ai-hero__note">L'échange découverte dure 20 minutes. Il est gratuit et sans engagement. Il se fait en visioconférence, par téléphone ou selon une autre modalité à convenir.</p>
     </div>
   </section>
@@ -252,8 +252,8 @@
         <a class="u-btn u-btn--primary" href="/contact?sujet=decouverte">Réserver un échange découverte gratuit</a>
         <a class="u-btn u-btn--ghost" href="/contact">Écrire à ALCALSPARK</a>
       </div>
-      <p class="ai-hero__sub"><a class="u-link" href="/ai/particuliers">Voir le parcours Particuliers</a></p>
-    </div>
+<!--IF:ENABLE_INDIVIDUAL_OFFERS-->      <p class="ai-hero__sub"><a class="u-link" href="/ai/particuliers">Voir le parcours Particuliers</a></p>
+<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->    </div>
   </section>
 
 </main>

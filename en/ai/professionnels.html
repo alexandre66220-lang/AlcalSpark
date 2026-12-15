@@ -144,12 +144,12 @@
 <main class="u-main" id="contenu">
   <section class="ai-hero u-aurora" aria-labelledby="ai-h1">
     <div class="u-container ai-hero__inner">
-      <nav class="ai-switch" aria-label="Choose a path"><a href="/en/ai/particuliers">Individuals</a><a href="/en/ai/professionnels" aria-current="page">Professionals and companies</a></nav>
-      <p class="u-eyebrow">ALCALSPARK AI Studio</p>
+<!--IF:ENABLE_INDIVIDUAL_OFFERS-->      <nav class="ai-switch" aria-label="Choose a path"><a href="/en/ai/particuliers">Individuals</a><a href="/en/ai/professionnels" aria-current="page">Professionals and companies</a></nav>
+<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->      <p class="u-eyebrow">ALCALSPARK AI Studio</p>
       <h1 id="ai-h1">Understand, train, integrate AI into your business.</h1>
       <p class="u-lead">Freelancer, entrepreneur, small business or team: I help you understand what AI can do for your business, train your staff and bring it concretely into your ways of working.</p>
       <p class="ai-reassure"><span aria-hidden="true" class="ai-reassure__dot"></span>No prior knowledge is needed. Neither for you nor for your teams.</p>
-      <div class="u-cluster"><a class="u-btn u-btn--primary" href="mailto:contact@alcalspark.com?subject=Free%20discovery%20call">Book a free discovery call</a><a class="u-btn u-btn--ghost" href="/en/ai/particuliers">See the Individuals path</a></div>
+      <div class="u-cluster"><a class="u-btn u-btn--primary" href="mailto:contact@alcalspark.com?subject=Free%20discovery%20call">Book a free discovery call</a><!--IF:ENABLE_INDIVIDUAL_OFFERS--><a class="u-btn u-btn--ghost" href="/en/ai/particuliers">See the Individuals path</a><!--ENDIF:ENABLE_INDIVIDUAL_OFFERS--></div>
       <p class="ai-hero__sub ai-hero__note">The discovery call lasts 20 minutes. It is free and without commitment. It takes place by video call, by phone or in another way to be agreed.</p>
     </div>
   </section>
@@ -252,8 +252,8 @@
         <a class="u-btn u-btn--primary" href="mailto:contact@alcalspark.com?subject=Free%20discovery%20call">Book a free discovery call</a>
         <a class="u-btn u-btn--ghost" href="mailto:contact@alcalspark.com">Email ALCALSPARK</a>
       </div>
-      <p class="ai-hero__sub"><a class="u-link" href="/en/ai/particuliers">See the Individuals path</a></p>
-    </div>
+<!--IF:ENABLE_INDIVIDUAL_OFFERS-->      <p class="ai-hero__sub"><a class="u-link" href="/en/ai/particuliers">See the Individuals path</a></p>
+<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->    </div>
   </section>
 
 </main>

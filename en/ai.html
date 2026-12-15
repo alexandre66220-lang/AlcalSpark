@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#070B10" />
 <title>AI coaching and training | ALCALSPARK AI Studio</title>
-<meta name="description" content="Understand, learn and use AI, for individuals and professionals. No prior knowledge needed. Free discovery call." />
+<meta name="description" content="Understand, learn and use AI, for <!--IF:ENABLE_INDIVIDUAL_OFFERS-->individuals and <!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->professionals. No prior knowledge needed. Free discovery call." />
 <meta property="og:site_name" content="ALCALSPARK" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://alcalspark.com/en/ai" />
 <meta property="og:title" content="AI coaching and training | ALCALSPARK AI Studio" />
-<meta property="og:description" content="Understand, learn and use AI, for individuals and professionals. No prior knowledge needed. Free discovery call." />
+<meta property="og:description" content="Understand, learn and use AI, for <!--IF:ENABLE_INDIVIDUAL_OFFERS-->individuals and <!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->professionals. No prior knowledge needed. Free discovery call." />
 <meta property="og:image" content="https://alcalspark.com/assets/og-ai.jpg" />
 <meta property="og:image:alt" content="ALCALSPARK AI Studio: AI coaching and training" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="AI coaching and training | ALCALSPARK AI Studio" />
-<meta name="twitter:description" content="Understand, learn and use AI, for individuals and professionals. No prior knowledge needed. Free discovery call." />
+<meta name="twitter:description" content="Understand, learn and use AI, for <!--IF:ENABLE_INDIVIDUAL_OFFERS-->individuals and <!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->professionals. No prior knowledge needed. Free discovery call." />
 <meta name="twitter:image" content="https://alcalspark.com/assets/og-ai.jpg" />
 <link rel="canonical" href="https://alcalspark.com/en/ai" />
 <link rel="alternate" hreflang="fr" href="https://alcalspark.com/ai" />
@@ -141,14 +141,14 @@
             "text": "By video call, or in person on request, where possible."
           }
         },
-        {
+        <!--IF:ENABLE_INDIVIDUAL_OFFERS-->        {
           "@type": "Question",
           "name": "Individual or professional, what is the difference?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "The teaching approach is the same. For professionals, we start from your activity: relevant uses, team, ways of working."
           }
-        },
+        },<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->
         {
           "@type": "Question",
           "name": "Do you build apps, websites or automations for me?",
@@ -180,10 +180,11 @@
     <div class="u-container ai-hero__inner">
       
       <p class="u-eyebrow">ALCALSPARK AI Studio</p>
-      <h1 id="ai-h1">Artificial intelligence, explained and accessible to everyone.</h1>
-      <p class="u-lead">Understand, learn and bring AI into your daily life or your professional activity. I support you step by step, whatever your starting level.</p>
+      <h1 id="ai-h1"><!--IF:ENABLE_INDIVIDUAL_OFFERS-->Artificial intelligence, explained and accessible to everyone.<!--ELSE:ENABLE_INDIVIDUAL_OFFERS-->Artificial intelligence, explained and accessible to every professional.<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS--></h1>
+      <p class="u-lead"><!--IF:ENABLE_INDIVIDUAL_OFFERS-->Understand, learn and bring AI into your daily life or your professional activity. I support you step by step, whatever your starting level.<!--ELSE:ENABLE_INDIVIDUAL_OFFERS-->Understand, learn and bring AI into your professional activity. I support you step by step, whatever your starting level.<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS--></p>
       <p class="ai-reassure"><span aria-hidden="true" class="ai-reassure__dot"></span>No prior knowledge is needed. You can come without ever having used an AI tool.</p>
-      <div class="u-cluster"><a class="u-btn u-btn--primary ai-bigbtn" href="/en/ai/particuliers">I am an individual</a><a class="u-btn u-btn--primary ai-bigbtn" href="/en/ai/professionnels">I am a professional or a company</a></div>
+      <div class="u-cluster"><!--IF:ENABLE_INDIVIDUAL_OFFERS--><a class="u-btn u-btn--primary ai-bigbtn" href="/en/ai/particuliers">I am an individual</a><!--ENDIF:ENABLE_INDIVIDUAL_OFFERS--><a class="u-btn u-btn--primary ai-bigbtn" href="/en/ai/professionnels">I am a professional or a company</a></div>
+      <!--IF:ENABLE_INDIVIDUAL_OFFERS--><!--ELSE:ENABLE_INDIVIDUAL_OFFERS--><p class="ai-hero__sub ai-hero__note">Offer currently reserved for professionals and companies.</p><!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->
       <p class="ai-hero__sub"><a class="u-link" href="mailto:contact@alcalspark.com?subject=Free%20discovery%20call">Book a free discovery call</a></p>
     </div>
   </section>
@@ -191,14 +192,14 @@
   <section class="u-section" aria-labelledby="ai-paths-t">
     <div class="u-container">
       <p class="u-eyebrow">Who it is for</p>
-      <h2 id="ai-paths-t">Two paths, one teaching approach</h2>
+      <h2 id="ai-paths-t"><!--IF:ENABLE_INDIVIDUAL_OFFERS-->Two paths, one teaching approach<!--ELSE:ENABLE_INDIVIDUAL_OFFERS-->For you and your teams<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS--></h2>
       <div class="u-grid ai-paths">
-        <a class="u-card ai-path" href="/en/ai/particuliers">
+        <!--IF:ENABLE_INDIVIDUAL_OFFERS--><a class="u-card ai-path" href="/en/ai/particuliers">
           <h3>For individuals</h3>
           <p>Curious, a beginner or already a user? Understand AI, learn to use ChatGPT, Claude and other tools, save time every day and set up your own tools.</p>
           <span class="u-link">Discover the Individuals path</span>
         </a>
-        <a class="u-card ai-path" href="/en/ai/professionnels">
+<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->        <a class="u-card ai-path" href="/en/ai/professionnels">
           <h3>For professionals and companies</h3>
           <p>Freelancer, entrepreneur, small business or team? Understand what AI can do for your business, train your staff and bring it concretely into your ways of working.</p>
           <span class="u-link">Discover the Professionals path</span>
@@ -233,7 +234,7 @@
         </li>
         <li class="u-card ai-pillar">
           <span class="ai-step__n" aria-hidden="true">04</span>
-          <h3>Bring AI into your daily life or your work</h3>
+          <h3><!--IF:ENABLE_INDIVIDUAL_OFFERS-->Bring AI into your daily life or your work<!--ELSE:ENABLE_INDIVIDUAL_OFFERS-->Bring AI into your professional activity<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS--></h3>
           <p>Moving from 'I tried it' to 'I really use it'.</p>
           <ul class="ai-list"><li>Spotting the relevant uses</li><li>Fitting AI into your existing ways of working</li><li>Supported practice, until you are autonomous</li></ul>
         </li>
@@ -285,8 +286,8 @@
     <details><summary>How much does the support cost?</summary><div><p>Each session is adapted to your needs: contact me to receive a personalised proposal. The 20 minute discovery call is free and without commitment.</p></div></details>
     <details><summary>How long does the support last?</summary><div><p>The length and number of sessions are adapted to your level and your needs. Follow-up support can be offered when relevant.</p></div></details>
     <details><summary>How do the sessions take place?</summary><div><p>By video call, or in person on request, where possible.</p></div></details>
-    <details><summary>Individual or professional, what is the difference?</summary><div><p>The teaching approach is the same. For professionals, we start from your activity: relevant uses, team, ways of working.</p></div></details>
-    <details><summary>Do you build apps, websites or automations for me?</summary><div><p>No, that is not my job. I teach you to understand and use AI and existing tools, including automation tools, and I support you until you are autonomous.</p></div></details>
+<!--IF:ENABLE_INDIVIDUAL_OFFERS-->    <details><summary>Individual or professional, what is the difference?</summary><div><p>The teaching approach is the same. For professionals, we start from your activity: relevant uses, team, ways of working.</p></div></details>
+<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->    <details><summary>Do you build apps, websites or automations for me?</summary><div><p>No, that is not my job. I teach you to understand and use AI and existing tools, including automation tools, and I support you until you are autonomous.</p></div></details>
     <details><summary>Can AI be wrong?</summary><div><p>Yes, and it is a central point of the support: learning to check and to stay in control.</p></div></details>
       </div>
     </div>
@@ -300,8 +301,8 @@
         <a class="u-btn u-btn--primary" href="mailto:contact@alcalspark.com?subject=Free%20discovery%20call">Book a free discovery call</a>
         <a class="u-btn u-btn--ghost" href="mailto:contact@alcalspark.com">Email ALCALSPARK</a>
       </div>
-      <div class="u-cluster"><a class="u-btn u-btn--ghost" href="/en/ai/particuliers">I am an individual</a><a class="u-btn u-btn--ghost" href="/en/ai/professionnels">I am a professional or a company</a></div>
-    </div>
+<!--IF:ENABLE_INDIVIDUAL_OFFERS-->      <div class="u-cluster"><a class="u-btn u-btn--ghost" href="/en/ai/particuliers">I am an individual</a><a class="u-btn u-btn--ghost" href="/en/ai/professionnels">I am a professional or a company</a></div>
+<!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->    </div>
   </section>
 
 </main>

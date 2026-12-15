@@ -26,8 +26,10 @@ const template = readFileSync(join(ROOT, "netlify/system-prompt.md"), "utf-8");
 
 const errors = [];
 let prompt = "";
+let promptOn = ""; // variante avec ENABLE_INDIVIDUAL_OFFERS=true (reactivation du parcours Particuliers)
 try {
   prompt = buildSystemPrompt(template, config);
+  promptOn = buildSystemPrompt(template, { ...config, ENABLE_INDIVIDUAL_OFFERS: true });
 } catch (e) {
   errors.push(e.message);
 }
@@ -60,7 +62,7 @@ if (prompt) {
   const abandoned = [
     [/\bn8n\b/i, "n8n (automatisation retiree de l'offre)"],
     [/\bwordpress|woocommerce|shopify|zapier|prestashop/i, "CMS ou outil retire de l'offre"],
-    [/artisan|BTP|bâtiment/i, "offre site artisan BTP (retiree)"],
+    [/BTP|bâtiment|offre site artisan/i, "offre site artisan BTP (retiree)"],
     [/essentiel|premium|sur-mesure|marque blanche|audit \+|maintenance|acompte|brief-site/i, "ancienne grille d'offres (packs, maintenance, acompte...)"],
     [/\{\{PRIX|DELAI_|CAPACITE/, "jeton de prix ou de delai"],
     [/\[\[CTA:(?:brief|tarifs):/, "marqueur CTA brief:/tarifs: (offres retirees)"],
@@ -78,12 +80,11 @@ if (prompt) {
   }
 
   const must = [
-    ["/ai/particuliers", "parcours particuliers"],
     ["/ai/professionnels", "parcours professionnels"],
     ["échange découverte gratuit de 20 minutes", "echange decouverte gratuit de 20 minutes"],
     ["Nous vous recontactons afin de convenir d'un créneau.", "formulation de recontact"],
     ["Aucun prix n'est affiché publiquement", "regle sans prix"],
-    ["L'intelligence artificielle, expliquée et accessible à tous.", "message central"],
+    ["L'intelligence artificielle, expliquée et accessible à tous", "message central"],
     ["Aucune connaissance préalable n'est nécessaire", "accessibilite sans prerequis"],
     ["ChatGPT", "outils cites"],
     ["Aucun jeu, aucune date de sortie", "Games : rien d'invente"],
@@ -93,8 +94,15 @@ if (prompt) {
     if (!flat.includes(needle)) errors.push(`le prompt ne contient plus : ${label} ("${needle}")`);
   }
 
+  // Interrupteur Particuliers : variante active = parcours present ; variante suspendue = aucune mention.
+  if (!promptOn.includes("/ai/particuliers")) errors.push("la variante ENABLE_INDIVIDUAL_OFFERS=true ne contient plus le parcours /ai/particuliers");
+  if (!config.ENABLE_INDIVIDUAL_OFFERS) {
+    if (/particulier|grand public/i.test(prompt)) errors.push("ENABLE_INDIVIDUAL_OFFERS=false : le prompt mentionne encore les particuliers ou le grand public");
+    if (!/réservée aux\s+professionnels/.test(prompt.replace(/\s+/g, " "))) errors.push("ENABLE_INDIVIDUAL_OFFERS=false : le prompt ne precise pas que l'offre est reservee aux professionnels");
+  }
+
   // Aucun tiret long dans ce que voit le modele (il aurait tendance a les reproduire).
-  if (/[—–]|--/.test(body)) errors.push("tiret cadratin, demi-cadratin ou double tiret dans le gabarit du prompt");
+  if (/[—–]|--/.test(body.replace(/<!--(?:IF|ELSE|ENDIF):[A-Z0-9_]+-->/g, ""))) errors.push("tiret cadratin, demi-cadratin ou double tiret dans le gabarit du prompt");
 
   // Marqueurs CTA : le frontend lit [[CTA:Libelle]] et [[CTA:ai:Libelle]].
   const core = readFileSync(join(ROOT, "js/spark-chat-core.js"), "utf-8");

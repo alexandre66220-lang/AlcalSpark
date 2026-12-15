@@ -5,8 +5,8 @@
  * that are filled from site.config.json, the single source of truth also
  * used by scripts/apply-config.mjs for the HTML pages. The header HTML
  * comment (notes for editors) is removed before sending to the model.
- * <!--IF:KEY-->...<!--ENDIF:KEY--> blocks (not nested) are kept only when
- * the value is non-empty, same convention as scripts/apply-config.mjs.
+ * <!--IF:KEY-->...<!--ELSE:KEY-->...<!--ENDIF:KEY--> blocks (not nested, ELSE optional)
+ * keep the first part only when the value is non-empty (else the ELSE part), same convention as scripts/apply-config.mjs.
  *
  * Throws on an unknown or empty token, so a bad config fails loudly at
  * cold start (and in scripts/check-prompt.mjs at build time) instead of
@@ -19,7 +19,7 @@ function buildSystemPrompt(template, config) {
   };
   const body = template
     .replace(/^\s*<!--[\s\S]*?-->\s*/, '')
-    .replace(/<!--IF:([A-Z0-9_]+)-->([\s\S]*?)<!--ENDIF:\1-->/g, (_m, key, inner) => (filled(key) ? inner : ''));
+    .replace(/<!--IF:([A-Z0-9_]+)-->([\s\S]*?)(?:<!--ELSE:\1-->([\s\S]*?))?<!--ENDIF:\1-->/g, (_m, key, yes, no) => (filled(key) ? yes : no || ''));
   const prompt = body.replace(/\{\{([A-Z0-9_]+)\}\}/g, (_m, key) => {
     const value = config[key];
     if (value === undefined || value === null || String(value).trim() === '') {

@@ -16,7 +16,8 @@ export const NOINDEX_SLUGS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Articles retirés de la vitrine /blog/ (la page et son URL restent accessibles, en noindex).
- * L'article Figma affichait encore les anciens tarifs de création de sites.
+ * Articles retirés de la vitrine /blog/ (la page et son URL restent accessibles, en noindex, rien n'est supprimé).
+ * Anciens articles d'agence web et article Figma (qui affichait encore d'anciens tarifs).
+ * Les slugs de NOINDEX_SLUGS y figurent tous : un article noindex n'est plus mis en avant.
  */
-export const HIDDEN_FROM_LIST_SLUGS: ReadonlySet<string> = new Set(["sous-traiter-integration-figma-code"]);
+export const HIDDEN_FROM_LIST_SLUGS: ReadonlySet<string> = NOINDEX_SLUGS;

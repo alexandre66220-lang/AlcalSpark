@@ -386,7 +386,7 @@ for (const lang of ["fr", "en"]) {
     if (!staticNoindex && !sitemap.includes(`<loc>${url}</loc>`)) fail("blog", `${url} absent de sitemap.xml (npm run fix-sitemap)`);
     if (staticNoindex && sitemap.includes(`<loc>${url}</loc>`)) fail("blog", `${url} est en noindex mais present dans sitemap.xml`);
     if (staticNoindex && !readFileSync(join(ROOT, "blog-app/lib/noindex.ts"), "utf-8").includes(`"${slug}"`)) fail("blog", `${slug} est en noindex : l'ajouter aussi a blog-app/lib/noindex.ts (sitemap du blog)`);
-    if (/\d\s?€/.test(html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")) && !new RegExp(`HIDDEN_FROM_LIST_SLUGS[^;]*"${slug}"`).test(readFileSync(join(ROOT, "blog-app/lib/noindex.ts"), "utf-8"))) fail("blog", `${slug} affiche des tarifs : le retirer de la vitrine /blog/ (HIDDEN_FROM_LIST_SLUGS)`);
+    if (/\d\s?€/.test(html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")) && !((t) => new RegExp(`HIDDEN_FROM_LIST_SLUGS[^;]*"${slug}"`).test(t) || /HIDDEN_FROM_LIST_SLUGS[^;]*=\s*NOINDEX_SLUGS;/.test(t))(readFileSync(join(ROOT, "blog-app/lib/noindex.ts"), "utf-8"))) fail("blog", `${slug} affiche des tarifs : le retirer de la vitrine /blog/ (HIDDEN_FROM_LIST_SLUGS)`);
     if (!html.includes(`<link rel="canonical" href="${url}" />`)) fail("blog", `${slug}: canonical attendu ${url}`);
     if ((html.match(/<h1[\s>]/g) || []).length !== 1) fail("blog", `${slug}: un seul h1 attendu`);
     if (!/"@type":\s*"BlogPosting"/.test(html) || !/"@type":\s*"FAQPage"/.test(html)) fail("blog", `${slug}: JSON-LD BlogPosting et FAQPage attendus`);

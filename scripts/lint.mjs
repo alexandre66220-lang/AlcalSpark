@@ -141,6 +141,13 @@ for (const p of ["brief-site-artisan-btp.html", "brief-site-artisan-btp-merci.ht
   if (/24\s?h(eures)?\b|24 hours/i.test(h.replace(/<script[\s\S]*?<\/script>/g, ""))) fail("offre", `${p}: promesse de delai de reponse (24 h) a retirer`);
 }
 
+/* 4b. Pas de coordonnees geographiques en balises meta, pas de tarif dans les pages de brief ---- */
+for (const f of htmlFiles) {
+  const h = readFileSync(f, "utf-8");
+  if (/<meta name="(geo\.position|ICBM)"/i.test(h)) fail("seo", `${rel(f)}: balise geo.position / ICBM a retirer`);
+  if (/brief-site-artisan-btp/.test(rel(f)) && /PRIX_FIXE|prix fixe|fixed price/i.test(h)) fail("offre", `${rel(f)}: ancien tarif expose`);
+}
+
 /* 5. Syntaxe JS ------------------------------------------------------ */
 for (const f of walk(join(ROOT, "js"), ".js")) {
   const r = spawnSync(process.execPath, ["--check", f], { encoding: "utf-8" });

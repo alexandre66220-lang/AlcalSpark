@@ -72,79 +72,76 @@
 </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ProfessionalService",
-        "@id": "https://alcalspark.com/#business",
-        "name": "AlcalSpark",
-        "description": "ALCALSPARK AI Studio : conseil, accompagnement et formation à l'utilisation de l'intelligence artificielle, pour <!--IF:ENABLE_INDIVIDUAL_OFFERS-->particuliers et <!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->professionnels. ALCALSPARK Games : studio de jeux vidéo indépendant. Basé à Mazamet (Tarn).",
-        "url": "https://alcalspark.com",
-        "telephone": "+33663054481",
-        "email": "contact@alcalspark.com",
-        "foundingDate": "2026",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "90 avenue Georges Guynemer",
-          "addressLocality": "Mazamet",
-          "postalCode": "81200",
-          "addressRegion": "Occitanie",
-          "addressCountry": "FR"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://alcalspark.com/#organization",
+      "name": "ALCALSPARK",
+      "url": "https://alcalspark.com/",
+      "logo": "https://alcalspark.com/assets/logo.png",
+      "description": "ALCALSPARK est un studio indépendant à deux univers : AI Studio (conseil, formation et accompagnement à l'intelligence artificielle pour les professionnels) et Games (création d'expériences vidéoludiques originales). Basé à Mazamet (Tarn).",
+      "email": "contact@alcalspark.com",
+      "telephone": "+33663054481",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mazamet",
+        "postalCode": "81200",
+        "addressRegion": "Occitanie",
+        "addressCountry": "FR"
       },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 43.4914,
-        "longitude": 2.3769
+      "brand": [
+        {
+          "@type": "Brand",
+          "name": "ALCALSPARK AI STUDIO"
+        },
+        {
+          "@type": "Brand",
+          "name": "ALCALSPARK GAMES"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/alcalspark/"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Hero 3D et assistant IA",
+      "description": "Démonstration technique personnelle : scène 3D temps réel (Three.js, shaders personnalisés) couplée à un assistant conversationnel en streaming, conçue pour une version précédente de la page d'accueil. Non proposée comme prestation.",
+      "url": "https://alcalspark.com/portfolio/hero-3d-assistant-ia",
+      "image": "https://alcalspark.com/assets/images/hero-eye-ai-assistant.jpg",
+      "creator": {
+        "@id": "https://alcalspark.com/#organization"
       },
-        "sameAs": ["https://www.instagram.com/alcalspark/"],
-        "makesOffer": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Accompagnement individuel à l'IA",
-              "description": "Séances individuelles pour comprendre l'IA, apprendre à l'utiliser, installer ses outils et l'intégrer à son quotidien ou à son activité."
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Ateliers collectifs",
-              "description": "Séances pratiques en groupe pour découvrir et utiliser les outils d'intelligence artificielle."
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Formations d'équipes",
-              "description": "Formation des collaborateurs à l'IA et intégration dans les méthodes de travail."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "CreativeWork",
-        "name": "Hero 3D et assistant IA",
-        "description": "Démonstration technique personnelle : scène 3D temps réel (Three.js, shaders personnalisés) couplée à un assistant conversationnel en streaming, conçue pour une version précédente de la page d'accueil. Non proposée comme prestation.",
-        "url": "https://alcalspark.com/portfolio/hero-3d-assistant-ia",
-        "image": "https://alcalspark.com/assets/images/hero-eye-ai-assistant.jpg",
-        "creator": { "@id": "https://alcalspark.com/#business" },
-        "keywords": "Three.js, IA conversationnelle, Streaming, WebGL"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://alcalspark.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://alcalspark.com/portfolio" },
-          { "@type": "ListItem", "position": 3, "name": "Hero 3D et assistant IA", "item": "https://alcalspark.com/portfolio/hero-3d-assistant-ia" }
-        ]
-      }
-    ]
-  }
-  </script>
+      "keywords": "Three.js, IA conversationnelle, Streaming, WebGL"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://alcalspark.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Portfolio",
+          "item": "https://alcalspark.com/portfolio"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hero 3D et assistant IA",
+          "item": "https://alcalspark.com/portfolio/hero-3d-assistant-ia"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GH6PR00V1L"></script>
 <script>

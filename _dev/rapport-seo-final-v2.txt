@@ -1,0 +1,232 @@
+ALCALSPARK - REFONTE SEO - RAPPORT FINAL N°2 (après vos dernières décisions)
+Branche : refonte-seo. Aucune fusion dans la branche de production, aucun déploiement en production.
+Production inchangée : 051b714.
+
+============================================================
+1. STATUT DE VOS 8 DÉCISIONS
+============================================================
+1. Kairox Studios : 410 confirmé (FR et EN). Page non restaurée. Rien à changer, la règle était déjà en place.
+2. Guides Gamma : les 11 carrousels ont été modifiés directement dans Gamma (voir section 2).
+   Guide n8n passé en noindex et retiré du sitemap (fait dans le dépôt).
+3. Blog : les 7 cartes d'articles d'agence sont retirées de la vitrine /blog/ (fait dans le dépôt, à vérifier sur
+   le vrai déploiement). Les articles restent accessibles par leur URL, en noindex, rien n'est supprimé.
+4. Article Figma : accessible, noindex, hors sitemap, carte masquée. Inchangé.
+5. Brief BTP et paiement : lien de paiement retiré des pages publiques (section 3).
+6. Vérifications sur la prévisualisation Netlify RÉELLE : NON RÉALISABLES pour l'instant (section 4).
+7. Contact : aucune refonte. Écart de design signalé (section 6).
+8. Livraison : ce rapport, captures, liste exacte des fichiers (section 7). L'URL de prévisualisation et les
+   résultats HTTP réels manquent tant que la branche n'est pas déployée par Netlify.
+
+============================================================
+2. GUIDES GAMMA (11 CARROUSELS, modifiés dans Gamma)
+============================================================
+Seules les cartes indiquées ont été touchées (cartes de titre et de clôture), via l'édition Gamma, avec les consignes
+"n'invente aucun service, prix, délai ; pas de tiret cadratin ; ne change pas les autres cartes".
+Nouvelle présentation commune : « ALCALSPARK, studio indépendant à Mazamet : AI Studio (formation et accompagnement
+à l'IA pour les professionnels) et Games (jeux vidéo). » avec les étiquettes AI Studio / Games / Mazamet.
+
+  5 raisons d'intégrer l'IA          carte de clôture
+  Automatiser sans coder (n8n)       carte de clôture (n'est pas présentée comme une prestation)
+  Erreurs à ne pas faire avec l'IA   carte de clôture (+ un tiret cadratin remplacé par une virgule)
+  IA payantes vs gratuites           carte de clôture
+  IA et RGPD                         carte de clôture (3 étiquettes remplacées, emojis retirés)
+  Quelle IA utiliser                 carte de clôture
+  SEO 2026 et GEO                    carte de clôture
+  Performance du site (code)         cartes de titre et de clôture
+  Sécuriser un site ou un SaaS       cartes de titre et de clôture (promesse "audit de sécurité" retirée ;
+                                     Gamma a passé le texte de la clôture en vert foncé pour la lisibilité)
+  SEO dans le code                   cartes de titre et de clôture (le bloc "Sur mesure, Performance,
+                                     Référencement" et le titre "ALCALSPARK" de la clôture ont été retirés)
+  L'IA comme levier                  7 cartes RÉÉCRITES : le carrousel présentait l'ancienne agence
+                                     (web, SaaS, n8n, branding, SEO). Il parle maintenant de "l'IA comme levier pour
+                                     les professionnels" en contenu général. A RELIRE par vos soins.
+
+A VÉRIFIER DANS GAMMA (je n'ai pas pu voir le rendu public, le réseau de la session bloque gamma.app) :
+  - les rendus visuels (chaque édition a contrôlé le rendu de ses cartes, pas moi) ;
+  - la carte de clôture "Sécuriser" (couleur modifiée) et "SEO dans le code" (titre retiré) ;
+  - "L'IA comme levier" : les textes alternatifs des images décrivent encore d'anciens visuels (éditeur de code, etc.).
+  - Gamma conserve l'historique des versions si vous souhaitez annuler une modification.
+Les guides sont toujours écrits au tutoiement (non modifié : décision de ton à votre charge).
+Les carrousels pour lesquels l'ancienne version peut être en cache dans les iframes du site se mettront à jour
+d'eux-mêmes (aucune modification du dépôt n'est nécessaire).
+Crédits Gamma consommés : environ 180 (218 restants).
+
+Indexation des guides après ces modifications : inchangée (4 hors sujet + n8n en noindex ; les 6 autres guides indexables).
+
+============================================================
+3. BRIEF BTP ET PAIEMENT D'ACOMPTE
+============================================================
+Constat : la page de remerciement (/brief-site-artisan-btp-merci) affichait un bouton "Régler l'acompte" pointant
+vers un lien Stripe (clé LIEN_PAIEMENT_ACOMPTE de site.config.json), et la page de brief annonçait que "la réalisation
+démarre au paiement de l'acompte". Un nouveau client aurait donc pu commander l'ancienne offre site artisan.
+Corrections :
+  - Bouton et lien de paiement retirés des pages de remerciement FR et EN : plus aucun lien Stripe n'est présent
+    sur ces pages ni dans leur code source (vérifié sur le build : seules /produits et /en/produits contiennent
+    un lien Stripe).
+  - Texte de remerciement : "Si votre projet a déjà été convenu avec moi, je vous envoie la suite par écrit, y compris
+    les modalités de règlement le cas échéant. Aucun paiement n'est demandé depuis cette page."
+    Les anciens clients reçoivent donc le lien de paiement par message, comme le prévoyait déjà le texte de secours.
+  - Page de brief : bandeau "réservé aux clients dont le projet a déjà été convenu avec AlcalSpark. AlcalSpark ne propose
+    plus la création de sites web. Pour toute nouvelle demande, utilisez la page Contact." (FR et EN) ; mentions
+    "prix fixe" et "démarre au paiement" retirées des descriptions et notes ; mention "Étape x sur 4" retirée.
+  - Formulaire inchangé : mêmes champs, même action Web3Forms, même clé, même redirection (comparé octet à octet
+    sur les champs avec la version archivée). Pages toujours noindex et hors sitemap.
+  - Le lien Stripe reste dans site.config.json (inutilisé par les pages) pour que vous puissiez l'envoyer vous-même.
+  - Point d'attention : le champ caché "offre" du formulaire contient toujours le prix de l'ancienne offre dans le
+    code source (utile pour votre suivi). Dites-moi si vous préférez le retirer.
+  - Le lien Stripe du lien de paiement lui-même (chez Stripe) est toujours actif : pour empêcher toute commande
+    directe, désactivez-le dans votre tableau de bord Stripe quand plus aucun ancien client n'en a besoin.
+  - /produits (Stripe 17 EUR) : liens et code identiques à la production (comparé sur 051b714).
+
+============================================================
+4. VÉRIFICATIONS SUR LA PRÉVISUALISATION NETLIFY RÉELLE : BLOCAGE
+============================================================
+J'ai ajouté l'hôte refonte-seo--alcalspark.netlify.app à votre environnement cloud pour pouvoir tester.
+Résultat : Netlify répond "Not Found" (404 "Site not found"). Aucun déploiement n'existe pour la branche refonte-seo.
+Les "branch deploys" de ce projet ne semblent activés que pour la branche de production (URL connue :
+claude-alcalspark-website-build-s4hdc--alcalspark.netlify.app, qui est la production, je ne l'ai pas testée).
+Je n'ai pas d'outil pour activer les branch deploys, et l'outil de déploiement Netlify disponible ("deploy-site")
+risque de publier en production : je ne l'ai pas utilisé, conformément à votre interdiction.
+Deux façons de débloquer (à vous de choisir) :
+  A. Netlify > Site configuration > Build & deploy > Branches and deploy contexts > Branch deploys :
+     "Let me add individual branches" et ajouter refonte-seo. Le déploiement part tout seul au prochain push.
+     L'URL sera https://refonte-seo--alcalspark.netlify.app (je peux alors tout tester).
+  B. M'autoriser à ouvrir une pull request refonte-seo vers la branche de production, uniquement pour générer un
+     "Deploy Preview" (jamais fusionnée). Les variables Sanity du contexte "deploy-preview" doivent aussi exister
+     pour que le blog compile.
+Les commandes de test (section 9 du rapport précédent) fonctionneront telles quelles sur l'URL de prévisualisation.
+
+Ce que j'ai pu vérifier à la place (hors Netlify) :
+  - Compilation du blog Next.js : typecheck TypeScript sans erreur (tsc) et "next build : Compiled successfully"
+    avec contrôle des types. L'étape suivante (génération des pages) échoue UNIQUEMENT parce que le réseau de la
+    session ne joint pas Sanity (ENOTFOUND omhywoh4.api.sanity.io). La génération complète reste donc à confirmer
+    sur Netlify.
+  - Simulation locale des règles de redirection : 301, 302, 410 conformes (voir rapport précédent).
+  - Build statique complet : sans erreur. seo-audit : 38 pages OK. Lint : OK.
+  - Sitemap du build : 22 URL, aucune noindex ni redirigée, n8n absent.
+Ces contrôles NE REMPLACENT PAS les vrais codes HTTP Netlify, notamment le statut 410 servi avec /410.html.
+
+============================================================
+5. VÉRIFICATIONS À FAIRE SUR LE VRAI DÉPLOIEMENT (dès qu'il existe)
+============================================================
+  for u in /services /en/services /en/about /en/contact /tarifs /services/creation-web \
+           /services/automatisation-n8n-castres /agences /offre-site-artisan-btp /portfolio/alchemist \
+           /portfolio/kairox-studios /en/tarifs /en/portfolio/nova-studio /cgv /ai/particuliers; do
+    printf "%-45s" $u; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "HOST$u"
+  done
+  Attendu : 301 /ai, 301 /en/ai, 302 /en/, 302 /en/, 410 (x9 jusqu'à /en/portfolio/nova-studio), 302, 302.
+  curl -s HOST/tarifs | grep -c "Cette page a été retirée"     (attendu 1 : page 410 personnalisée)
+  curl -s HOST/sitemap.xml | grep -c "<loc>"                    (attendu 22)
+  curl -s HOST/blog/ | grep -cE "combien-coute|wordpress-vs|5-signes|seo-local|pourquoi-nous-ne|pourquoi-entreprise|sous-traiter"   (attendu 0)
+  curl -s HOST/blog/sous-traiter-integration-figma-code/ | grep -c 'noindex'   (attendu 1)
+  curl -s HOST/ressources/automatiser-sans-coder-n8n | grep -c 'noindex'      (attendu 1)
+  curl -s HOST/brief-site-artisan-btp-merci | grep -c "buy.stripe.com"       (attendu 0)
+  curl -s HOST/produits | grep -c "buy.stripe.com"                            (attendu 2 ou plus)
+
+============================================================
+6. CONTACT : ÉCART DE DESIGN (signalement uniquement)
+============================================================
+/contact, /contact-merci et leurs versions EN utilisent encore l'ancien système graphique (as-tokens, style,
+da-overrides, glass), différent du système u-* utilisé par l'accueil, AI Studio, Games et À propos. Aucune modification
+n'a été faite dans cette phase SEO. A traiter dans une intervention séparée. Les pages brief BTP gardent aussi
+l'ancien style, volontairement (usage réservé aux anciens clients).
+
+============================================================
+7. TESTS ET RÉSULTATS DE CETTE PASSE
+============================================================
+OK  Lint (42 pages HTML, 19 scripts) ; nouveau contrôle : article statique avec prix doit être masqué de la vitrine.
+OK  Build statique complet (copie de travail) : aucune erreur, interrupteurs de publication respectés.
+OK  seo-audit : 38 pages.
+OK  Sitemap : 22 URL dans le build (24 dans le dépôt), sans noindex ni redirigée ; guide n8n retiré.
+OK  Aucun lien Stripe ni mention d'acompte sur les pages de brief ; Stripe intact sur /produits (identique à la production).
+OK  Formulaires : contact, brief BTP (Web3Forms), Games identiques à la production (comparaison des champs et actions).
+OK  Fonctions Netlify (chat, stripe-ebook-webhook) : aucun fichier modifié par la refonte SEO.
+OK  Blog Next.js : typecheck et compilation ; génération des pages non testable ici (Sanity inaccessible).
+OK  Mobile 390 px et bureau 1280 px : aucun débordement sur les pages brief, merci, EN et guide n8n.
+NON VÉRIFIÉ  Fonctionnement réel de Stripe (paiement) et envoi réel des formulaires : impossible depuis cette session
+    (pas d'accès à Stripe ni à Web3Forms, et je ne déclenche aucun paiement ni envoi réel). Constat limité à l'identité
+    du code avec la production. Test de bout en bout à faire sur la prévisualisation : un envoi du formulaire de contact
+    et le clic sur le bouton Stripe de /produits (sans payer).
+NON VÉRIFIÉ  Codes HTTP Netlify réels, page 410 réelle, vitrine /blog/ réelle (section 4).
+
+Captures (dossier _dev/apercus/, préfixe final-) : ensemble précédent + brief-btp-v2, brief-merci-v2, en-brief-v2,
+ressources-n8n (bureau et mobile).
+
+============================================================
+8. POINTS RESTANTS POUR VOUS
+============================================================
+1. Choisir A ou B (section 4) pour obtenir une vraie prévisualisation.
+2. Relire "L'IA comme levier" et les cartes modifiées des 11 carrousels dans Gamma.
+3. Désactiver dans Stripe le lien de paiement d'acompte de l'ancienne offre quand il ne sert plus.
+4. Prix dans le champ caché "offre" du formulaire brief : à garder ou retirer ?
+5. Article Figma (tarifs et "devis sous 24 h" encore dans le texte, page noindex et sans carte) : à garder tel quel ?
+6. Balises geo.position / ICBM (coordonnées du centre de Mazamet, pas d'adresse personnelle) présentes dans les
+   en-têtes de 28 pages : à retirer ? (inutiles pour Google).
+7. Les guides Gamma sont au tutoiement alors que le site est au vouvoiement.
+8. Pages /en/about et /en/contact : 302 vers /en/ en attendant leur recréation.
+
+============================================================
+9. LISTE EXACTE DES FICHIERS MODIFIÉS (dépôt, par rapport à la production 051b714, hors captures)
+============================================================
+A  404.html
+A  410.html
+M  about.html
+M  ai.html
+M  ai/particuliers.html
+M  ai/professionnels.html
+A  assets/logo-128.png
+A  assets/logo-128.webp
+A  assets/og-ai-v2.jpg
+A  blog-app/lib/noindex.ts
+M  blog-app/src/app/blog/[slug]/page.tsx
+M  blog-app/src/app/blog/page.tsx
+M  blog-app/src/app/blog/sitemap.ts
+M  blog-app/src/app/layout.tsx
+M  blog-static/sous-traiter-integration-figma-code/index.html
+R  _archive/legacy-pages/brief-site-artisan-btp-merci.html -> brief-site-artisan-btp-merci.html
+R  _archive/legacy-pages/brief-site-artisan-btp.html -> brief-site-artisan-btp.html
+M  cgv.html
+M  contact-merci.html
+M  contact.html
+A  css/not-found.css
+R  _archive/legacy-css/offre.css -> css/offre.css
+M  en/ai.html
+M  en/ai/particuliers.html
+M  en/ai/professionnels.html
+R  _archive/legacy-pages/en/brief-site-artisan-btp-merci.html -> en/brief-site-artisan-btp-merci.html
+R  _archive/legacy-pages/en/brief-site-artisan-btp.html -> en/brief-site-artisan-btp.html
+M  en/contact-merci.html
+M  en/games.html
+M  en/index.html
+M  en/portfolio.html
+M  en/portfolio/vitrum.html
+M  en/produits.html
+M  games.html
+M  index.html
+M  mentions-legales.html
+M  netlify.toml
+M  portfolio.html
+M  portfolio/hero-3d-assistant-ia.html
+M  portfolio/vitrum.html
+M  produits.html
+M  ressources.html
+M  ressources/5-raisons-integrer-ia-travail.html
+M  ressources/automatiser-sans-coder-n8n.html
+M  ressources/erreurs-a-ne-pas-faire-avec-ia.html
+M  ressources/ia-comme-levier.html
+M  ressources/ia-payantes-vs-gratuites.html
+M  ressources/ia-rgpd.html
+M  ressources/performance-site-code.html
+M  ressources/quelle-ia-utiliser.html
+M  ressources/securiser-site-saas.html
+M  ressources/seo-2026-ia-geo.html
+M  ressources/seo-se-joue-dans-le-code.html
+M  scripts/lint.mjs
+M  scripts/seo-audit.mjs
+M  sitemap.xml
+
++ _dev/rapport-seo-phase3.txt, _dev/rapport-seo-final.txt, _dev/rapport-seo-final-v2.txt, _dev/apercus/*.jpg (captures)
+
+Modifications hors dépôt : 11 carrousels Gamma (section 2) ; hôte refonte-seo--alcalspark.netlify.app ajouté à l'environnement cloud de cette session.
+
+Rien n'est publié. Pour publier : votre 'Publie' explicite, puis fast-forward de refonte-seo vers claude/alcalspark-website-build-s4HDc.

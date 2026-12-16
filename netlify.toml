@@ -35,32 +35,6 @@
 [build.processing.images]
   compress = true
 
-# Page automatisation : ancienne URL locale vers la nouvelle URL nationale (301)
-[[redirects]]
-  from = "/services/automatisation-n8n-castres"
-  to = "/ai"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/services/automatisation-n8n-castres.html"
-  to = "/ai"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/en/services/automatisation-n8n-castres"
-  to = "/en/ai"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/en/services/automatisation-n8n-castres.html"
-  to = "/en/ai"
-  status = 301
-  force = true
-
-# Canonicalisation du domaine : www → apex en 301
 [[redirects]]
   from = "https://www.alcalspark.com/*"
   to = "https://alcalspark.com/:splat"
@@ -111,445 +85,506 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 # ============================================================
-# Refonte « une marque, deux univers » : anciennes pages archivées
-# (_archive/legacy-pages/), redirigées en 301 vers le nouvel univers.
+# Refonte SEO : anciennes URL (tableau valide)
+#  - 301 : uniquement vers une page reellement equivalente
+#  - 302 : redirection temporaire (pages EN retirees provisoirement)
+#  - 410 : anciennes prestations definitivement abandonnees
+#    (servi avec la page /410.html, noindex)
+# Chaque chemin existe avec et sans .html.
 # ============================================================
 
-# FR : services web, tarifs, agences, pages locales, offre BTP -> AI Studio
+# 301 : /services -> /ai (equivalent reel : offre de l'entreprise)
 [[redirects]]
   from = "/services"
   to = "/ai"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/services.html"
   to = "/ai"
   status = 301
+  force = true
 
-[[redirects]]
-  from = "/services/creation-web"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/creation-web.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/creation-site-web-albi"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/creation-site-web-albi.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/creation-site-web-castres"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/creation-site-web-castres.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/creation-site-web-mazamet"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/creation-site-web-mazamet.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/creation-site-web-occitanie"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/creation-site-web-occitanie.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/creation-site-web-toulouse"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/creation-site-web-toulouse.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/design-ui-ux"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/design-ui-ux.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/branding"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/branding.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/seo-marketing"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/seo-marketing.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/conseil-strategique"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/conseil-strategique.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/tarifs"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/tarifs.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/agences"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/agences.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/offre-site-artisan-btp"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/offre-site-artisan-btp.html"
-  to = "/ai"
-  status = 301
-
-
-# Offre Site artisan BTP : retirée (AI Studio = conseil, formation, accompagnement)
-[[redirects]]
-  from = "/brief-site-artisan-btp"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/brief-site-artisan-btp.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/brief-site-artisan-btp-merci"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/brief-site-artisan-btp-merci.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/brief-site-artisan-btp"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/brief-site-artisan-btp.html"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/brief-site-artisan-btp-merci"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/brief-site-artisan-btp-merci.html"
-  to = "/en/ai"
-  status = 301
-
-# Applications et automatisation : plus proposées (AI Studio = conseil, formation, accompagnement)
-[[redirects]]
-  from = "/services/applications-saas"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/applications-saas.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/automatisation-ia"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/services/automatisation-ia.html"
-  to = "/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/applications-saas"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/applications-saas.html"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/automatisation-ia"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/automatisation-ia.html"
-  to = "/en/ai"
-  status = 301
-
-# Portfolio : projets retirés de la vitrine (archivés), redirigés vers la page Réalisations
-[[redirects]]
-  from = "/portfolio/nova-studio"
-  to = "/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/portfolio/nova-studio.html"
-  to = "/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/en/portfolio/nova-studio"
-  to = "/en/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/en/portfolio/nova-studio.html"
-  to = "/en/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/portfolio/lumenia"
-  to = "/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/portfolio/lumenia.html"
-  to = "/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/en/portfolio/lumenia"
-  to = "/en/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/en/portfolio/lumenia.html"
-  to = "/en/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/portfolio/aurea"
-  to = "/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/portfolio/aurea.html"
-  to = "/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/en/portfolio/aurea"
-  to = "/en/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/en/portfolio/aurea.html"
-  to = "/en/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/portfolio/alchemist"
-  to = "/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/portfolio/alchemist.html"
-  to = "/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/en/portfolio/alchemist"
-  to = "/en/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/en/portfolio/alchemist.html"
-  to = "/en/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/portfolio/kairox-studios"
-  to = "/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/portfolio/kairox-studios.html"
-  to = "/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/en/portfolio/kairox-studios"
-  to = "/en/portfolio"
-  status = 301
-
-[[redirects]]
-  from = "/en/portfolio/kairox-studios.html"
-  to = "/en/portfolio"
-  status = 301
-
-# EN : services web, tarifs, agencies, offre BTP -> AI Studio
 [[redirects]]
   from = "/en/services"
   to = "/en/ai"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/en/services.html"
   to = "/en/ai"
   status = 301
+  force = true
 
-[[redirects]]
-  from = "/en/services/creation-web"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/creation-web.html"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/design-ui-ux"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/design-ui-ux.html"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/branding"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/branding.html"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/seo-marketing"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/seo-marketing.html"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/conseil-strategique"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/services/conseil-strategique.html"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/tarifs"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/tarifs.html"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/agencies"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/agencies.html"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/offre-site-artisan-btp"
-  to = "/en/ai"
-  status = 301
-
-[[redirects]]
-  from = "/en/offre-site-artisan-btp.html"
-  to = "/en/ai"
-  status = 301
-
-
-# EN : About et Contact retirés provisoirement -> accueil EN
+# 302 : /en/about et /en/contact retires provisoirement -> accueil EN
 [[redirects]]
   from = "/en/about"
   to = "/en/"
-  status = 301
+  status = 302
+  force = true
 
 [[redirects]]
   from = "/en/about.html"
   to = "/en/"
-  status = 301
+  status = 302
+  force = true
 
 [[redirects]]
   from = "/en/contact"
   to = "/en/"
-  status = 301
+  status = 302
+  force = true
 
 [[redirects]]
   from = "/en/contact.html"
   to = "/en/"
-  status = 301
+  status = 302
+  force = true
 
+# 410 FR : anciennes prestations abandonnees, sans equivalent
+[[redirects]]
+  from = "/services/creation-web"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/creation-web.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/creation-site-web-mazamet"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/creation-site-web-mazamet.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/creation-site-web-castres"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/creation-site-web-castres.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/creation-site-web-albi"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/creation-site-web-albi.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/creation-site-web-occitanie"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/creation-site-web-occitanie.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/creation-site-web-toulouse"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/creation-site-web-toulouse.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/applications-saas"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/applications-saas.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/automatisation-ia"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/automatisation-ia.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/automatisation-n8n-castres"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/automatisation-n8n-castres.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/branding"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/branding.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/design-ui-ux"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/design-ui-ux.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/seo-marketing"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/seo-marketing.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/conseil-strategique"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/services/conseil-strategique.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/tarifs"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/tarifs.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/agences"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/agences.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/offre-site-artisan-btp"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/offre-site-artisan-btp.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/portfolio/alchemist"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/portfolio/alchemist.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/portfolio/aurea"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/portfolio/aurea.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/portfolio/kairox-studios"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/portfolio/kairox-studios.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/portfolio/lumenia"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/portfolio/lumenia.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/portfolio/nova-studio"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/portfolio/nova-studio.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+# 410 EN
+[[redirects]]
+  from = "/en/services/creation-web"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/creation-web.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/applications-saas"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/applications-saas.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/automatisation-ia"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/automatisation-ia.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/automatisation-n8n-castres"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/automatisation-n8n-castres.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/branding"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/branding.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/design-ui-ux"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/design-ui-ux.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/seo-marketing"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/seo-marketing.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/conseil-strategique"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/services/conseil-strategique.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/tarifs"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/tarifs.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/agencies"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/agencies.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/offre-site-artisan-btp"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/offre-site-artisan-btp.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/portfolio/alchemist"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/portfolio/alchemist.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/portfolio/aurea"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/portfolio/aurea.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/portfolio/kairox-studios"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/portfolio/kairox-studios.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/portfolio/lumenia"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/portfolio/lumenia.html"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/portfolio/nova-studio"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/en/portfolio/nova-studio.html"
+  to = "/410.html"
+  status = 410
+  force = true

@@ -42,7 +42,7 @@ const meta = (html, key, kind = "name") =>
   val(html.match(new RegExp(`<meta\\s+content=(?:"([^"]*)"|'([^']*)')\\s+${kind}=["']${key}["']`, "i")));
 
 // 404.html : page d'erreur (noindex), exemptee des controles de metadonnees de partage.
-const pages = walk(dir).filter((f) => relative(dir, f).replace(/\\/g, "/") !== "404.html").map((f) => {
+const pages = walk(dir).filter((f) => !["404.html", "410.html"].includes(relative(dir, f).replace(/\\/g, "/"))).map((f) => {
   const html = readFileSync(f, "utf-8");
   const rel = relative(dir, f).replace(/\\/g, "/");
   const slug = rel.replace(/\.html$/, "");

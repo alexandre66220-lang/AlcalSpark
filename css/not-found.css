@@ -1,0 +1,6 @@
+/* ALCALSPARK · Page 404 (noindex). Dépend de tokens, universe-*, base, components. */
+.nf { display: grid; align-content: center; min-height: 100svh; padding: calc(var(--u-nav-h) + 3rem) var(--u-gutter) 4rem; }
+.nf__inner { text-align: left; }
+.nf__title { margin: var(--u-sp-3) 0 var(--u-sp-4); font-family: var(--u-font-display); font-weight: 300; font-size: var(--u-fs-h1); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+.nf__links { margin-top: var(--u-sp-6); }
+.nf__back { margin-top: var(--u-sp-5); }

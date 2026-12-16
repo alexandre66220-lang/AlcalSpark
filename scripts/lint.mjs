@@ -366,7 +366,10 @@ for (const lang of ["fr", "en"]) {
     const html = readFileSync(f, "utf-8");
     const url = `https://alcalspark.com/blog/${slug}/`;
     if (!listed.includes(`current: "${slug}"`)) fail("blog", `${slug} absent de blog-app/lib/staticArticles.ts (liste du blog et sitemap du blog)`);
-    if (!sitemap.includes(`<loc>${url}</loc>`)) fail("blog", `${url} absent de sitemap.xml (npm run fix-sitemap)`);
+    const staticNoindex = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html);
+    if (!staticNoindex && !sitemap.includes(`<loc>${url}</loc>`)) fail("blog", `${url} absent de sitemap.xml (npm run fix-sitemap)`);
+    if (staticNoindex && sitemap.includes(`<loc>${url}</loc>`)) fail("blog", `${url} est en noindex mais present dans sitemap.xml`);
+    if (staticNoindex && !readFileSync(join(ROOT, "blog-app/lib/noindex.ts"), "utf-8").includes(`"${slug}"`)) fail("blog", `${slug} est en noindex : l'ajouter aussi a blog-app/lib/noindex.ts (sitemap du blog)`);
     if (!html.includes(`<link rel="canonical" href="${url}" />`)) fail("blog", `${slug}: canonical attendu ${url}`);
     if ((html.match(/<h1[\s>]/g) || []).length !== 1) fail("blog", `${slug}: un seul h1 attendu`);
     if (!/"@type":\s*"BlogPosting"/.test(html) || !/"@type":\s*"FAQPage"/.test(html)) fail("blog", `${slug}: JSON-LD BlogPosting et FAQPage attendus`);

@@ -41,7 +41,8 @@ const meta = (html, key, kind = "name") =>
   val(html.match(new RegExp(`<meta\\s+${kind}=["']${key}["']\\s+content=(?:"([^"]*)"|'([^']*)')`, "i"))) ??
   val(html.match(new RegExp(`<meta\\s+content=(?:"([^"]*)"|'([^']*)')\\s+${kind}=["']${key}["']`, "i")));
 
-const pages = walk(dir).map((f) => {
+// 404.html : page d'erreur (noindex), exemptee des controles de metadonnees de partage.
+const pages = walk(dir).filter((f) => relative(dir, f).replace(/\\/g, "/") !== "404.html").map((f) => {
   const html = readFileSync(f, "utf-8");
   const rel = relative(dir, f).replace(/\\/g, "/");
   const slug = rel.replace(/\.html$/, "");
@@ -56,7 +57,7 @@ if (existsSync(staticDir)) {
     const f = join(staticDir, slug, "index.html");
     if (!existsSync(f)) continue;
     const html = readFileSync(f, "utf-8");
-    pages.push({ f, rel: `blog/${slug}/`, url: `${BASE}/blog/${slug}/`, html, noindex: false, isBlogStatic: true });
+    pages.push({ f, rel: `blog/${slug}/`, url: `${BASE}/blog/${slug}/`, html, noindex: /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html), isBlogStatic: true });
   }
 }
 

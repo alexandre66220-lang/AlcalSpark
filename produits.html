@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://alcalspark.com/produits" />
   <meta property="og:title" content="Produits : SaaS et ressources | AlcalSpark" />
   <meta property="og:description" content="Découvrez nos produits : Estime, le logiciel de devis pour artisans du BTP, et notre guide pour lancer son SaaS. Automatisation et outils sur mesure." />
-  <meta property="og:image" content="https://alcalspark.com/assets/og-cover.jpg" />
+  <meta property="og:image" content="https://alcalspark.com/assets/og-home.jpg" />
 <meta property="og:image:alt" content="ALCALSPARK, un studio à Mazamet : AI Studio et Games" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -27,7 +27,8 @@
   <meta name="geo.placename" content="Mazamet, Tarn, Occitanie" />
   <meta name="geo.position" content="43.4914;2.3769" />
   <meta name="ICBM" content="43.4914, 2.3769" />
-  <title>Produits : SaaS et ressources | AlcalSpark</title>
+  <meta name="robots" content="noindex, follow" />
+<title>Produits : SaaS et ressources | AlcalSpark</title>
   <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -73,96 +74,72 @@
 </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": "https://alcalspark.com/#business",
-    "name": "AlcalSpark",
-    "description": "ALCALSPARK AI Studio : conseil, accompagnement et formation à l'utilisation de l'intelligence artificielle, pour <!--IF:ENABLE_INDIVIDUAL_OFFERS-->particuliers et <!--ENDIF:ENABLE_INDIVIDUAL_OFFERS-->professionnels. ALCALSPARK Games : studio de jeux vidéo indépendant. Basé à Mazamet (Tarn).",
-    "url": "https://alcalspark.com",
-    "telephone": "+33663054481",
-    "email": "contact@alcalspark.com",
-    "foundingDate": "2026",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "90 avenue Georges Guynemer",
-      "addressLocality": "Mazamet",
-      "postalCode": "81200",
-      "addressRegion": "Occitanie",
-      "addressCountry": "FR"
+{
+  "@type": "Organization",
+  "@id": "https://alcalspark.com/#organization",
+  "name": "ALCALSPARK",
+  "url": "https://alcalspark.com/",
+  "logo": "https://alcalspark.com/assets/logo.png",
+  "description": "ALCALSPARK est un studio indépendant à deux univers : AI Studio (conseil, formation et accompagnement à l'intelligence artificielle pour les professionnels) et Games (création d'expériences vidéoludiques originales). Basé à Mazamet (Tarn).",
+  "email": "contact@alcalspark.com",
+  "telephone": "+33663054481",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Mazamet",
+    "postalCode": "81200",
+    "addressRegion": "Occitanie",
+    "addressCountry": "FR"
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 43.4914,
-    "longitude": 2.3769
-  },
-    "areaServed": [
-      { "@type": "City", "name": "Castres" },
-      { "@type": "City", "name": "Mazamet" },
-      { "@type": "City", "name": "Albi" },
-      { "@type": "City", "name": "Toulouse" },
-      { "@type": "AdministrativeArea", "name": "Occitanie" }
-    ],
-    "sameAs": ["https://www.instagram.com/alcalspark/"],
-    "makesOffer": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Accompagnement individuel à l'IA",
-          "description": "Séances individuelles pour comprendre l'IA, apprendre à l'utiliser, installer ses outils et l'intégrer à son quotidien ou à son activité."
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Ateliers collectifs",
-          "description": "Séances pratiques en groupe pour découvrir et utiliser les outils d'intelligence artificielle."
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Formations d'équipes",
-          "description": "Formation des collaborateurs à l'IA et intégration dans les méthodes de travail."
-        }
-      }
-    ]
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Estime",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web",
-    "url": "https://estime-app.com",
-    "description": "Estime est un logiciel pensé pour les artisans du BTP : génération de posts Instagram à partir des photos de chantier, automatisation des demandes d'avis Google, gestion client (CRM), suivi financier et scanner de matériaux pour simplifier les devis.",
-    "provider": { "@id": "https://alcalspark.com/#business" }
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Lancer son SaaS en 3 semaines avec Claude Code",
-    "description": "Guide pratique pour développeurs débutants et vibe codeurs, de l'idée au produit en production, sans équipe et sans financement. 6 chapitres, prompts Claude Code prêts à utiliser et checklist de lancement incluse.",
-    "image": "https://alcalspark.com/assets/og-cover.jpg",
-    "brand": { "@id": "https://alcalspark.com/#business" },
-    "offers": {
-      "@type": "Offer",
-      "price": "17",
-      "priceCurrency": "EUR",
-      "url": "https://buy.stripe.com/4gM7sE2jt7mDdFHfi15Ne01",
-      "availability": "https://schema.org/InStock"
+  "brand": [
+    {
+      "@type": "Brand",
+      "name": "ALCALSPARK AI STUDIO"
+    },
+    {
+      "@type": "Brand",
+      "name": "ALCALSPARK GAMES"
     }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/alcalspark/"
+  ]
+}
+</script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Estime",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://estime-app.com",
+  "description": "Estime est un logiciel pensé pour les artisans du BTP : génération de posts Instagram à partir des photos de chantier, automatisation des demandes d'avis Google, gestion client (CRM), suivi financier et scanner de matériaux pour simplifier les devis.",
+  "provider": {
+    "@id": "https://alcalspark.com/#organization"
   }
-  </script>
+}
+</script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Lancer son SaaS en 3 semaines avec Claude Code",
+  "description": "Guide pratique pour développeurs débutants et vibe codeurs, de l'idée au produit en production, sans équipe et sans financement. 6 chapitres, prompts Claude Code prêts à utiliser et checklist de lancement incluse.",
+  "image": "https://alcalspark.com/assets/og-home.jpg",
+  "brand": {
+    "@id": "https://alcalspark.com/#organization"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "17",
+    "priceCurrency": "EUR",
+    "url": "https://buy.stripe.com/4gM7sE2jt7mDdFHfi15Ne01",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GH6PR00V1L"></script>
 <script>

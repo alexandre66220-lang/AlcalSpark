@@ -305,7 +305,7 @@
               <label class="checkbox-wrap">
                 <input type="checkbox" id="b-cgv" name="cgv_acceptees" value="Yes" required />
                 <span class="checkbox-custom" aria-hidden="true"></span>
-                <span>I accept the <a href="/cgv" target="_blank" rel="noopener">general terms of sale</a> (document in French).</span>
+                <span><!--IF:PUBLISH_CGV-->I accept the <a href="/cgv" target="_blank" rel="noopener">general terms of sale</a> (document in French).<!--ELSE:PUBLISH_CGV-->I agree that this information is used to prepare my project with AlcalSpark.<!--ENDIF:PUBLISH_CGV--></span>
               </label>
             </div>
 

@@ -285,7 +285,7 @@
                 </div>
               </div>
               <div class="form-group">
-                <input type="text" id="b-rappel-prec" name="moment_rappel_precision" placeholder="Un jour ou une heure en particulier" />
+                <input type="text" id="b-rappel-prec" name="moment_rappel_precision" placeholder="Un jour ou une heure précis" />
                 <label for="b-rappel-prec">Précision (optionnel)</label>
                 <div class="form-underline"></div>
               </div>
@@ -305,7 +305,7 @@
               <label class="checkbox-wrap">
                 <input type="checkbox" id="b-cgv" name="cgv_acceptees" value="Oui" required />
                 <span class="checkbox-custom" aria-hidden="true"></span>
-                <span>J'accepte les <a href="/cgv" target="_blank" rel="noopener">conditions générales de vente</a>.</span>
+                <span><!--IF:PUBLISH_CGV-->J'accepte les <a href="/cgv" target="_blank" rel="noopener">conditions générales de vente</a>.<!--ELSE:PUBLISH_CGV-->J'accepte que ces informations servent à préparer mon projet avec AlcalSpark.<!--ENDIF:PUBLISH_CGV--></span>
               </label>
             </div>
 

@@ -1,0 +1,162 @@
+REFONTE SEO ALCALSPARK - POINT D'ETAPE (PHASE 3) ET TABLEAU DES ANCIENNES URL
+================================================================================
+
+Branche de travail : refonte-seo (creee depuis refonte-two-universes, poussee sur GitHub).
+Production : inchangee (051b714). Rien n'est publie.
+Redirections : PAS ENCORE MODIFIEES. Je les realise apres votre validation du tableau ci-dessous.
+
+
+1. TABLEAU DEFINITIF DES ANCIENNES URL
+--------------------------------------------------------------------------------
+Regle appliquee :
+  - 301 seulement si la cible repond a la meme intention de recherche ;
+  - 410 sinon (contenu definitivement abandonne, sans equivalent) ;
+  - 302 pour un cas temporaire ;
+  - aucune redirection vers l'accueil ;
+  - les fichiers restent dans _archive/, rien n'est supprime.
+Aujourd'hui, toutes ces URL ont un 301 vers /ai ou /portfolio (ou /en/...).
+Trafic et backlinks : non disponibles (pas d'acces a Search Console ni a Analytics).
+La version EN a le meme chemin sous /en/.
+
+URL                                                      Indexable   ACTION DEFINITIVE
+-------------------------------------------------------  ----------  -------------------------------
+/services                                                Non (301)   301 -> /ai
+   Raison : meme role, page d'ensemble de l'offre.
+
+/services/creation-web                                   Non         410 (aucun equivalent)
+/services/creation-site-web-mazamet                      Non         410
+/services/creation-site-web-castres                      Non         410
+/services/creation-site-web-albi                         Non         410
+/services/creation-site-web-occitanie                    Non         410
+/services/creation-site-web-toulouse                     Non         410
+/services/applications-saas                              Non         410 (prestation abandonnee)
+/services/automatisation-ia                              Non         410 (prestation abandonnee)
+/services/automatisation-n8n-castres                     Non         410 (prestation abandonnee)
+/services/branding                                       Non         410 (prestation abandonnee)
+/services/design-ui-ux                                   Non         410 (prestation abandonnee)
+/services/seo-marketing                                  Non         410 (prestation abandonnee)
+/services/conseil-strategique                            Non         410 (prestation abandonnee)
+/tarifs                                                  Non         410 (tarifs web, aucun equivalent)
+/agences  (EN : /en/agencies)                            Non         410 (offre abandonnee)
+/offre-site-artisan-btp                                  Non         410 (offre BTP abandonnee)
+/brief-site-artisan-btp                                  Non         410
+/brief-site-artisan-btp-merci                            Non         410
+
+/portfolio/alchemist                                     Non         301 -> /portfolio (cas limite)
+/portfolio/aurea                                         Non         301 -> /portfolio (cas limite)
+/portfolio/kairox-studios                                Non         301 -> /portfolio (cas limite)
+/portfolio/lumenia                                       Non         301 -> /portfolio (cas limite)
+/portfolio/nova-studio                                   Non         301 -> /portfolio (cas limite)
+
+/en/about  et  /en/contact (n'existent qu'en FR)         Non         302 -> /en/ (temporaire)
+   Raison : a remplacer plus tard par de vraies pages EN.
+
+/ai/particuliers, /en/ai/particuliers, /cgv              Non publiees  302 (deja en place, inchange)
+   Raison : interrupteurs actuels (offre reservee aux professionnels, CGV en brouillon).
+
+/produits (FR et EN)                                     Oui         CONSERVEE ACCESSIBLE, NOINDEX,
+                                                                      RETIREE DU SITEMAP
+   Stripe et toutes les fonctionnalites intacts (decision n 2).
+
+Blog statique "Figma vers code"                          Oui         CONSERVE, NOINDEX
+   Raison : contient les anciens tarifs.
+
+7 articles Sanity d'agence web                           Oui         CONSERVES, NOINDEX
+   (liste dans blog-app/lib/noindex.ts)
+   Raison : hors positionnement.
+
+Anciens www.                                             -           301 vers l'apex, inchange
+
+TOTAUX : 45 URL de base (24 FR et 21 EN), plus leurs variantes .html.
+  - 31 en 410
+  - 12 en 301 (2 pages /services et 10 portfolios)
+  - 2 en 302
+  - 0 vers l'accueil
+
+POINTS A TRANCHER DANS CE TABLEAU
+  1. Portfolios clients (301 vers /portfolio) : cas limite. Si vous preferez la rigueur
+     absolue, ils passent en 410.
+  2. Les 410 : je les mettrai en place avec une regle Netlify de statut 410. Je ne peux pas
+     le tester en local ; je le verifierai sur une previsualisation de branche. Si Netlify ne
+     l'applique pas, la page repondra 404, ce qui reste acceptable pour Google.
+  3. Pages BTP en 410 : si un ancien client utilise encore le formulaire de brief BTP,
+     dites-le-moi, je le conserve.
+
+
+2. CE QUI EST FAIT SUR LA BRANCHE refonte-seo
+--------------------------------------------------------------------------------
+PAGES PRINCIPALES (FR ET EN)
+  Titles (sans tiret long, entre 41 et 55 caracteres) :
+    /                    AlcalSpark | AI Studio et creation de jeux video
+    /ai                  Formation IA pour professionnels | AlcalSpark AI Studio
+    /ai/professionnels   Formation IA pour TPE et PME | AlcalSpark AI Studio
+    /games               AlcalSpark Games - Studio independant de jeux video
+    /about               A propos d'AlcalSpark - Studio AI Studio et Games
+    /contact             Contacter AlcalSpark - AI Studio et Games
+  Descriptions : reprises de vos propositions ou ajustees (entre 118 et 150 caracteres).
+  Zone d'intervention : nouvelle section "A distance ou dans votre entreprise" sur /ai, avec
+    votre phrase mot pour mot et les 10 communes une seule fois. Ailleurs, je dis seulement
+    "autour de Mazamet" pour eviter la repetition.
+  Games : le delai "sous 24 h" est retire (FR et EN) ; "conseil et integration d'IA" est
+    reformule.
+  Accueil EN : il reprend le nouveau design et les textes anglais.
+  Page locale dediee : non creee (comme recommande).
+
+DONNEES STRUCTUREES
+  - Une seule entite Organization partout. Retrait de ProfessionalService, des offres,
+    de foundingDate, de Toulouse, de priceRange et du LinkedIn personnel.
+  - J'ai aussi retire la rue et les coordonnees GPS du schema (restent : Mazamet, 81200,
+    Occitanie). Dites-moi si vous voulez les remettre.
+  - /ai et /en/ai recoivent un Service et un WebPage, avec les 10 communes en zone desservie.
+
+INDEXATION
+  - Passes en noindex et retires du sitemap : /produits (FR et EN), l'article Figma et
+    4 guides.
+  - Sitemap : de 32 a 25 URL, avec des dates lastmod a jour pour les pages modifiees.
+
+LES 5 GUIDES EXAMINES
+  performance-site-code        noindex (developpement web)
+  securiser-site-saas          noindex (developpement web)
+  seo-se-joue-dans-le-code     noindex (developpement web)
+  ia-comme-levier              noindex (decrit un "studio d'un seul expert" qui livre a des clients)
+  automatiser-sans-coder-n8n   RESTE INDEXABLE (il explique un outil, ce que le brief autorise)
+
+BLOG
+  - Metadonnees de l'index et du gabarit recentrees sur l'IA.
+  - Le ProfessionalService du gabarit est remplace par l'Organization.
+  - Lien "Produits" retire de la navigation du blog ; "Demarrer un projet" devient
+    "Echange decouverte".
+  - Je n'ai pas pu compiler ce code ici (Sanity n'est pas accessible en local) : il faudra
+    regarder la previsualisation Netlify.
+
+IMAGES ET TECHNIQUE
+  - og-cover.jpg affichait "Agence web premium - Castres" et servait sur plus de 25 pages.
+    Elle est remplacee par og-home.jpg partout.
+  - Nouvelle og-ai-v2.jpg : "Formation et accompagnement a l'IA".
+  - Le logo de l'accueil passe de 57 Ko a 8 Ko.
+  - Nouvelle page 404.html de marque, en noindex.
+  - Lint, build et audit SEO passent sur 34 pages ; pas de defilement horizontal.
+  - Captures : _dev/apercus/seo-*.jpg
+
+
+3. POINTS A VOUS SIGNALER
+--------------------------------------------------------------------------------
+  - Titres des guides : quelle-ia-utiliser tutoie dans son titre ("ton besoin"). Je ne l'ai pas
+    touche, c'est le contenu du guide.
+  - Descriptions courtes : celles de plusieurs guides gardes font de 74 a 117 caracteres.
+    Je les ai laissees pour ne rien inventer sur le contenu des carrousels.
+  - Vitrine du blog : la fiche de l'article Figma sur /blog/ affiche encore "350 a 600 EUR".
+    L'article est en noindex, mais la fiche est visible. Je la retire ou la reformule, au choix.
+  - Articles Sanity : je n'ai rien modifie dans Sanity.
+  - Page de contact : elle utilise encore l'ancien style graphique. Ce n'est pas du SEO, mais
+    l'ecart avec le reste du site se voit.
+
+
+4. SUITE
+--------------------------------------------------------------------------------
+Des que vous validez le tableau (ou me dites ce qui change) :
+  1. je fais les redirections (301 / 410 / 302) ;
+  2. j'adapte le lint ;
+  3. je lance les tests complets FR et EN (Phase 4) ;
+  4. je vous remets le rapport final avec les actions Search Console.
+Je ne publierai qu'apres votre "publie".

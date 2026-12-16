@@ -132,9 +132,13 @@ for (const f of htmlFiles) {
   }
 }
 
-/* 4. Pages de l'offre artisan : retirees (archivees, redirigees en 301) ------- */
+/* 4. Pages de brief artisan : conservees accessibles (anciens clients) mais en noindex --- */
 for (const p of ["brief-site-artisan-btp.html", "brief-site-artisan-btp-merci.html", "en/brief-site-artisan-btp.html", "en/brief-site-artisan-btp-merci.html"]) {
-  if (existsSync(join(ROOT, p))) fail("offre", `${p} ne doit plus etre publie (offre BTP retiree, voir _archive/legacy-pages/)`);
+  const fp = join(ROOT, p);
+  if (!existsSync(fp)) { fail("offre", `${p} doit rester accessible (usage par d'anciens clients)`); continue; }
+  const h = readFileSync(fp, "utf-8");
+  if (!/<meta name="robots" content="noindex/.test(h)) fail("offre", `${p} doit etre en noindex`);
+  if (/24\s?h(eures)?\b|24 hours/i.test(h.replace(/<script[\s\S]*?<\/script>/g, ""))) fail("offre", `${p}: promesse de delai de reponse (24 h) a retirer`);
 }
 
 /* 5. Syntaxe JS ------------------------------------------------------ */
@@ -146,7 +150,7 @@ for (const f of walk(join(ROOT, "js"), ".js")) {
 /* 6. Sitemap --------------------------------------------------------- */
 const sitemap = readFileSync(join(ROOT, "sitemap.xml"), "utf-8");
 for (const u of ["brief-site-artisan-btp", "brief-site-artisan-btp-merci"]) {
-  if (sitemap.includes(u)) fail("sitemap", `${u} ne doit pas etre dans le sitemap (page retiree)`);
+  if (sitemap.includes(u)) fail("sitemap", `${u} ne doit pas etre dans le sitemap (page noindex)`);
 }
 
 // Toute page indexable (sans noindex) doit etre dans le sitemap ; toute page noindex en est exclue.
@@ -258,15 +262,28 @@ for (const f of publicHtml) {
   }
 }
 
-// Pages archivees (refonte) : chacune doit etre redirigee en 301 et absente du sitemap.
+// Pages archivees (refonte) : chacune doit avoir une redirection du tableau valide (301 / 302 / 410)
+// et etre absente du sitemap. Une page archivee ne doit jamais etre publiee a sa place.
+const EXPECTED_STATUS = (slug) => (slug === "services" || slug === "en/services" ? 301 : slug === "en/about" || slug === "en/contact" ? 302 : 410);
 {
   const arch = join(ROOT, "_archive", "legacy-pages");
   const toml = readFileSync(join(ROOT, "netlify.toml"), "utf-8");
   for (const f of walk(arch, ".html")) {
     const slug = relative(arch, f).replace(/\\/g, "/").replace(/\.html$/, "");
-    const re = new RegExp(`from = "/${slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"\\s*\\n\\s*to = "[^"]+"\\s*\\n\\s*status = 301`);
-    if (!re.test(toml)) fail("redirections", `netlify.toml : redirection 301 absente pour la page archivee /${slug}`);
+    const st = EXPECTED_STATUS(slug);
+    for (const from of [`/${slug}`, `/${slug}.html`]) {
+      const re = new RegExp(`from = "${from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"\\s*\\n\\s*to = "[^"]+"\\s*\\n\\s*status = ${st}`);
+      if (!re.test(toml)) fail("redirections", `netlify.toml : redirection ${st} absente pour la page archivee ${from}`);
+    }
     if (sitemap.includes(`<loc>https://alcalspark.com/${slug}</loc>`)) fail("sitemap", `/${slug} est archivee mais encore dans sitemap.xml`);
+    if (existsSync(join(ROOT, `${slug}.html`))) fail("archive", `/${slug} est archivee mais un fichier ${slug}.html existe a la racine du site`);
+  }
+  if (!existsSync(join(ROOT, "410.html"))) fail("redirections", "410.html absente (page servie pour les 410)");
+  else if (!/name="robots" content="noindex/.test(readFileSync(join(ROOT, "410.html"), "utf-8"))) fail("redirections", "410.html doit etre en noindex");
+  // Aucune regle 301 ne doit renvoyer une ancienne page specifique vers une page generale sans equivalence.
+  for (const m of toml.matchAll(/from = "([^"]+)"\s*\n\s*to = "([^"]+)"\s*\n\s*status = 301/g)) {
+    if (/^https?:/.test(m[1])) continue;
+    if (!/^\/(en\/)?services(\.html)?$/.test(m[1])) fail("redirections", `netlify.toml : 301 inattendue ${m[1]} -> ${m[2]} (seul /services est autorise)`);
   }
 }
 
@@ -291,13 +308,12 @@ for (const f of htmlFiles) {
     }
   }
 }
-// Redirections 301 de l'ancienne URL automatisation (nom local) vers /ai (page automatisation archivee).
+// Ancienne URL automatisation (nom local) : 410 (prestation abandonnee), plus aucune reference interne.
 {
   const toml = readFileSync(join(ROOT, "netlify.toml"), "utf-8");
   for (const from of ["/services/automatisation-n8n-castres", "/en/services/automatisation-n8n-castres"]) {
-    const to = from.startsWith("/en/") ? "/en/ai" : "/ai";
-    const re = new RegExp(`from = "${from}"\\s*\\n\\s*to = "${to}"\\s*\\n\\s*status = 301`);
-    if (!re.test(toml)) fail("redirections", `netlify.toml : redirection 301 ${from} -> ${to} absente`);
+    const re = new RegExp(`from = "${from}"\\s*\\n\\s*to = "/410.html"\\s*\\n\\s*status = 410`);
+    if (!re.test(toml)) fail("redirections", `netlify.toml : 410 ${from} absente`);
   }
   for (const f of htmlFiles) if (/automatisation-n8n-castres/.test(readFileSync(f, "utf-8"))) fail("redirections", `${rel(f)}: reference a l'ancienne URL automatisation-n8n-castres`);
 }
@@ -370,6 +386,7 @@ for (const lang of ["fr", "en"]) {
     if (!staticNoindex && !sitemap.includes(`<loc>${url}</loc>`)) fail("blog", `${url} absent de sitemap.xml (npm run fix-sitemap)`);
     if (staticNoindex && sitemap.includes(`<loc>${url}</loc>`)) fail("blog", `${url} est en noindex mais present dans sitemap.xml`);
     if (staticNoindex && !readFileSync(join(ROOT, "blog-app/lib/noindex.ts"), "utf-8").includes(`"${slug}"`)) fail("blog", `${slug} est en noindex : l'ajouter aussi a blog-app/lib/noindex.ts (sitemap du blog)`);
+    if (/\d\s?€/.test(html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")) && !new RegExp(`HIDDEN_FROM_LIST_SLUGS[^;]*"${slug}"`).test(readFileSync(join(ROOT, "blog-app/lib/noindex.ts"), "utf-8"))) fail("blog", `${slug} affiche des tarifs : le retirer de la vitrine /blog/ (HIDDEN_FROM_LIST_SLUGS)`);
     if (!html.includes(`<link rel="canonical" href="${url}" />`)) fail("blog", `${slug}: canonical attendu ${url}`);
     if ((html.match(/<h1[\s>]/g) || []).length !== 1) fail("blog", `${slug}: un seul h1 attendu`);
     if (!/"@type":\s*"BlogPosting"/.test(html) || !/"@type":\s*"FAQPage"/.test(html)) fail("blog", `${slug}: JSON-LD BlogPosting et FAQPage attendus`);

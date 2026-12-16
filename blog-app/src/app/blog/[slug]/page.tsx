@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NOINDEX_SLUGS } from "../../../../lib/noindex";
 import { PortableText } from "@portabletext/react";
 import { getAllSlugs, getArticleBySlug } from "../../../../lib/queries";
 import { readingTime } from "../../../../lib/readingTime";
@@ -69,11 +70,12 @@ export async function generateMetadata({
   if (!article) return {};
 
   const title = article.titre;
-  const image = ARTICLE_IMAGES[params.slug] ?? "/assets/og-cover.jpg";
+  const image = ARTICLE_IMAGES[params.slug] ?? "/assets/og-home.jpg";
 
   return {
     title: article.titre,
     description: article.extrait,
+    ...(NOINDEX_SLUGS.has(params.slug) ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: `/blog/${params.slug}/`,
     },
@@ -168,8 +170,8 @@ export default async function ArticlePage({
       url: "https://alcalspark.com/about",
     },
     publisher: {
-      "@type": "ProfessionalService",
-      "@id": "https://alcalspark.com/#business",
+      "@type": "Organization",
+      "@id": "https://alcalspark.com/#organization",
       name: "AlcalSpark",
       logo: {
         "@type": "ImageObject",
@@ -178,7 +180,7 @@ export default async function ArticlePage({
     },
     image: heroImg
       ? `https://alcalspark.com${heroImg}`
-      : "https://alcalspark.com/assets/og-cover.jpg",
+      : "https://alcalspark.com/assets/og-home.jpg",
   };
 
   const faq = extractFaq(article.contenu);

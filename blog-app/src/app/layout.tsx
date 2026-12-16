@@ -19,21 +19,21 @@ const raleway = Raleway({
 export const metadata: Metadata = {
   metadataBase: new URL("https://alcalspark.com"),
   title: {
-    default: "Blog - AlcalSpark | Studio stratégique",
+    default: "Blog - AlcalSpark | AI Studio et Games",
     template: "%s | AlcalSpark Blog",
   },
   description:
-    "Conseils, stratégies digitales et expertises web par AlcalSpark, studio d'un seul expert.",
+    "Le blog d'AlcalSpark, studio indépendant : intelligence artificielle, formation et accompagnement pour les professionnels.",
   openGraph: {
     siteName: "AlcalSpark Blog",
     locale: "fr_FR",
     type: "website",
     images: [
       {
-        url: "/assets/og-cover.jpg",
+        url: "/assets/og-home.jpg",
         width: 1200,
         height: 630,
-        alt: "AlcalSpark, studio stratégique à Mazamet dans le Tarn",
+        alt: "AlcalSpark, studio indépendant à Mazamet dans le Tarn",
       },
     ],
   },
@@ -42,33 +42,24 @@ export const metadata: Metadata = {
   },
 };
 
-const localBusinessJsonLd = {
+const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": "https://alcalspark.com/#business",
-  name: "AlcalSpark",
+  "@type": "Organization",
+  "@id": "https://alcalspark.com/#organization",
+  name: "ALCALSPARK",
+  url: "https://alcalspark.com/",
+  logo: "https://alcalspark.com/assets/logo.png",
   description:
-    "Studio stratégique à Mazamet (Tarn) : analyse stratégique, identification des leviers de croissance, puis conception et réalisation de systèmes digitaux (sites de conversion, SaaS, automatisation) pour PME et artisans d'Occitanie",
-  url: "https://alcalspark.com",
-  telephone: "+33663054481",
+    "ALCALSPARK est un studio indépendant à deux univers : AI Studio (conseil, formation et accompagnement à l'intelligence artificielle pour les professionnels) et Games (création d'expériences vidéoludiques originales). Basé à Mazamet (Tarn).",
   email: "contact@alcalspark.com",
-  foundingDate: "2026",
+  telephone: "+33663054481",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "90 avenue Georges Guynemer",
     addressLocality: "Mazamet",
     postalCode: "81200",
     addressRegion: "Occitanie",
     addressCountry: "FR",
   },
-  areaServed: [
-    { "@type": "City", name: "Castres" },
-    { "@type": "City", name: "Mazamet" },
-    { "@type": "City", name: "Albi" },
-    { "@type": "City", name: "Toulouse" },
-    { "@type": "AdministrativeArea", name: "Occitanie" },
-  ],
-  priceRange: "€€€",
   sameAs: ["https://www.instagram.com/alcalspark/"],
 };
 
@@ -94,7 +85,7 @@ export default function RootLayout({
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         {/* Menu mobile : bascule CSS pure (case a cocher), sans JS, pour
             ne pas dependre de l'hydratation React. La case et le nav
@@ -135,9 +126,8 @@ export default function RootLayout({
                 Blog
               </a>
               <a href="/ressources">Ressources</a>
-              <a href="/produits">Produits</a>
               <a href="/contact" className="blog-nav-cta">
-                Démarrer un projet
+                Échange découverte
               </a>
             </nav>
           </div>
@@ -152,9 +142,8 @@ export default function RootLayout({
             Blog
           </a>
           <a href="/ressources">Ressources</a>
-          <a href="/produits">Produits</a>
           <a href="/contact" className="blog-nav-cta">
-            Démarrer un projet
+            Échange découverte
           </a>
         </nav>
         <main>{children}</main>

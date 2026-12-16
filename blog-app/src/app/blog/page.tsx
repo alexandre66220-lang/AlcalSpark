@@ -8,26 +8,26 @@ import { withStaticArticles } from "../../../lib/staticArticles";
 const ENABLE_INDIVIDUAL_OFFERS = process.env.NEXT_PUBLIC_ENABLE_INDIVIDUAL_OFFERS === "true";
 
 export const metadata: Metadata = {
-  title: "Blog - Conseils création web et SEO",
+  title: "Blog AlcalSpark - Comprendre et utiliser l'IA",
   description:
-    "Articles et conseils sur la création de sites web, le SEO, l'automatisation et l'intégration Figma vers code, par AlcalSpark.",
+    "Le blog d'AlcalSpark AI Studio : comprendre l'intelligence artificielle, choisir ses outils et l'utiliser dans son activité professionnelle.",
   alternates: {
     canonical: "/blog/",
   },
   openGraph: {
-    title: "Blog AlcalSpark : création web, SEO, automatisation",
+    title: "Blog AlcalSpark : comprendre et utiliser l'IA",
     description:
-      "Conseils en création web, SEO, automatisation et intégration Figma vers code par AlcalSpark, studio d'un seul expert.",
+      "Le blog d'AlcalSpark AI Studio : comprendre l'intelligence artificielle, choisir ses outils et l'utiliser dans son activité professionnelle.",
     type: "website",
     url: "/blog/",
-    images: [{ url: "/assets/og-cover.jpg", width: 1200, height: 630, alt: "AlcalSpark, studio à Mazamet" }],
+    images: [{ url: "/assets/og-home.jpg", width: 1200, height: 630, alt: "AlcalSpark, studio indépendant à Mazamet" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog AlcalSpark : création web, SEO, automatisation",
+    title: "Blog AlcalSpark : comprendre et utiliser l'IA",
     description:
-      "Conseils en création web, SEO, automatisation et intégration Figma vers code par AlcalSpark, studio d'un seul expert.",
-    images: ["/assets/og-cover.jpg"],
+      "Le blog d'AlcalSpark AI Studio : comprendre l'intelligence artificielle, choisir ses outils et l'utiliser dans son activité professionnelle.",
+    images: ["/assets/og-home.jpg"],
   },
 };
 

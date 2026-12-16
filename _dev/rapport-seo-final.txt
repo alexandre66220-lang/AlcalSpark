@@ -1,0 +1,201 @@
+ALCALSPARK - REFONTE SEO - RAPPORT FINAL (PHASES 3 ET 4)
+Branche de travail : refonte-seo (rien n'est en production, rien n'est fusionné dans une branche de prod)
+Production actuelle : 051b714 (nouvelle accueil éditoriale), inchangée.
+
+============================================================
+1. RÉSUMÉ
+============================================================
+- Positionnement SEO recentré : AlcalSpark = AI Studio (formation et accompagnement à l'IA) + Games.
+- Titres et descriptions réécrits (FR et EN), accueil EN refaite sur le modèle de l'accueil FR.
+- Zone d'intervention visible sur /ai (10 communes, Toulouse exclue), données structurées Service.
+- Une seule entité Organization (plus d'adresse personnelle, de GPS, de foundingDate, d'offres, de Toulouse).
+- Anciennes pages d'agence : 301 uniquement pour /services, 302 pour /en/about et /en/contact, 410 pour le reste.
+- Contenu hors sujet conservé mais en noindex (7 articles d'agence, article Figma, 4 guides, /produits).
+- Sitemap : 25 URL dans le dépôt (23 une fois les pages "particuliers" et CGV masquées par les interrupteurs), aucune URL noindex ni redirigée.
+- Nouvelles pages d'erreur 404 et 410 (noindex).
+
+============================================================
+2. DÉCISIONS APPLIQUÉES (TABLEAU DES ANCIENNES URL)
+============================================================
+301 (page équivalente réelle)
+  /services  -> /ai            (+ /services.html)
+  /en/services -> /en/ai       (+ .html)
+302 (temporaire)
+  /en/about   -> /en/          (+ .html)
+  /en/contact -> /en/          (+ .html)
+410 (prestation abandonnée, sans équivalent) - page servie : /410.html (noindex)
+  FR : /services/creation-web
+       /services/creation-site-web-mazamet | -castres | -albi | -occitanie | -toulouse
+       /services/applications-saas
+       /services/automatisation-ia
+       /services/automatisation-n8n-castres
+       /services/branding
+       /services/design-ui-ux
+       /services/seo-marketing
+       /services/conseil-strategique
+       /tarifs
+       /agences
+       /offre-site-artisan-btp
+       /portfolio/alchemist | aurea | kairox-studios | lumenia | nova-studio
+  EN : /en/services/{creation-web, applications-saas, automatisation-ia,
+       automatisation-n8n-castres, branding, design-ui-ux, seo-marketing,
+       conseil-strategique}
+       /en/tarifs | /en/agencies | /en/offre-site-artisan-btp
+       /en/portfolio/{alchemist, aurea, kairox-studios, lumenia, nova-studio}
+  Chaque chemin est déclaré avec et sans ".html".
+Conservées accessibles, en noindex, hors sitemap
+  /brief-site-artisan-btp et /brief-site-artisan-btp-merci (+ versions /en/) : restaurées depuis l'archive,
+  formulaire Web3Forms et lien de paiement inchangés, promesses de délai "24 h" retirées.
+  /produits et /en/produits : accessibles, noindex, Stripe et fonctionnalités intacts.
+Supprimé : l'ancienne règle qui envoyait toutes ces pages vers /ai ou /portfolio (risque de soft 404).
+Aucun fichier supprimé : les anciennes pages restent dans _archive/legacy-pages/ (non publiées).
+
+A CONFIRMER - /portfolio/kairox-studios (et /en/...) : la page est rédigée comme un travail client
+("Le brief était clair", "Prestations : Web Design", site en ligne chez un client, "Votre projet est le suivant").
+Je ne peux pas vérifier s'il s'agit d'une expérimentation personnelle. Par défaut : 410.
+Si c'est une expérimentation de direction artistique, dites-le moi : je la restaure, réécrite comme telle,
+sans la présenter comme un jeu commercialisé.
+
+============================================================
+3. MÉTADONNÉES (FR / EN)
+============================================================
+/                    AlcalSpark | AI Studio et création de jeux vidéo
+/ai                  Formation IA pour professionnels | AlcalSpark AI Studio
+/ai/professionnels   Formation IA pour TPE et PME | AlcalSpark AI Studio
+/games               AlcalSpark Games - Studio indépendant de jeux vidéo
+/about               À propos d'AlcalSpark - Studio AI Studio et Games
+/contact             Contacter AlcalSpark - AI Studio et Games
+/ressources          Ressources : guides visuels sur l'IA | AlcalSpark
+Les équivalents EN sont en place. Descriptions de 118 à 150 caractères.
+Images de partage : og-cover.jpg (affichait "Agence web premium · Castres") remplacé par og-home.jpg ;
+og-ai.jpg remplacé par og-ai-v2.jpg (« Formation et accompagnement à l'IA »). Anciens fichiers conservés.
+
+/ai et /ai/professionnels (vérification demandée)
+  Titres, H1, descriptions et canonicals distincts (FR et EN).
+  /ai = page pivot AI Studio ; /ai/professionnels = parcours détaillé TPE/PME.
+  Recouvrement de texte : environ 38 % (blocs communs, notamment la section "Comment je peux vous accompagner"
+  et la FAQ). Acceptable, mais à surveiller : si Search Console les met en concurrence, différencier
+  cette section sur /ai/professionnels.
+
+============================================================
+4. DONNÉES STRUCTURÉES
+============================================================
+- Une seule Organization (@id https://alcalspark.com/#organization), partout (accueil, about, contact, blog, etc.).
+- Retirés : adresse postale, GPS, foundingDate, lien LinkedIn personnel, Offers, ProfessionalService, Toulouse.
+- /ai et /en/ai : WebPage + Service (fournisseur = Organization), 10 communes en areaServed.
+- /produits : Product et SoftwareApplication conservés (page noindex).
+
+============================================================
+5. BLOG ET GUIDES
+============================================================
+- noindex : 7 articles d'agence (Sanity) + article Figma ; retirés du sitemap du blog ; pages accessibles.
+- Carte de l'article Figma retirée de la vitrine /blog/ (blog-app/lib/noindex.ts : HIDDEN_FROM_LIST_SLUGS) ;
+  l'URL de l'article reste accessible. Le lint vérifie qu'un article statique affichant un prix reste masqué.
+- Sous-titre de /blog/ recentré sur l'IA (il parlait encore de création web, SEO, automatisation).
+- Guides noindex : performance-site-code, securiser-site-saas, seo-se-joue-dans-le-code, ia-comme-levier.
+- Guide automatiser-sans-coder-n8n : reste indexable (tutoriel pédagogique, ne présente pas l'automatisation
+  comme une prestation AlcalSpark). Voir points à vérifier.
+- Menu du blog : lien "Produits" retiré, bouton "Démarrer un projet" -> "Échange découverte".
+
+============================================================
+6. AUTRES MODIFICATIONS
+============================================================
+- Zone d'intervention : section "À distance ou dans votre entreprise" sur /ai (et EN), phrase harmonisée
+  sur ai, ai/professionnels, contact. 10 communes : Mazamet, Aussillon, Castres, Labruguière, Pont-de-Larn,
+  Saint-Amans-Soult, Revel, Albi, Lautrec, Soual. Toulouse exclue.
+- Games : "sous 24 h" retiré (FR et EN). Plus aucune promesse de délai de réponse dans les pages indexables.
+  Exception volontaire : l'article Figma (noindex, retiré de la vitrine) garde ses anciens tarifs et "devis sous 24 h" ;
+  je n'ai pas réécrit un contenu que vous avez demandé de conserver tel quel. A retoucher ou à passer en 410 si vous préférez.
+- Logo allégé pour l'accueil (121 Ko -> 15 Ko en PNG, 8 Ko en WebP).
+- Pages portfolio : une balise </div> manquante corrigée (HTML invalide d'origine, rendu identique).
+- Brief BTP : la case CGV renvoie vers /cgv. Tant que PUBLISH_CGV=false, elle affiche à la place
+  "J'accepte que ces informations servent à préparer mon projet avec AlcalSpark." (sans lien).
+
+Fichiers modifiés (hors captures) : 404.html, 410.html (nouveaux) ; index, about, ai, ai/*, contact,
+contact-merci, games, mentions-legales, cgv, produits, ressources et 11 guides, portfolio (3 pages),
+leurs jumeaux en/ ; brief-site-artisan-btp(+merci) FR/EN (restaurés) ; css/not-found.css, css/offre.css ;
+assets/og-ai-v2.jpg, logo-128.png/webp ; netlify.toml ; sitemap.xml ; scripts/lint.mjs, scripts/seo-audit.mjs ;
+blog-app (noindex.ts, page.tsx, [slug]/page.tsx, sitemap.ts, layout.tsx) ; blog-static (article Figma).
+
+============================================================
+7. TESTS ET RÉSULTATS
+============================================================
+OK  node scripts/lint.mjs : 42 pages HTML, 19 scripts JS. Contrôles ajoutés : table 301/302/410 complète
+    (FR+EN, avec et sans .html), seule la 301 /services autorisée, pages brief noindex sans promesse de délai,
+    410.html présente et noindex, aucune page archivée republiée à la racine, article statique avec prix masqué.
+OK  Build complet (build.sh, copie de travail) : aucune erreur, interrupteurs de publication respectés.
+OK  seo-audit sur out/ : 38 pages (title, description, h1, canonical, og/twitter, alt, hreflang).
+OK  Cohérence FR/EN des redirections : mêmes statuts pour chaque paire (script).
+OK  Sitemap (out/) : 23 URL, aucune URL noindex, redirigée ou sans fichier ; /410, /404, /produits absents.
+OK  Pages archivées : aucune n'est présente dans out/ ; chacune a une règle (301, 302 ou 410).
+OK  Liens internes vers anciennes URL : aucun dans les pages publiées (dépôt, blog-app, system-prompt,
+    scripts du chat, partials, JSON-LD). Seuls /ai/particuliers et /cgv restent référencés dans le code source,
+    derrière les interrupteurs (retirés au build, qui échoue sinon).
+OK  Codes HTTP en simulation locale des règles netlify.toml + _redirects (serveur de test) :
+    301 /services, /services.html, /en/services ; 302 /en/about, /en/contact (+ .html) ;
+    410 pour 12 URL FR/EN testées (tarifs, agences, services/*, portfolio/*, offre-site-artisan-btp) ;
+    200 pour brief-site-artisan-btp(+merci), /en/brief, /produits, /ai, /ai/professionnels ;
+    302 temporaires /cgv -> /mentions-legales et /ai/particuliers -> /ai ; 404 pour une URL inconnue.
+OK  Mobile (390 px) et bureau (1280 px) : aucun débordement horizontal sur 13 pages (FR et EN).
+OK  Équilibre des balises HTML : 0 anomalie sur les pages hors blog (2 pages portfolio corrigées).
+NON VÉRIFIÉ  Codes HTTP sur la prévisualisation Netlify : le réseau de cette session n'accède pas aux
+    domaines Netlify (403 du proxy). La simulation ci-dessus reproduit les règles, pas le serveur Netlify.
+    A FAIRE sur la prévisualisation de la branche refonte-seo (commandes en section 9).
+NON VÉRIFIÉ  Compilation du blog Next.js (blog-app) : impossible en local (variables Sanity). Les changements
+    (noindex, carte masquée, sitemap) sont à vérifier sur la prévisualisation Netlify.
+
+Captures (dossier _dev/apercus/, préfixe final-) : accueil, ai, ai-pro, games, en-accueil, 410, 404,
+brief-btp, en bureau et mobile.
+
+============================================================
+8. POINTS A VERIFIER / DECISIONS POUR VOUS
+============================================================
+1. Kairox Studios : 410 par défaut (voir section 2). Confirmez-vous ?
+2. Statut 410 sur Netlify : la règle "to = /410.html, status = 410, force = true" doit renvoyer 410 avec la page
+   de marque. A confirmer avec curl sur la prévisualisation. Si Netlify renvoyait autre chose, repli : status = 404
+   avec la même page (les robots désindexent aussi les 404).
+3. Guides Gamma (hébergés chez Gamma, pas dans le dépôt, rien modifié) : les 11 carrousels se terminent par une
+   carte "ALCALSPARK - Studio digital premium / Stratégie, outils IA & automatisation", donc encore
+   l'ancien positionnement. Ils sont aussi écrits au tutoiement. A éditer dans Gamma, par exemple
+   "Studio indépendant - AI Studio - Games". En attendant, vous pouvez passer le guide n8n en noindex.
+4. Articles d'agence : les 7 cartes restent visibles dans /blog/ (seule la carte Figma a été retirée, comme demandé).
+   Au moins "combien-coute-site-web-artisan-occitanie" parle de prix : souhaitez-vous aussi la masquer ?
+   (il suffit d'ajouter son slug à HIDDEN_FROM_LIST_SLUGS).
+5. Brief BTP : la case CGV est remplacée par une phrase sans lien tant que les CGV sont en brouillon.
+   Le lien de paiement (acompte) de la page de remerciement reste actif.
+6. Pages contact et contact-merci : encore sur l'ancien style graphique (hors périmètre SEO).
+7. Guide quelle-ia-utiliser : le titre utilise "ton" (tutoiement). Descriptions courtes des guides inchangées.
+8. Pages /en/about et /en/contact : 302 vers /en/ tant qu'elles ne sont pas refaites. Les recréer plus tard
+   (voir recommandation Search Console ci-dessous).
+
+============================================================
+9. COMMANDES DE CONTROLE SUR LA PREVISUALISATION NETLIFY
+============================================================
+(remplacer HOST par l'URL de la prévisualisation de la branche refonte-seo)
+  for u in /services /en/services /en/about /en/contact /tarifs /services/creation-web \
+           /services/automatisation-n8n-castres /agences /offre-site-artisan-btp /portfolio/alchemist \
+           /portfolio/kairox-studios /en/tarifs /en/portfolio/nova-studio /cgv /ai/particuliers; do
+    printf "%-45s" $u; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "HOST$u"
+  done
+Attendu : 301 /ai, 301 /en/ai, 302 /en/, 302 /en/, puis 410 jusqu'à /en/portfolio/nova-studio,
+puis 302 /mentions-legales, 302 /ai.
+  curl -sI HOST/brief-site-artisan-btp | head -1      (attendu 200, X-Robots-Tag absent, meta noindex)
+  curl -s HOST/sitemap.xml | grep -c "<loc>"            (attendu 23)
+  curl -s HOST/blog/ | grep -c "sous-traiter-integration-figma-code"   (attendu 0)
+
+============================================================
+10. ACTIONS SEARCH CONSOLE APRES PUBLICATION (uniquement après votre "Publie")
+============================================================
+1. Soumettre sitemap.xml et blog/sitemap.xml (ne prouve pas l'indexation).
+2. Inspecter puis demander l'indexation de : /, /ai, /ai/professionnels, /games, /about, /contact (FR),
+   puis /en/, /en/ai, /en/ai/professionnels, /en/games.
+3. Suivre le rapport "Pages" : les URL 410 doivent passer en "introuvable (404/410)", les noindex en
+   "exclue par la balise noindex" ; c'est normal et attendu.
+4. Vérifier qu'aucune URL du sitemap n'apparaît en "Redirection" ou "Exclue par noindex".
+5. Contrôler l'aperçu de partage (image og-home / og-ai-v2) avec un débogueur d'aperçu de liens.
+6. Après 2 à 4 semaines : requêtes "formation IA", "formation ChatGPT", communes de la zone ; comparer /ai et
+   /ai/professionnels pour détecter une éventuelle concurrence interne.
+7. Optionnel : outil de suppression temporaire pour accélérer le retrait des anciennes URL (410).
+
+Rien n'a été publié en production. Pour publier : votre "Publie" explicite, puis fast-forward de refonte-seo vers
+claude/alcalspark-website-build-s4HDc.

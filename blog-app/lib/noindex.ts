@@ -14,3 +14,9 @@ export const NOINDEX_SLUGS: ReadonlySet<string> = new Set([
   "pourquoi-entreprise-castres-site-web-2026",
   "sous-traiter-integration-figma-code",
 ]);
+
+/**
+ * Articles retirés de la vitrine /blog/ (la page et son URL restent accessibles, en noindex).
+ * L'article Figma affichait encore les anciens tarifs de création de sites.
+ */
+export const HIDDEN_FROM_LIST_SLUGS: ReadonlySet<string> = new Set(["sous-traiter-integration-figma-code"]);

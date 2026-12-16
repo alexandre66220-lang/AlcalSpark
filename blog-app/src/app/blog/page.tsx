@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getAllArticles } from "../../../lib/queries";
 import { ArticleGrid } from "./components/ArticleGrid";
 import { withStaticArticles } from "../../../lib/staticArticles";
+import { HIDDEN_FROM_LIST_SLUGS } from "../../../lib/noindex";
 
 // Doit refléter ENABLE_INDIVIDUAL_OFFERS de site.config.json (false = offre réservée aux professionnels).
 // Réactivation : définir NEXT_PUBLIC_ENABLE_INDIVIDUAL_OFFERS=true dans Netlify avec la clé de la config.
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogListPage() {
-  const articles = withStaticArticles(await getAllArticles());
+  const articles = withStaticArticles(await getAllArticles()).filter((a) => !HIDDEN_FROM_LIST_SLUGS.has(a.slug.current));
 
   return (
     <>
@@ -41,8 +42,8 @@ export default async function BlogListPage() {
           Le <span>Blog</span> AlcalSpark
         </h1>
         <p>
-          Création web, SEO, automatisation et intégration pour les PME, les
-          startups et les agences.
+          Comprendre l'intelligence artificielle, choisir ses outils et les
+          utiliser dans son activité professionnelle.
         </p>
       </section>
 
